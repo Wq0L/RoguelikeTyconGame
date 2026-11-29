@@ -564,6 +564,15 @@ public static class BalanceRunMeasurement
                 Add("Dengeli", "bahcivan", "standart", 3, 10, A8, "önce üretim", first: new[] { "Düzenli Üretim - 1", "Grid Genişleme I" });
                 Add("Dengeli", "bahcivan", "standart", 3, 10, A8, "önce XP", first: new[] { "Düzenli Üretim - 1@1", "Hasat Deneyimi I - 1", "Hasat Deneyimi I - 2" });
                 break;
+            // Bölüm 3.9 (saksıya özel stat altyapısı): oynanış DEĞİŞMEMELİ. Aynı seed ve koşullarda altyapıdan önce ve sonra koşulur,
+            // satırlar birebir aynı olmalı (Tools/Balance/SayisalGuvenlik/compare.py). Oyunun seçili profili; hedefsiz, her run R30'a
+            // kadar oynanır (bütün saksı boyutları alınır, kartlar / karolar / rezonans / boss ödülleri devrede). Üç çiftçi, iki tırpan.
+            case "k39taban":
+                Add("Hasar-alan", "bahcivan", "standart", 2, 30, "Run50_GecOyunV1", "stat A/B", xp: "vadesinde", noTargets: true, wallLimit: 900);
+                Add("Patlama yolu", "tuccar", "standart", 2, 30, "Run50_GecOyunV1", "stat A/B", declineId: "zincir_hasat", noTargets: true, wallLimit: 900);
+                Add("Elektrik yolu", "secici_yetistirici", "dar_kesim", 2, 30, "Run50_GecOyunV1", "stat A/B", declineId: "zincir_hasat", noTargets: true, wallLimit: 900);
+                Add("Davranış yönü", "bahcivan", "dar_kesim", 2, 30, "Run50_GecOyunV1", "stat A/B", xp: "vadesinde", noTargets: true, wallLimit: 900);
+                break;
             default: throw new Exception("unknown run set " + set);
         }
         return list;
@@ -613,6 +622,7 @@ public static class BalanceRunMeasurement
     public static void RunK378SonC() => Begin("k378sonC");
     public static void RunK378SonAcilis() => Begin("k378sonAcilis");
     public static void RunK378Stres() => Begin("k378stres");
+    public static void RunK39Taban() => Begin("k39taban");
 
     static BalanceRunMeasurement() { EditorApplication.update += Tick; }
 

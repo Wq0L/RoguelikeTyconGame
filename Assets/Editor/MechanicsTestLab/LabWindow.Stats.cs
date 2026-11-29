@@ -40,7 +40,7 @@ namespace MechanicsTestLab
                         float baseValue = planter.EditorData.GetBaseStat(stat);
                         baseText = baseValue.ToString("0.###");
                         // Rezonanstan önceki değer için aynı hesaplayıcı; sonuç saksının çözülmüş değeri (rezonans dahil).
-                        withoutText = StatCalculator.Calculate(baseValue, stat, StatTarget.Planter, TestStats.GlobalsWithoutTest(), planter.LocalModifiers).ToString("0.###");
+                        withoutText = StatCalculator.ForPlanter(planter.EditorData, stat, TestStats.GlobalsWithoutTest(), planter.LocalModifiers).ToString("0.###");
                         finalText = planter.GetFinalStat(stat).ToString("0.###");
                     }
                 }

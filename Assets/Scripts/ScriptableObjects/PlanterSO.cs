@@ -39,8 +39,9 @@ public class PlanterSO : ScriptableObject
 
     public float GetBaseStat(StatType statType)
     {
-        // Run profilinin denge seti saksı tabanını değiştirebilir (Bölüm 3.5: üretim aralığı); yoksa asset değeri.
-        if (RunBalanceSO.TryPlanterBaseStat(statType, out float balanced)) return balanced;
+        // Run profilinin denge seti saksı tabanını değiştirebilir (Bölüm 3.5: üretim aralığı): önce bu saksıya özel değer (Bölüm 3.9),
+        // sonra bütün saksılar değeri; yoksa asset değeri.
+        if (RunBalanceSO.TryPlanterBaseStat(this, statType, out float balanced)) return balanced;
         foreach (StatEntry statEntry in baseStats)
         {
             if (statEntry.statType == statType)

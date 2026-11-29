@@ -404,20 +404,21 @@ public static class RunSimulator
                 var (local, res, active) = PlanterMods(p); resonances += active.Count;
                 float Pl(StatType s)
                 {
-                    float ordinary = StatCalculator.Calculate(p.So.GetBaseStat(s), s, StatTarget.Planter, global, local);
-                    return StatCalculator.Calculate(ordinary, s, StatTarget.Planter, null, res);
+                    // Oyunun saksı hesabı (PlanterBrain ile aynı yol, kapsam dahil; Bölüm 3.9).
+                    float ordinary = StatCalculator.ForPlanter(p.So, s, global, local);
+                    return StatCalculator.Calculate(ordinary, s, StatTarget.Planter, null, res, true, PlanterScopes.Of(p.So));
                 }
                 float spawn = Pl(StatType.PlantSpawnRate), rare = Pl(StatType.RareSpawnChance), pdm = Pl(StatType.PlanterDamageMultiplier);
                 if (!rules.NoSpawnOverflow)
                 {
                     // PlanterBrain: tabanın altına inemeyen üretim hızı nadirliğe dönüşür.
-                    float rawSpawn = StatCalculator.CalculateRaw(StatCalculator.CalculateRaw(p.So.GetBaseStat(StatType.PlantSpawnRate), StatType.PlantSpawnRate, StatTarget.Planter, global, local), StatType.PlantSpawnRate, StatTarget.Planter, null, res);
+                    float rawSpawn = StatCalculator.CalculateRaw(StatCalculator.ForPlanterRaw(p.So, StatType.PlantSpawnRate, global, local), StatType.PlantSpawnRate, StatTarget.Planter, null, res, true, PlanterScopes.Of(p.So));
                     rare = StatCalculator.ClampStat(StatType.RareSpawnChance, rare + StatCalculator.SpawnOverflowRarity(rawSpawn));
                 }
                 float gm = Pl(StatType.GoldGainMultiplier), im = Pl(StatType.IronGainMultiplier), sm = Pl(StatType.StoneGainMultiplier);
                 float xm = Pl(StatType.XPGainMultiplier), dup = Pl(StatType.DuplicateChance);
                 float playerScore = Player(StatType.HarvestScoreMultiplier);
-                float planterScore = StatCalculator.Calculate(p.So.GetBaseStat(StatType.HarvestScoreMultiplier), StatType.HarvestScoreMultiplier, StatTarget.Planter, global, local, false);
+                float planterScore = StatCalculator.ForPlanter(p.So, StatType.HarvestScoreMultiplier, global, local, false);
                 double wsum = p.So.spawnTable.Sum(e => EconomyCalculator.AdjustedWeight(e, rare));
                 double eg = 0, ei = 0, es = 0, ex = 0, esc = 0, hits = 0, oneShot = 0;
                 foreach (var e in p.So.spawnTable)

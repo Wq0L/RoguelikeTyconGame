@@ -23,4 +23,8 @@ public struct StatModifier
     public StatTarget target;
     public ModifierOperation operation;
     public float value;
+    // Bölüm 3.9: yalnız saksı hesabında anlamlı. Boş ("Bütün saksılar"): eski davranış, bütün saksılara. İşaretliyse yalnız o boyuttaki
+    // saksılara uygulanır; oyuncu statına hiç uygulanmaz. Kural tek yerde: PlanterScopes.Applies (StatCalculator).
+    [UnityEngine.Tooltip("Hangi saksılara uygulanır. Boş (Bütün saksılar): eski davranış. Yalnız saksı statlarında anlamlıdır; oyuncu statına uygulanmaz.")]
+    public PlanterScope planters;
 }

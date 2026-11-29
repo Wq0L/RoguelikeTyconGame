@@ -24,6 +24,17 @@ public sealed class RunBalanceSO : ScriptableObject
     [Header("Saksı taban statları")]
     [Tooltip("Bütün saksıların taban stat'ı (ör. PlantSpawnRate = üretim aralığı, sn). Listede olmayan stat saksının kendi asset değerini kullanır.")]
     public List<StatEntry> planterBaseStats = new();
+    [Tooltip("Tek bir saksının kendi taban stat'ı (Bölüm 3.9). Yukarıdaki 'bütün saksılar' değerinden önce gelir. Listede olmayan saksı / stat " +
+             "için önce bütün saksılar değeri, o da yoksa saksının kendi asset değeri kullanılır. Boş: eski davranış.")]
+    public List<PlanterBaseStat> planterOwnBaseStats = new();
+
+    [Serializable]
+    public struct PlanterBaseStat
+    {
+        public PlanterSO planter;
+        public StatType statType;
+        public float value;
+    }
 
     [Header("Erken davranış erişimi (Bölüm 3.6)")]
     [Tooltip("Run başında açık gelen kilitler (ör. patlama ve elektrik kartları). Yalnız bu kilidi açan ağaç düğümü bu run'da satılmaz " +
@@ -104,6 +115,26 @@ public sealed class RunBalanceSO : ScriptableObject
     {
         RunBalanceSO balance = Active;
         return balance != null && balance.firstBehaviorOffer != null && balance.firstBehaviorOffer.Contains(type);
+    }
+
+    // Saksının taban stat'ı (Bölüm 3.9): önce bu saksıya özel değer, sonra bütün saksılar değeri; ikisi de yoksa false (asset değeri).
+    public static bool TryPlanterBaseStat(PlanterSO planter, StatType statType, out float value)
+    {
+        if (TryOwnPlanterBase(planter, statType, out value)) return true;
+        return TryPlanterBaseStat(statType, out value);
+    }
+
+    // Lab / denetim için kaynak ayrımı: değer bu saksıya özel listeden mi geliyor.
+    public static bool HasOwnPlanterBase(PlanterSO planter, StatType statType) => TryOwnPlanterBase(planter, statType, out _);
+
+    private static bool TryOwnPlanterBase(PlanterSO planter, StatType statType, out float value)
+    {
+        value = 0f;
+        RunBalanceSO balance = Active;
+        if (balance == null || planter == null || balance.planterOwnBaseStats == null) return false;
+        foreach (PlanterBaseStat entry in balance.planterOwnBaseStats)
+            if (entry.planter == planter && entry.statType == statType) { value = entry.value; return true; }
+        return false;
     }
 
     // Saksı taban stat'ı: denge setinde varsa o değer (bütün saksılar için), yoksa false.

@@ -172,15 +172,19 @@ namespace MechanicsTestLab
 
         // Bir stat'ın ham tabandan ve modifier listelerinden yeniden hesabı (sınırsız): hedefi "All" ya da bağlamla aynı olan
         // katkılar sayılır. includeAllTarget false: "All" hedefli global katkılar sayılmaz (saksının skor çarpanında olduğu gibi).
-        public static double Resolve(double baseValue, StatType stat, StatTarget context, IEnumerable<StatModifier> globals, IEnumerable<StatModifier> locals, bool includeAllTarget = true)
+        // subject: hesabın saksısı (Bölüm 3.9). Kural burada ayrıca yazılı (oyunun koduna sorulmaz): kapsamsız katkı her hesaba,
+        // kapsamlı katkı yalnız bayrağı eşleşen saksıya; saksısız hesap (oyuncu) kapsamlı katkı almaz.
+        public static double Resolve(double baseValue, StatType stat, StatTarget context, IEnumerable<StatModifier> globals, IEnumerable<StatModifier> locals, bool includeAllTarget = true,
+            PlanterScope subject = PlanterScope.All)
         {
+            bool InScope(StatModifier modifier) => modifier.planters == 0 || (modifier.planters & subject) != 0;
             var matching = new List<StatModifier>();
             if (globals != null)
                 foreach (StatModifier modifier in globals)
-                    if (modifier.statType == stat && ((modifier.target == StatTarget.All && includeAllTarget) || modifier.target == context)) matching.Add(modifier);
+                    if (modifier.statType == stat && ((modifier.target == StatTarget.All && includeAllTarget) || modifier.target == context) && InScope(modifier)) matching.Add(modifier);
             if (locals != null)
                 foreach (StatModifier modifier in locals)
-                    if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == context)) matching.Add(modifier);
+                    if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == context) && InScope(modifier)) matching.Add(modifier);
             return Stat(baseValue, matching, stat);
         }
 

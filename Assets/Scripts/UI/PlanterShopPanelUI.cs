@@ -266,8 +266,8 @@ public class PlanterShopPanelUI : MonoBehaviour
 
     private float EffectiveStat(PlanterSO data, StatType type)
     {
-        return StatCalculator.Calculate(data.GetBaseStat(type), type, StatTarget.Planter,
-            statManager != null ? statManager.GlobalModifiers : null, null);
+        // Oyunun saksı hesabı (kapsam dahil): saksıya özel etki dükkân kartında da yalnız o saksıda görünür.
+        return StatCalculator.ForPlanter(data, type, statManager != null ? statManager.GlobalModifiers : null, null);
     }
 
     private void Refresh()

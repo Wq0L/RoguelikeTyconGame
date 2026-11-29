@@ -169,20 +169,25 @@ namespace MechanicsTestLab
                 return;
             }
             text.Append("1) Taban: ").Append(baseValue.ToString("0.####"))
-                .Append(planterScope ? (RunBalanceSO.TryPlanterBaseStat(stat, out _) ? " (profilin denge setinden)" : " (saksı verisinden / varsayılan)") : " (temel stat seti)").Append('\n');
+                .Append(planterScope ? BaseSource(brain.EditorData, stat) : " (temel stat seti)").Append('\n');
 
             text.Append("2) Global modifier'lar (hedef All ya da ").Append(context).Append("):\n");
             var testPool = new List<StatModifier>(TestStats.Contributions);
             var bossPool = new List<StatModifier>(BossRewardManager.Instance != null ? BossRewardManager.Instance.OwnedModifiers : System.Array.Empty<StatModifier>());
             var loadoutPool = new List<StatModifier>(StartLoadoutManager.Instance != null ? StartLoadoutManager.Instance.OwnedModifiers : System.Array.Empty<StatModifier>());
             int globals = 0;
+            // Saksıya özel katkı (Bölüm 3.9) yalnız eşleşen saksının kapsamında sayılır; oyuncu kapsamında hiç sayılmaz (oyunun kuralı).
+            PlanterScope subject = planterScope ? PlanterScopes.Of(brain.EditorData) : PlanterScope.All;
             foreach (StatModifier modifier in stats.GlobalModifiers)
             {
                 if (modifier.statType != stat || (modifier.target != StatTarget.All && modifier.target != context)) continue;
+                if (!PlanterScopes.Applies(modifier.planters, subject)) continue;
                 globals++;
                 string source = Take(testPool, modifier) ? "TEST KATKISI" : Take(bossPool, modifier) ? "boss ödülü" : Take(loadoutPool, modifier) ? "başlangıç seçimi (çiftçi / tırpan)"
                     : "kaynağı kayıtlı değil (ağaç / temel güç kartı / geçici ödül etkisi)";
-                text.Append("   · ").Append(Operation(modifier)).Append("  ← ").Append(source).Append('\n');
+                text.Append("   · ").Append(Operation(modifier)).Append("  ← ").Append(source);
+                if (modifier.planters != PlanterScope.All) text.Append("  [yalnız ").Append(PlanterScopes.Label(modifier.planters)).Append(']');
+                text.Append('\n');
             }
             if (globals == 0) text.Append("   yok\n");
 
@@ -197,6 +202,7 @@ namespace MechanicsTestLab
                     foreach (StatModifier modifier in ground.RolledModifiers)
                     {
                         if (modifier.statType != stat || (modifier.target != StatTarget.All && modifier.target != StatTarget.Planter)) continue;
+                        if (!PlanterScopes.Applies(modifier.planters, subject)) continue;
                         tiles++;
                         GridPosition cell = grid.GetGridPosition();
                         text.Append("   · ").Append(Operation(modifier)).Append("  ← ").Append(ground.CurrentModifier.name).Append(" Sv ").Append(ground.Level)
@@ -219,7 +225,7 @@ namespace MechanicsTestLab
                         .Append(brain.GetRawSpawnInterval().ToString("0.###")).Append(" sn)\n");
                 float final = brain.GetFinalStat(stat);
                 text.Append("SONUÇ (oyunun çözülmüş değeri): ").Append(final.ToString("0.####")).Append('\n');
-                float without = StatCalculator.Calculate(baseValue, stat, StatTarget.Planter, TestStats.GlobalsWithoutTest(), brain.LocalModifiers);
+                float without = StatCalculator.ForPlanter(brain.EditorData, stat, TestStats.GlobalsWithoutTest(), brain.LocalModifiers);
                 text.Append("Test katkısı olmadan, rezonanstan önce (aynı hesaplayıcı): ").Append(without.ToString("0.####"))
                     .Append(" · test katkısıyla: ").Append(brain.GetOrdinaryStat(stat).ToString("0.####")).Append('\n');
             }
@@ -255,6 +261,11 @@ namespace MechanicsTestLab
             pool.RemoveAt(index);
             return true;
         }
+
+        // Saksı tabanının kaynağı (Bölüm 3.9): saksıya özel denge değeri, bütün saksılar denge değeri ya da saksı verisi.
+        internal static string BaseSource(PlanterSO planter, StatType stat) =>
+            RunBalanceSO.HasOwnPlanterBase(planter, stat) ? " (profilin denge setinden, bu saksıya özel)" :
+            RunBalanceSO.TryPlanterBaseStat(stat, out _) ? " (profilin denge setinden, bütün saksılar)" : " (saksı verisinden / varsayılan)";
 
         private static string Operation(StatModifier m) => m.operation switch
         {

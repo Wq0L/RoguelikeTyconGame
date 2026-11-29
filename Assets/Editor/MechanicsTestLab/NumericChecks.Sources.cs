@@ -100,7 +100,7 @@ namespace MechanicsTestLab
         {
             var locals = new List<StatModifier>();
             LocalModifiers(brain, locals);
-            return Arith.Resolve(brain.EditorData.GetBaseStat(stat), stat, StatTarget.Planter, Stats.GlobalModifiers, locals, includeAllTarget);
+            return Arith.Resolve(brain.EditorData.GetBaseStat(stat), stat, StatTarget.Planter, Stats.GlobalModifiers, locals, includeAllTarget, PlanterScopes.Of(brain.EditorData));
         }
 
         private static double Tolerance(double value) => 1e-4 * Math.Max(1d, Math.Abs(value));

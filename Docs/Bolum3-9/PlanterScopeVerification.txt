@@ -1,0 +1,87 @@
+PASS: 84 kontrol
+OK  Beş saksı asset'i yüklendi (1x1, 1x2, 1x3, 2x2, 2x3)
+OK  1x1 saksının kapsamı Size1x1
+OK  1x2 saksının kapsamı Size1x2
+OK  1x3 saksının kapsamı Size1x3
+OK  2x2 saksının kapsamı Size2x2
+OK  2x3 saksının kapsamı Size2x3
+OK  Yön önemsiz: 2x1 saksı 1x2 sayılır
+OK  Bilinmeyen boyut (3x3) ve saksısız hesap: bayrak yok (yalnız kapsamsız modifier'lar uygulanır)
+OK  Kapsamsız modifier her hesaba uygulanır (saksılı ya da saksısız)
+OK  Kapsamlı modifier saksısız hesaba (oyuncu statı, saksı belirtmeyen önizleme) uygulanmaz
+OK  Birden çok boyut: yalnız işaretli boyutlar
+OK  Lab etiketi: kapsamsız boş, kapsamlı "1x1, 1x2"
+OK  Değer eşitliği kapsamı da karşılaştırır (listeden silme doğru modifier'ı bulur)
+    Seçili profil: Run50_GecOyunV1 · denge seti: RunBalance_AlphaDengeV1
+OK  Seçili profilde taban eski kuralla aynı: 5 saksı × 26 stat = 130 değer
+OK  RunBalance_AlphaDengeV1: saksıya özel taban listesi boş (veri değişmedi)
+OK  RunBalance_DengeV1: saksıya özel taban listesi boş (veri değişmedi)
+OK  RunBalance_KirilmaV1: saksıya özel taban listesi boş (veri değişmedi)
+OK  RunBalance_XPV1: saksıya özel taban listesi boş (veri değişmedi)
+OK  Kapsamsız modifier'larla yeni hesap eski formülle bit düzeyinde aynı: 5200 hesap (40 rastgele set)
+OK  Asset ve prefab'lardaki 603 StatModifier (262 nesne) kapsamsız okunuyor: bütün saksılar, eski davranış
+OK  Kaynak taraması (314 dosya): saksı hesabının 12 çağrısı ortak yoldan, 7 doğrudan çağrının hepsi kapsamı geçiriyor
+OK  Geçici denge seti yalnız oturum için kuruldu
+OK  1x1'in kendi üretim tabanı (6) bütün saksılar değerinden (8) önce gelir: 6 = 6
+OK  1x2'nin kendi değeri yok: bütün saksılar değeri (8): 8 = 8
+OK  2x3'ün kendi nadirlik tabanı (12) asset değerinden önce gelir: 12 = 12
+OK  2x2'nin nadirliği listede yok: asset değeri: 0 = 0
+OK  Lab için kaynak ayrımı: saksıya özel / bütün saksılar
+OK  Ortak hesap saksının kendi tabanını kullanır: 6 = 6
+OK  Geçici profil kaldırıldı: taban yine seçili profilin değeri
+OK  Gerçek karo türleri: Su ve Kristal (zar: üretim −%10)
+OK  1x1: karo modifier'ı saksıya ulaşıyor (1 karo hücresi, taban × 0,9^1): 7.2 (beklenen 7.2)
+OK  1x2: karo modifier'ı saksıya ulaşıyor (2 karo hücresi, taban × 0,9^2): 6.48 (beklenen 6.48)
+OK  1x3: karo modifier'ı saksıya ulaşıyor (3 karo hücresi, taban × 0,9^3): 5.832 (beklenen 5.832)
+OK  2x2: karo modifier'ı saksıya ulaşıyor (4 karo hücresi, taban × 0,9^4): 5.2488 (beklenen 5.2488)
+OK  2x3: karo modifier'ı saksıya ulaşıyor (6 karo hücresi, taban × 0,9^6): 4.251528 (beklenen 4.251528)
+    Rezonans (Su / Kristal karoları): 1x1: yok | 1x2: yok | 1x3: wisdom@2 | 2x2: wisdom@2,crystal-garden@2 | 2x3: wisdom@3,crystal-garden@3
+OK  Rezonans: 2x2 ve 2x3'te XP ve nadirlik rezonansı aktif, 1x1'de yok
+OK  1x1: rezonans kapsamlı modifier'dan etkilenmedi
+OK  1x1 kapsamda: üretim × 0,80 (karonun üstüne): 5.76 (beklenen 5.76)
+OK  1x1: rezonans kapsamdan sonra, aynı sırayla uygulanıyor: 5.76 = 5.76
+OK  1x2: rezonans kapsamlı modifier'dan etkilenmedi
+OK  1x2 kapsamda: üretim × 0,80 (karonun üstüne): 5.184 (beklenen 5.184)
+OK  1x2: rezonans kapsamdan sonra, aynı sırayla uygulanıyor: 5.184 = 5.184
+OK  1x3: rezonans kapsamlı modifier'dan etkilenmedi
+OK  1x3 kapsam dışında: bütün değerler bit düzeyinde aynı
+OK  2x2: rezonans kapsamlı modifier'dan etkilenmedi
+OK  2x2 kapsam dışında: bütün değerler bit düzeyinde aynı
+OK  2x3: rezonans kapsamlı modifier'dan etkilenmedi
+OK  2x3 kapsam dışında: bütün değerler bit düzeyinde aynı
+OK  1x1: kapsamlı ×0,80 ve herkese ×0,90 birlikte (×0,72): 5.184 (beklenen 5.184)
+OK  2x2: yalnız herkese ×0,90: 4.72392 (beklenen 4.72392)
+OK  2x2: kapsamlı ve kapsamsız yüzdeler toplanır (1 + 0,50 + 0,25): 1.75 (beklenen 1.75)
+OK  1x1: yalnız kapsamsız yüzde: 1.25 (beklenen 1.25)
+OK  2x2 hasat XP'si gerçekten ×1,75: 1.75 (beklenen 1.75)
+OK  2x2: XP rezonansı kapsamlı katkının üstüne, aynı sırayla uygulanıyor: 2.625 = 2.625
+OK  2x3: hasat skoru ×2: 2 (beklenen 2)
+OK  1x3: hasat skoru aynı: 1 = 1
+OK  1x3: patlama şansı +0,30: 0.3 (beklenen 0.3)
+OK  1x2: patlama şansı aynı: 0 = 0
+OK  1x1 ham üretim aralığı tabanın altında: 0.36 sn
+OK  1x1: üretim alt sınırda (0,5 sn): 0.5 = 0.5
+OK  1x1: tabandan taşan hız nadirliğe dönüştü: 22.99527 (beklenen 22.99527)
+OK  2x2: alt sınır / taşma hesabı etkilenmedi
+OK  Silme kapsamıyla eşleşen modifier'ı çıkardı (yalnız kapsamı farklı eşi kaldı)
+OK  1x1: altın çarpanı geri döndü (önbellek yenilendi): 1 = 1
+OK  2x2: altın ×1,5 sürüyor: 1.5 (beklenen 1.5)
+OK  Kapsamlı (All hedefli) modifier oyuncu statına uygulanmadı: 0 = 0
+OK  Kapsamsız All modifier oyuncuya eskisi gibi uygulanıyor: 0.2 (beklenen 0.2)
+OK  Kapsamlı modifier toplanan gruba girmez, normal modifier olarak eklenir
+OK  ...ve yalnız 1x2'ye uygulanır: 5.832 (beklenen 5.832)
+OK  ...1x1 aynı: 7.2 = 7.2
+OK  1x1: modifier'lar kalkınca bütün değerler başlangıçla aynı
+OK  1x2: modifier'lar kalkınca bütün değerler başlangıçla aynı
+OK  1x3: modifier'lar kalkınca bütün değerler başlangıçla aynı
+OK  2x2: modifier'lar kalkınca bütün değerler başlangıçla aynı
+OK  2x3: modifier'lar kalkınca bütün değerler başlangıçla aynı
+OK  Lab kaynak dökümü: kapsamlı katkı 1x1'de var, 2x2'de yok (1 / 0)
+OK  Lab inceleme metni kapsamı yazıyor ("yalnız 1x1, 1x2")
+OK  2x2'nin inceleme metninde kapsamlı katkı yok
+OK  1x1: lab'in bağımsız aritmetiği oyunla aynı: 5.76 (beklenen 5.76)
+OK  1x2: lab'in bağımsız aritmetiği oyunla aynı: 5.184 (beklenen 5.184)
+OK  1x3: lab'in bağımsız aritmetiği oyunla aynı: 5.832 (beklenen 5.832)
+OK  2x2: lab'in bağımsız aritmetiği oyunla aynı: 5.2488 (beklenen 5.2488)
+OK  2x3: lab'in bağımsız aritmetiği oyunla aynı: 4.251528 (beklenen 4.251528)
+OK  Temizlik: oturum profili kaldırıldı, seçim dosyası değişmedi

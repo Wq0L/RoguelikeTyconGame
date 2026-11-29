@@ -202,8 +202,8 @@ public class PlanterBrain : MonoBehaviour
 
         float result = GetOrdinaryStat(statType);
 
-        // Only strongest unconditional resonance per stat is in this list.
-        result = StatCalculator.Calculate(result, statType, StatTarget.Planter, null, resonanceModifiers);
+        // Only strongest unconditional resonance per stat is in this list. Same planter scope as the ordinary stage (Bölüm 3.9).
+        result = StatCalculator.Calculate(result, statType, StatTarget.Planter, null, resonanceModifiers, true, PlanterScopes.Of(planterData));
         // Üretim tabanda: fazla hız nadir bitki şansına eklenir.
         if (statType == StatType.RareSpawnChance)
             result = StatCalculator.ClampStat(statType, result + GetSpawnOverflowRarity());
@@ -215,31 +215,21 @@ public class PlanterBrain : MonoBehaviour
     // Taban uygulanmadan üretim süresi (skill + tile + rezonans). Tabanın altındaki payı nadirliğe dönüşür.
     public float GetRawSpawnInterval()
     {
-        float ordinary = StatCalculator.CalculateRaw(planterData.GetBaseStat(StatType.PlantSpawnRate), StatType.PlantSpawnRate,
-            StatTarget.Planter, StatManager.Instance != null ? StatManager.Instance.GlobalModifiers : null, localModifiers);
-        return StatCalculator.CalculateRaw(ordinary, StatType.PlantSpawnRate, StatTarget.Planter, null, resonanceModifiers);
+        float ordinary = StatCalculator.ForPlanterRaw(planterData, StatType.PlantSpawnRate, Globals, localModifiers);
+        return StatCalculator.CalculateRaw(ordinary, StatType.PlantSpawnRate, StatTarget.Planter, null, resonanceModifiers, true, PlanterScopes.Of(planterData));
     }
 
     public float GetSpawnOverflowRarity() => StatCalculator.SpawnOverflowRarity(GetRawSpawnInterval());
 
-    public float GetOrdinaryStat(StatType statType)
-    {
-        return StatCalculator.Calculate(
-            planterData.GetBaseStat(statType),
-            statType,
-            StatTarget.Planter,
-            StatManager.Instance != null ? StatManager.Instance.GlobalModifiers : null,
-            localModifiers
-        );
+    // Saksının rezonanstan önceki değeri: kendi tabanı + global + altındaki karolar, saksının kapsamıyla (StatCalculator.ForPlanter).
+    public float GetOrdinaryStat(StatType statType) => StatCalculator.ForPlanter(planterData, statType, Globals, localModifiers);
 
-    }
+    private static IReadOnlyList<StatModifier> Globals => StatManager.Instance != null ? StatManager.Instance.GlobalModifiers : null;
 
     public float GetHarvestXP(float sourceElectricMultiplier = 1f) => GetOrdinaryStat(StatType.XPGainMultiplier) *
         Mathf.Max(sourceElectricMultiplier, ResonanceManager.Multiplier(activeResonances, StatType.XPGainMultiplier));
 
-    public float GetHarvestScore(PlantRarity rarity) => StatCalculator.Calculate(
-        planterData.GetBaseStat(StatType.HarvestScoreMultiplier), StatType.HarvestScoreMultiplier, StatTarget.Planter,
-        StatManager.Instance != null ? StatManager.Instance.GlobalModifiers : null, localModifiers, false) *
+    public float GetHarvestScore(PlantRarity rarity) => StatCalculator.ForPlanter(planterData, StatType.HarvestScoreMultiplier, Globals, localModifiers, false) *
         ResonanceManager.Multiplier(activeResonances, StatType.HarvestScoreMultiplier, rarity);
 
     // Davranışın kendi hesaplanan hasarına bir kez: rezonans (Güçlendirilmiş Hasat) × uzmanlaşma × boss ödülü (Yıkım Gücü).

@@ -101,9 +101,10 @@ public class StatManager : MonoBehaviour
 
     public void AddToSummedGroup(StatModifier modifier)
     {
-        if (modifier.operation != ModifierOperation.MorePercent)
+        // Grup (stat, hedef) ile anahtarlanır ve kapsamsızdır: saksıya özel (Bölüm 3.9) bir katkı gruba girerse kapsamı kaybolurdu.
+        if (modifier.operation != ModifierOperation.MorePercent || modifier.planters != PlanterScope.All)
         {
-            Debug.LogError($"AddToSummedGroup: yalnız MorePercent toplanır ({modifier.statType} {modifier.operation}); normal modifier olarak eklendi.");
+            Debug.LogError($"AddToSummedGroup: yalnız kapsamsız MorePercent toplanır ({modifier.statType} {modifier.operation} {modifier.planters}); normal modifier olarak eklendi.");
             AddGlobalModifier(modifier);
             return;
         }

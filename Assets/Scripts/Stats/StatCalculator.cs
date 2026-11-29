@@ -14,14 +14,30 @@ public static class StatCalculator
     public static float SpawnOverflowRarity(float rawInterval) => rawInterval >= MinimumSpawnInterval ? 0f :
         OverflowRarityPerLog * Mathf.Log(MinimumSpawnInterval / Mathf.Max(1e-4f, rawInterval));
 
+    // subject: hesabın saksısı (Bölüm 3.9, PlanterScope). Varsayılan (saksısız) kapsamlı modifier'ları almaz; kapsamsız her modifier
+    // eskisi gibi uygulanır. Saksı statı için ForPlanter kullanılır: taban ve kapsam saksıdan okunur.
     public static float Calculate(
         float baseValue,
         StatType statType,
         StatTarget contextTarget,
         IReadOnlyList<StatModifier> globalModifiers,
         IReadOnlyList<StatModifier> localModifiers,
-        bool includeGlobalAll = true
-    ) => ClampStat(statType, CalculateRaw(baseValue, statType, contextTarget, globalModifiers, localModifiers, includeGlobalAll));
+        bool includeGlobalAll = true,
+        PlanterScope subject = PlanterScope.All
+    ) => ClampStat(statType, CalculateRaw(baseValue, statType, contextTarget, globalModifiers, localModifiers, includeGlobalAll, subject));
+
+    // Saksı statının tek hesabı (Bölüm 3.9): saksının tabanı (denge setindeki saksıya özel / bütün saksılar değeri dahil) + global +
+    // yerel (karo) katkılar, saksının kapsamıyla. Oyun (PlanterBrain), dükkân, simülatör, ekonomi analizörü ve lab bu yoldan hesaplar;
+    // böylece kapsam kuralı hiçbir yardımcı hesapta atlanmaz. Rezonans aşaması ayrıdır (çağıran, aynı kapsamla ikinci kez uygular).
+    public static float ForPlanter(PlanterSO planter, StatType statType, IReadOnlyList<StatModifier> globalModifiers,
+        IReadOnlyList<StatModifier> localModifiers, bool includeGlobalAll = true) =>
+        Calculate(planter != null ? planter.GetBaseStat(statType) : StatDefaults.GetDefaultBase(statType), statType, StatTarget.Planter,
+            globalModifiers, localModifiers, includeGlobalAll, PlanterScopes.Of(planter));
+
+    public static float ForPlanterRaw(PlanterSO planter, StatType statType, IReadOnlyList<StatModifier> globalModifiers,
+        IReadOnlyList<StatModifier> localModifiers, bool includeGlobalAll = true) =>
+        CalculateRaw(planter != null ? planter.GetBaseStat(statType) : StatDefaults.GetDefaultBase(statType), statType, StatTarget.Planter,
+            globalModifiers, localModifiers, includeGlobalAll, PlanterScopes.Of(planter));
 
     // Aynı kurallar, sınır uygulanmadan (tabanı aşan üretim hızını ölçmek için).
     public static float CalculateRaw(
@@ -30,7 +46,8 @@ public static class StatCalculator
         StatTarget contextTarget,
         IReadOnlyList<StatModifier> globalModifiers,
         IReadOnlyList<StatModifier> localModifiers,
-        bool includeGlobalAll = true
+        bool includeGlobalAll = true,
+        PlanterScope subject = PlanterScope.All
     )
     {
         float flatBonus = 0f;
@@ -49,6 +66,7 @@ public static class StatCalculator
             ref moreMultiplier,
             ref hasSetValue,
             ref setValue,
+            subject,
             includeGlobalAll
         );
 
@@ -60,7 +78,8 @@ public static class StatCalculator
             ref addPercentBonus,
             ref moreMultiplier,
             ref hasSetValue,
-            ref setValue
+            ref setValue,
+            subject
         );
 
         float finalValue = hasSetValue ? setValue : baseValue;
@@ -81,6 +100,7 @@ public static class StatCalculator
         ref float moreMultiplier,
         ref bool hasSetValue,
         ref float setValue,
+        PlanterScope subject,
         bool includeAll = true
     )
     {
@@ -96,6 +116,9 @@ public static class StatCalculator
                 continue;
 
             if (!TargetMatches(modifier.target, contextTarget))
+                continue;
+
+            if (!PlanterScopes.Applies(modifier.planters, subject))
                 continue;
 
             switch (modifier.operation)

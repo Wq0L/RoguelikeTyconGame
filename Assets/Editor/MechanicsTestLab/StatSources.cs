@@ -95,14 +95,18 @@ namespace MechanicsTestLab
                 into.Add(new StatSource
                 {
                     Kind = SourceKind.Base, Stat = stat, Scope = scope,
-                    Name = planterScope ? (RunBalanceSO.TryPlanterBaseStat(stat, out _) ? "profilin denge seti" : "saksı verisi / varsayılan") : "temel stat seti",
+                    Name = planterScope ? (RunBalanceSO.HasOwnPlanterBase(brain.EditorData, stat) ? "profilin denge seti (bu saksıya özel)"
+                        : RunBalanceSO.TryPlanterBaseStat(stat, out _) ? "profilin denge seti" : "saksı verisi / varsayılan") : "temel stat seti",
                     Value = planterScope ? brain.EditorData.GetBaseStat(stat) : stats.GetBaseStat(stat),
                 });
 
             // Global modifier'lar: bilinen sahiplerin kayıtlarıyla eşleştirilir.
             var remaining = new List<StatModifier>();
+            // Saksıya özel katkı (Bölüm 3.9) yalnız eşleşen saksıda; oyuncu kapsamında hiç (oyunun kuralı: PlanterScopes.Applies).
+            PlanterScope subject = planterScope ? PlanterScopes.Of(brain.EditorData) : PlanterScope.All;
             foreach (StatModifier modifier in stats.GlobalModifiers)
-                if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == context)) remaining.Add(modifier);
+                if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == context) && PlanterScopes.Applies(modifier.planters, subject))
+                    remaining.Add(modifier);
 
             foreach (StatModifier modifier in TestStats.Contributions)
                 Claim(remaining, modifier, into, SourceKind.Test, "test katkısı", scope, "", -1f);
@@ -152,7 +156,8 @@ namespace MechanicsTestLab
                 Add(into, new StatSource
                 {
                     Kind = SourceKind.Unknown, Name = "global modifier", Stat = stat, Operation = modifier.operation, Value = modifier.value, Scope = scope,
-                    Condition = "oyun bu katkının kaynağını tutmuyor (toplanmayan temel güç kartı olabilir)",
+                    Condition = "oyun bu katkının kaynağını tutmuyor (toplanmayan temel güç kartı olabilir)" +
+                                (modifier.planters != PlanterScope.All ? " · yalnız " + PlanterScopes.Label(modifier.planters) + " saksılar" : ""),
                 });
 
             if (!planterScope) return;
@@ -162,7 +167,7 @@ namespace MechanicsTestLab
                 if (ground == null || ground.CurrentModifier == null) continue;
                 GridPosition cell = grid.GetGridPosition();
                 foreach (StatModifier modifier in ground.RolledModifiers)
-                    if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == StatTarget.Planter))
+                    if (modifier.statType == stat && (modifier.target == StatTarget.All || modifier.target == StatTarget.Planter) && PlanterScopes.Applies(modifier.planters, subject))
                         into.Add(new StatSource
                         {
                             Kind = SourceKind.Tile, Name = $"{ground.CurrentModifier.name} Sv {ground.Level} @ ({cell.x}, {cell.z})", Stat = stat,

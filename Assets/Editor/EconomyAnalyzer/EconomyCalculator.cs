@@ -108,21 +108,21 @@ namespace ClickerGame.EconomyAnalysis
             float Player(StatType stat) => StatCalculator.Calculate(profile.coreStats.GetBaseStat(stat), stat, StatTarget.Player, global, null);
             float Planter(StatType stat)
             {
-                float ordinary = StatCalculator.Calculate(profile.planter.GetBaseStat(stat), stat, StatTarget.Planter, global, local);
-                return StatCalculator.Calculate(ordinary, stat, StatTarget.Planter, null, resonanceModifiers);
+                // Oyunun saksı hesabı (PlanterBrain ile aynı yol, kapsam dahil).
+                float ordinary = StatCalculator.ForPlanter(profile.planter, stat, global, local);
+                return StatCalculator.Calculate(ordinary, stat, StatTarget.Planter, null, resonanceModifiers, true, PlanterScopes.Of(profile.planter));
             }
             // PlanterBrain: tabanın altına inemeyen üretim hızı nadirliğe dönüşür.
-            float rawSpawn = StatCalculator.CalculateRaw(StatCalculator.CalculateRaw(profile.planter.GetBaseStat(StatType.PlantSpawnRate),
-                StatType.PlantSpawnRate, StatTarget.Planter, global, local), StatType.PlantSpawnRate, StatTarget.Planter, null, resonanceModifiers);
+            float rawSpawn = StatCalculator.CalculateRaw(StatCalculator.ForPlanterRaw(profile.planter, StatType.PlantSpawnRate, global, local),
+                StatType.PlantSpawnRate, StatTarget.Planter, null, resonanceModifiers, true, PlanterScopes.Of(profile.planter));
             float rareBonus = StatCalculator.ClampStat(StatType.RareSpawnChance, Planter(StatType.RareSpawnChance) + StatCalculator.SpawnOverflowRarity(rawSpawn));
             // RoundManager requests StatTarget.All, not Round.
             float duration = StatCalculator.Calculate(profile.coreStats.GetBaseStat(StatType.RoundDuration),
                 StatType.RoundDuration, StatTarget.All, global, null);
             float rawDuration = Mathf.Clamp(row.durationOverride > 0 ? row.durationOverride : duration, 30, 90);
             float tempo = Mathf.Max(1f, rawDuration / RoundManager.RoundSecondsCap);
-            float ordinaryScore = Player(StatType.HarvestScoreMultiplier) * StatCalculator.Calculate(
-                profile.planter.GetBaseStat(StatType.HarvestScoreMultiplier), StatType.HarvestScoreMultiplier,
-                StatTarget.Planter, global, local, false);
+            float ordinaryScore = Player(StatType.HarvestScoreMultiplier) *
+                StatCalculator.ForPlanter(profile.planter, StatType.HarvestScoreMultiplier, global, local, false);
             var input = new EconomyInput
             {
                 Planter = profile.planter, Health = profile.healthScaling, Round = round, SpawnerCount = spawners,
