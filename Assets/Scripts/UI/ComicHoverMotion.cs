@@ -10,6 +10,8 @@ public class ComicHoverMotion : MonoBehaviour, IPointerEnterHandler, IPointerExi
     // Boşta nefes (11 Kasım 2026, ana menü: "butonlar nefes alabilir"): ölçek bu oranda yavaşça büyüyüp küçülür. 0 = kapalı
     // (oyunun öbür butonları değişmez). Hover geçişi sürerken durur, geçiş bitince kaldığı ölçeğin üstünde devam eder.
     public float breathe=0, breathePeriod=2.8f, breathePhase=0;
+    // Yalnız fare üstündeyken nefes al (29 Kasım 2026, seçim ekranı kartları: "üstüne getirince nefes almalı"). Kapalıyken eski davranış.
+    public bool breatheOnlyOnHover=false;
     Vector3 restScale;
     Quaternion restRotation;
     Button button;
@@ -18,6 +20,7 @@ public class ComicHoverMotion : MonoBehaviour, IPointerEnterHandler, IPointerExi
     Coroutine hoverTween;
     void Update(){
         if(breathe<=0||hoverTween!=null)return;
+        if(breatheOnlyOnHover&&(!over||down||(button!=null&&!button.IsInteractable())))return;
         float s=1+breathe*Mathf.Sin(Time.unscaledTime*2*Mathf.PI/Mathf.Max(.1f,breathePeriod)+breathePhase);
         transform.localScale=restScale*(targetScale*s);
     }

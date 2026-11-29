@@ -43,8 +43,12 @@ public static class TileBuffText
         return sb.ToString();
     }
 
-    public static string Signed(float value) => (value >= 0f ? "+" : "−") +
-        System.Math.Abs(value).ToString("0.##", CultureInfo.InvariantCulture);
+    // Sayılar dilin kuralıyla (26 Kasım 2026: Türkçede ondalık virgül; önce hep nokta yazılıyordu, "+20.07%").
+    public static string Signed(float value) => (value >= 0f ? "+" : "−") + GameText.Number(System.Math.Abs(value), "0.##");
+
+    // Yüzde işareti dilin yerinde: Türkçe "+%20,07", İngilizce "+20.07%" (ui.format.percent).
+    public static string SignedPercent(float value) => (value >= 0f ? "+" : "−") +
+        GameText.Format("ui.format.percent", GameText.Number(System.Math.Abs(value), "0.##"));
 
     public static string Modifier(StatModifier mod) => Name(mod.statType) + " " + Amount(mod);
 
@@ -56,11 +60,11 @@ public static class TileBuffText
         bool percent = mod.operation == ModifierOperation.AddPercent || mod.operation == ModifierOperation.MorePercent;
         bool chance = mod.statType == StatType.ExplosionChance || mod.statType == StatType.DuplicateChance || mod.statType == StatType.CritChance ||
             mod.statType == StatType.TornadoChance || mod.statType == StatType.BoomerangChance || mod.statType == StatType.ElectricChance;
-        string amount = percent || chance ? Signed(mod.value * 100f) + "%" : Signed(mod.value);
+        string amount = percent || chance ? SignedPercent(mod.value * 100f) : Signed(mod.value);
         // Crystal is already expressed in percentage points; never multiply its flat value by 100.
-        if (!percent && mod.statType == StatType.RareSpawnChance) amount += "%" + PointsUnit;
+        if (!percent && mod.statType == StatType.RareSpawnChance) amount = SignedPercent(mod.value) + PointsUnit;
         if (mod.operation == ModifierOperation.Flat && chance) amount += PointsUnit;
-        if (mod.operation == ModifierOperation.Set) amount = mod.value.ToString("0.##", CultureInfo.InvariantCulture) + (chance ? RateUnit : "");
+        if (mod.operation == ModifierOperation.Set) amount = GameText.Number(mod.value, "0.##") + (chance ? RateUnit : "");
         return amount;
     }
 
@@ -90,7 +94,7 @@ public static class TileBuffText
     public static float SpawnRarityAtFloor(IReadOnlyList<StatModifier> modifiers) =>
         StatCalculator.SpawnOverflowRarity(StatCalculator.MinimumSpawnInterval * SpawnFactor(modifiers));
 
-    public static string Points(float value) => "+" + value.ToString("0.#", CultureInfo.InvariantCulture);
+    public static string Points(float value) => "+" + GameText.Number(value, "0.#");
 
     // "Sv 0 → Sv 1"; kısa hali "Sv 0 → 1" (İngilizcede "Lv").
     public static string LevelChange(int from, int to, ChangeColors colors = default, bool shortForm = false)
@@ -145,11 +149,11 @@ public static class TileBuffText
     public static string Resonance(ActiveResonance resonance)
     {
         if (resonance.effects == null || resonance.effects.Count == 0)
-            return Name(resonance.statType) + " " + Signed((resonance.multiplier - 1f) * 100f) + "%";
+            return Name(resonance.statType) + " " + SignedPercent((resonance.multiplier - 1f) * 100f);
         var lines = new List<string>();
         foreach (var effect in resonance.effects)
         {
-            string multiplier = "×" + (1f + effect.value).ToString("0.##", CultureInfo.InvariantCulture);
+            string multiplier = "×" + GameText.Number(1f + effect.value, "0.##");
             switch (effect.kind)
             {
                 case ResonanceEffectKind.Resources: lines.Add(GameText.Format("ui.resonance.resources", multiplier)); break;
@@ -164,8 +168,8 @@ public static class TileBuffText
                     lines.Add(GameText.Format("ui.resonance.behavior_damage", string.Join(" / ", names), multiplier)); break;
                 default:
                     lines.Add(effect.statType == StatType.RareSpawnChance
-                        ? GameText.Format("ui.resonance.rarity", effect.value.ToString("0.##", CultureInfo.InvariantCulture))
-                        : Name(effect.statType) + " " + (effect.statType == StatType.PlantSpawnRate ? Signed(effect.value * 100f) + "%" : multiplier)); break;
+                        ? GameText.Format("ui.resonance.rarity", GameText.Number(effect.value, "0.##"))
+                        : Name(effect.statType) + " " + (effect.statType == StatType.PlantSpawnRate ? SignedPercent(effect.value * 100f) : multiplier)); break;
             }
         }
         return string.Join(" · ", lines);

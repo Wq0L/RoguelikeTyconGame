@@ -125,7 +125,50 @@ public class CardSelectionUI : MonoBehaviour
             }
         }
 
+        FitSkipButton();
         DealCards();
+    }
+
+    // Alçak tuvalde ATLA kartlara binmesin (26 Kasım 2026: 21:9'da tuval ~935 birim boyunda, ATLA ortadaki kartın alt şeridine
+    // ~20 birim biniyordu). Sahnedeki yer esas: kartlarla arası yetiyorsa düğme orada kalır. Yetmiyorsa kalan seçim plakasının
+    // sağına, aynı hizaya geçer. Ölçüler sahnedeki rect'lerden okunur (kartın dinlenme hâli: dağıtım ölçeği / dönüşü sayılmaz).
+    private const float SkipGap = 16f;
+    private Vector2 skipHome;
+    private bool skipHomeSaved;
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (isActiveAndEnabled && skipButton != null && skipButton.gameObject.activeInHierarchy) FitSkipButton();
+    }
+
+    private void FitSkipButton()
+    {
+        if (skipButton == null) return;
+        var skip = (RectTransform)skipButton.transform;
+        var parent = skip.parent as RectTransform;
+        if (parent == null) return;
+        if (!skipHomeSaved) { skipHome = skip.anchoredPosition; skipHomeSaved = true; }
+        Rect area = parent.rect;
+        Vector2 anchorRef = new Vector2(area.xMin + skip.anchorMin.x * area.width, area.yMin + skip.anchorMin.y * area.height);
+        float cardBottom = float.MaxValue;
+        foreach (CardUI slot in cardSlots)
+        {
+            if (slot == null || !slot.gameObject.activeSelf) continue;
+            var card = (RectTransform)slot.transform;
+            float centre = parent.InverseTransformPoint(card.parent.TransformPoint(card.localPosition)).y;
+            cardBottom = Mathf.Min(cardBottom, centre + card.rect.yMin);
+        }
+        float homeTop = anchorRef.y + skipHome.y + skip.rect.height * (1f - skip.pivot.y);
+        RectTransform plate = remainingLabel != null ? remainingLabel.transform.parent as RectTransform : null;
+        if (cardBottom == float.MaxValue || plate == null || cardBottom - SkipGap >= homeTop)
+        {
+            skip.anchoredPosition = skipHome;
+            return;
+        }
+        Rect p = plate.rect;
+        Vector3 right = parent.InverseTransformPoint(plate.TransformPoint(new Vector3(p.xMax, p.center.y, 0f)));
+        Vector2 pivotAt = new Vector2(right.x + SkipGap + skip.rect.width * skip.pivot.x, right.y - skip.rect.height * (.5f - skip.pivot.y));
+        skip.anchoredPosition = pivotAt - anchorRef;
     }
 
     // Bungee küçük harfi de büyük çizer: Türkçede "i" noktasız "I" çıkmasın (ComicKit.TurkishCaps). Bir kez.
@@ -473,6 +516,10 @@ public class CardSelectionUI : MonoBehaviour
     private void OnLanguageChanged()
     {
         if (ShownRemaining > 0 && remaining != null) SetRemaining(ShownRemaining);
+        // Kartların kendi yazıları da (26 Kasım 2026; önceden yalnız kutu yenileniyordu).
+        if (cardSlots != null)
+            foreach (CardUI slot in cardSlots)
+                if (slot != null && slot.gameObject.activeInHierarchy) slot.RefreshText();
         ShowInfo();
     }
 

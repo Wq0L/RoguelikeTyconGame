@@ -41,7 +41,7 @@ public static class ResonancePresentationVerification
             if(stage==2){Check(VFXManager.Instance.HasPendingResonances&&Playing().Length==0,"Interrupted transition preserves queue");GameManager.Instance.StartGame();stage++;next=Time.unscaledTime+.9f;return;}
             if(stage==3){
                 Check(!VFXManager.Instance.HasPendingResonances&&Playing().Length==1,"Round presents one final upgrade per planter");burst=Playing()[0];var label=burst.GetComponentInChildren<TextMeshPro>();
-                Check(label.text.Contains("REZONANS!")&&label.text.Contains("900%"),"Final tier and highlighted heading displayed");
+                Check(label.text.Contains("REZONANS!")&&label.text.Contains(GameText.Format("ui.format.percent","900")),"Final tier and highlighted heading displayed");
                 var damagePrefab=(FloatingText)Field(typeof(VFXManager),"floatingTextPrefab").GetValue(VFXManager.Instance);
                 var damageLabel=(TextMeshPro)Field(typeof(FloatingText),"textMesh").GetValue(damagePrefab);
                 Check(label.font==damageLabel.font&&label.fontSharedMaterial==damageLabel.fontSharedMaterial&&label.alpha>.99f,"Damage text font/material shared and fully readable");

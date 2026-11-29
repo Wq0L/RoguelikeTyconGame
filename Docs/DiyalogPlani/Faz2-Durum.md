@@ -150,7 +150,9 @@ Menüde tıklamayı Play'de senin görmen gerekiyor.
 - Kapris satırı Gezgin Bereket'e uymuyordu ("istediği" yerine "yaptığı").
 - Daraltılmış kutu kart ekranında karta biniyordu. Bu artık geçersiz: kutu arkayı kapatıyor.
 
-## Geri bildirim: çiftçi ve tırpan seçimi öğretilmiyor (11 Kasım 2026) — YAPILACAK
+## Geri bildirim: çiftçi ve tırpan seçimi öğretilmiyor (11 Kasım 2026) — KAPANDI (26 Kasım)
+
+**26 Kasım, kullanıcı kararı: böyle kalsın.** Dört nokta ekran yazılarında var (26 Kasım yazı elden geçirmesi): "ÇİFTÇİ · nasıl oynayacağın", "TIRPAN · nasıl keseceğin", alt başlık "Seçimin bu deneme boyunca geçerli", kilitli kartta "KİLİTLİ · GÖREV". Eri'ye ek cümle eklenmedi. Kapalı testte bu ekranın anlaşılıp anlaşılmadığı sorulabilir.
 
 Kullanıcının aldığı geri bildirim: tutorial, çiftçi ve tırpan seçiminin **ne anlama geldiğini** anlatmıyor.
 

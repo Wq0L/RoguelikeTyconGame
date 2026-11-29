@@ -118,6 +118,8 @@ public static class XPV1Verification
     static List<TileCardOffer> Offers => F<List<TileCardOffer>>(Cards, "currentCards");
     static void Add(string name, Func<double> run) => steps.Enqueue((name, run));
     static string Pct(float v) => (v * 100f).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+    // Kartta yazıldığı gibi (26 Kasım 2026: dilin sayı biçimi ve yüzde yeri, Türkçe "+%5").
+    static string CardPct(float percent) => "+" + GameText.Format("ui.format.percent", GameText.Number(percent, "0.##"));
     static bool Near(double a, double b, double relative = 1e-5) => Math.Abs(a - b) <= relative * Math.Max(1d, Math.Max(Math.Abs(a), Math.Abs(b)));
     static float XpStat => Stats.GetFinalStat(StatType.XPGainMultiplier, StatTarget.Planter);
     static float GroupTotal => Stats.SummedGroupTotal(StatType.XPGainMultiplier, StatTarget.Planter);
@@ -470,7 +472,7 @@ public static class XPV1Verification
         Require(a.IsSummed && a.Modifiers.Count == 1 && new[] { .02f, .03f, .04f, .05f }.Contains(a.Modifiers[0].value) && a.Modifiers[0].target == StatTarget.Planter,
             $"A rolled \"XP kazancı\" base card belongs to the summed group and keeps the old values (+2 / +3 / +4 / +5 %; this one +{Pct(a.Modifiers[0].value)} %)");
         string text = SlotText(a);
-        Require(text == CardUI.SummedText(a) && text.Contains("Toplanır:") && text.Contains("+0%") && text.Contains("+" + Pct(a.Modifiers[0].value) + "%"),
+        Require(text == CardUI.SummedText(a) && text.Contains("Toplanır:") && text.Contains(CardPct(0f)) && text.Contains(CardPct(a.Modifiers[0].value * 100f)),
             $"The card says what will happen: \"{text.Replace("\n", " / ")}\"");
         v1 = a.Modifiers[0].value;
         Pick(a);
@@ -478,7 +480,7 @@ public static class XPV1Verification
         Must(b != null, "no second XP base card");
         v2 = b.Modifiers[0].value;
         string second = SlotText(b);
-        Require(second.Contains("+" + Pct(v1) + "%") && second.Contains("+" + Pct(v1 + v2) + "%"),
+        Require(second.Contains(CardPct(v1 * 100f)) && second.Contains(CardPct((v1 + v2) * 100f)),
             $"The second card shows the group total before and after: \"{second.Replace("\n", " / ")}\"");
         Pick(b);
         float ratio = XpStat / xpBefore;

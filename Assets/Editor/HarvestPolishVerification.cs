@@ -97,23 +97,26 @@ public static class HarvestPolishVerification
             Require(cell.RolledModifiers.Count == offer.Modifiers.Count, "Offer modifier count");
             Require(cell.RolledModifiers[0].value == offer.Modifiers[0].value, "Displayed roll equals applied roll");
             string displayed = TileBuffText.Modifiers(offer.Modifiers);
-            Require(displayed.Contains("%") && displayed.Contains("XP"), "Percentage card text");
+            // 26 Kasım 2026: stat adı dilin tablosundan (Türkçede "XP" artık "TP").
+            Require(displayed.Contains("%") && displayed.Contains(TileBuffText.Name(offer.Modifiers[0].statType)), "Percentage card text");
             Require(TileBuffText.Modifier(new StatModifier { statType=StatType.RareSpawnChance,
-                operation=ModifierOperation.Flat,value=15 }).Contains("15% puan"), "Crystal units");
+                operation=ModifierOperation.Flat,value=15 }).Contains(GameText.Format("ui.format.percent", "15") + " " + GameText.Get("ui.unit.points")), "Crystal units");
             var tier2 = new ActiveResonance { tileType=TileModifierType.Damage, statType=StatType.PlanterDamageMultiplier, requiredCount=2, multiplier=2 };
             var tier3 = new ActiveResonance { tileType=TileModifierType.Damage, statType=StatType.PlanterDamageMultiplier, requiredCount=3, multiplier=4 };
             Require(ResonanceManager.IsNewTier(tier2, new List<ActiveResonance>()), "Placement unlock");
             Require(!ResonanceManager.IsNewTier(tier2, new List<ActiveResonance>{tier2}), "No duplicate unlock");
             Require(ResonanceManager.IsNewTier(tier3, new List<ActiveResonance>{tier2}), "Tier upgrade unlock");
             Require(!ResonanceManager.IsNewTier(tier2, new List<ActiveResonance>{tier3}), "No downgrade unlock");
-            Require(TileBuffText.Resonance(tier2).Contains("+100%"), "Resonance percentage");
+            Require(TileBuffText.Resonance(tier2).Contains("+" + GameText.Format("ui.format.percent", "100")), "Resonance percentage");
             var mat = Resources.Load<Material>("ResonanceBurst");
             Require(mat != null && !ShaderUtil.ShaderHasError(mat.shader), "Burst shader");
             var cardPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/UI/Grid Mutation Card.prefab");
             var card = Object.Instantiate(cardPrefab); cleanup.Add(card);
             card.GetComponent<CardUI>().Setup(offer, _ => {});
             var buff = card.transform.Find("Buff Value").GetComponent<TextMeshProUGUI>();
-            Require(buff.text == displayed && !buff.raycastTarget, "Serialized card label");
+            // Tek değerli kart yalnız değeri yazar (adı kartın efekt satırında), çok değerli kart her satırı adıyla.
+            string onCard = offer.Modifiers.Count == 1 ? TileBuffText.Amount(offer.Modifiers[0]) : displayed;
+            Require(buff.text == onCard && !buff.raycastTarget, "Serialized card label");
             RenderCard(cardPrefab, offer);
             RenderBurst(mat);
             Debug.Log("HARVEST_POLISH_VERIFICATION_PASS");

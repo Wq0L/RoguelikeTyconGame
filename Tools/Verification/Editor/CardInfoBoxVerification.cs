@@ -164,6 +164,18 @@ public static class CardInfoBoxVerification
                     string language = Languages[languageIndex];
                     CardSelectionUI.Describe(Slots[1].Offer, Slots[1].ShowsSpawnFloor, out string title, out string body);
                     Check(Title.text == title && Body.text == body, $"[{language}] dil değişince kutu hemen yeni dilde", $"'{Title.text}'");
+                    // 26 Kasım 2026: kartların kendi yazıları da yeni dilde (ad ve nadirlik; önceden eski dilde kalıyordu).
+                    var stale = new List<string>();
+                    foreach (CardUI slot in Slots.Where(s => s.isActiveAndEnabled && s.Offer != null && s.Offer.Tile != null && !s.Offer.IsBaseStat))
+                    {
+                        var name = (TMP_Text)typeof(CardUI).GetField("nameText", Any).GetValue(slot);
+                        var rarity = (TMP_Text)typeof(CardUI).GetField("rarityText", Any).GetValue(slot);
+                        string wantRarity = TileBuffText.RarityName(slot.Offer.Rarity).ToUpper(GameText.Culture);
+                        if (name.text != slot.Offer.Tile.DisplayName || !slot.Offer.IsUpgrade && rarity.text != wantRarity)
+                            stale.Add($"{slot.name}: '{name.text}' / '{rarity.text}' (beklenen '{slot.Offer.Tile.DisplayName}' / '{wantRarity}')");
+                    }
+                    Check(stale.Count == 0, $"[{language}] dil değişince kartların adı ve nadirliği de yeni dilde",
+                        stale.Count == 0 ? string.Join(" | ", Slots.Where(s => s.isActiveAndEnabled).Select(s => ((TMP_Text)typeof(CardUI).GetField("nameText", Any).GetValue(s)).text)) : string.Join(" | ", stale));
                     FitChecks(language);
                     Capture(language + ".png");
                     languageIndex++;
@@ -251,6 +263,19 @@ public static class CardInfoBoxVerification
         float gap = box.yMin - Slots.Where(s => s.isActiveAndEnabled).Max(s => ScreenRect((RectTransform)s.transform).yMax);
         Check(hits.Count == 0, tag + "kutu kartlara, ATLA'ya, kalan seçime ve kaynak göstergelerine binmiyor",
             hits.Count == 0 ? $"kutu {Fmt(box)}, kartlarla arası {gap:0} px" : string.Join(" | ", hits));
+        // 26 Kasım 2026: ATLA hiçbir ekran boyutunda kartlara ve kalan seçim plakasına binmiyor, ekranın içinde (21:9'da biniyordu).
+        if (label != null && Skip != null && Skip.gameObject.activeInHierarchy)
+        {
+            Rect skip = ScreenRect((RectTransform)Skip.transform);
+            var skipHits = new List<string>();
+            foreach (CardUI slot in Slots.Where(s => s.isActiveAndEnabled))
+                if (ScreenRect((RectTransform)slot.transform).Overlaps(skip)) skipHits.Add($"{slot.name} {Fmt(ScreenRect((RectTransform)slot.transform))}");
+            if (plate != null && plate.gameObject.activeInHierarchy && ScreenRect(plate).Overlaps(skip)) skipHits.Add($"kalan seçim {Fmt(ScreenRect(plate))}");
+            bool inside = screen.Contains(skip.min) && screen.Contains(skip.max);
+            float cardGap = skip.yMin > 0 ? Slots.Where(s => s.isActiveAndEnabled).Min(s => ScreenRect((RectTransform)s.transform).yMin) - skip.yMax : 0f;
+            Check(skipHits.Count == 0 && inside, tag + "ATLA kartlara ve kalan seçime binmiyor, ekranın içinde",
+                skipHits.Count == 0 ? $"ATLA {Fmt(skip)}, kartlara {cardGap:0} px" + (inside ? "" : " (ekran dışında)") : string.Join(" | ", skipHits));
+        }
     }
 
     // Ekran boyutları (oran / boy): 16:9 (720p, 1080p, 1440p), 16:10, 4:3, 5:4, 21:9 (2560 ve 3440), 1366×768 (dizüstü).

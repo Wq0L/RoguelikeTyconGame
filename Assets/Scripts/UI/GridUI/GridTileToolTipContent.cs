@@ -52,7 +52,7 @@ public class GridTileToolTipContent : MonoBehaviour
             float overflow = cell.Planter.GetSpawnOverflowRarity();
             if (overflow >= 0.05f)
                 view.Add(colors.New(GameText.Format("ui.tile.spawn_floor",
-                    StatCalculator.MinimumSpawnInterval.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture), TileBuffText.Points(overflow))));
+                    GameText.Number(StatCalculator.MinimumSpawnInterval, "0.#"), TileBuffText.Points(overflow))));
         }
         if (cell.Planter != null && cell.Planter.ActiveResonances.Count > 0)
         {

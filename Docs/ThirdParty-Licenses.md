@@ -205,6 +205,42 @@
 - **Değiştirme:** Pikseller değiştirilmedi; Unity içe aktarmada en çok 256 px'e küçültülür.
 - **Bildirim:** 12 Kasım 2026, konuşmada kaynak soruldu.
 
+## Exo 2 Black Italic — küçük harfli etki satırlarının fontu (29 Kasım 2026)
+
+- **Kategori:** oyunda dağıtılacak font. Bungee'nin küçük harfi yok; büyük harfle başlayıp küçük harfle süren satırlar (seçim ekranında yeşil + / kırmızı − etki satırları) bu fontla yazılacak. Kullanıcı seçti: "exo 2 italic 900".
+- **Dosyalar:** `Assets/Art/UI/ComicToon/Fonts/Exo2-BlackItalic.ttf` (143 844 bayt, Google Fonts'un statik TTF'i), `Exo2-OFL.txt` (lisans metni), `Exo2-BlackItalic SDF.asset` (TMP font varlığı; izole kopyada Bungee'nin ayarlarıyla üretildi, yedek font LilitaOne SDF).
+- **Kaynak:** Google Fonts, `fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,900` → `fonts.gstatic.com/s/exo2/v26/…ttf`. Lisans metni: `github.com/google/fonts/blob/main/ofl/exo2/OFL.txt`. Telif: "Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)".
+- **Lisans:** SIL Open Font License 1.1. Ücretsiz, ticari kullanım serbest, oyunla birlikte dağıtılabilir.
+  - Font tek başına satılamaz.
+  - Telif satırında "Reserved Font Name" bildirimi yok; OFL'nin ad kısıtı bu fonta uygulanmaz. Font değiştirilmeden kullanılıyor.
+  - Lisans metni fontla birlikte durmalı: `Exo2-OFL.txt` (oyunun kredi / lisans sayfasına da eklenebilir).
+- **Kontrol (29 Kasım 2026):** ağırlık Black (900), italik, 985 glif; Türkçe harfler, Â Î Û, × − ₺ € eksiksiz; 26 küçük harfin hepsi büyük harften farklı. TMP varlığında → ← yok (yedek fontta).
+- **Değiştirme:** font dosyası değiştirilmedi.
+- **Build:** GUID `BuildFontAtlasPreparer` listesinde (atlas build'de doldurulur, temizlenmez).
+
+## Çiftçi, tırpan ve kilit ikonları (13 adet) — kullanıcının ChatGPT ile ürettiği görseller, OYUNDA DAĞITILACAK (29 Kasım 2026)
+
+- **Kategori:** oyunda dağıtılacak varlık (UI sprite). Şu an yalnız seçim ekranı denemesinde kullanılıyor (izole kopya); kalıcı ekranla oyuna girecek.
+- **Dosyalar:** `Assets/Art/StartIcons/*.png`, 512×512 saydam PNG.
+  - 8 çiftçi: `bahcivan`, `tuccar`, `secici_yetistirici`, `elektrikci`, `fidelerin_ustasi`, `kasif`, `alim`, `gozu_kara`.
+  - 4 tırpan: `standart`, `dar_kesim`, `genis_orak`, `seri_orak`.
+  - `kilit`: kilitli kart bandı.
+- **Kaynak:** kullanıcı bu konuşmada bildirdi: "gpt ile" yaptı (29 Kasım 2026). Kullanıcı kendi ChatGPT hesabıyla, OpenAI görsel üretimiyle yaptırdı.
+  - Kullanıcının teslim klasörleri: `Desktop/Erigone-Simgeler/PNG` ve `output/Erigone-Ciftci-Tirpan-20261129/PNG` (önizleme ve zip dahil).
+  - `gozu_kara.png` = kullanıcının düzelttiği `meydan-okuyan-duzeltilmis.png` (ilk sürümün ortasında bulanık leke vardı).
+  - Dosyalar kimlik adlarıyla yeniden adlandırıldı (`dar-kesim` → `dar_kesim`, `standart-tirpan` → `standart`, `meydan-okuyan` → `gozu_kara`); içerik bayt bayt aynı.
+  - İnternetten başka içerik indirilmedi.
+- **Lisans:** OpenAI Kullanım Şartları; koşullar yukarıdaki "HUD kart kiti" ve "Yetenek ve kaynak ikonları" kayıtlarıyla aynı:
+  - Çıktı kullanıcıya aittir; ticari kullanım engeli yoktur.
+  - Çıktı benzersiz olmayabilir.
+  - AI çıktısını insan yapımıymış gibi göstermek yasaktır.
+- **Ücret / royalty:** yok (kullanıcının ChatGPT aboneliği dışında).
+- **Kredi:** zorunlu değil.
+- **Dağıtım:** lisans metni koyma zorunluluğu yok.
+- **Dikkat:** Steam'deki "önceden üretilmiş AI içeriği" beyanına bu ikonlar da yazılmalı.
+- **Değiştirme:** pikseller değiştirilmedi.
+- **Bildirim:** 29 Kasım 2026, konuşmada.
+
 ## Ana menü canlı arka plan taslakları — Higgsfield / GPT Image 2.6 + Kling 3.0, DAĞITILMAZ (11 Kasım 2026)
 
 - **Kategori:** deneme çıktısı, oyunda yok. **Kullanıcı reddetti** ("stili AI slop duruyor, benzersiz stil korunmalı"); oyuna girmeyecek.

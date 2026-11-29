@@ -23,3 +23,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4c652817cd8941ea8d6d744093e130ca, type: 2}
   defaultFarmer: {fileID: 11400000, guid: d0b496e313a54f9db79043debefa5ea8, type: 2}
   defaultScythe: {fileID: 11400000, guid: c244eb1c5c4546e0a29e07fe4492afc3, type: 2}
+  showComingSoon: 1
+  comingSoonFarmers:
+  - {fileID: 11400000, guid: c96ed9c16dc4b5f4fba5001cf2a24924, type: 2}
+  - {fileID: 11400000, guid: 6bab8571f6d999b45aa568d6c3b7ba9f, type: 2}
+  - {fileID: 11400000, guid: bdecd13b01febc64db34ef0f0d4b6e5c, type: 2}
+  - {fileID: 11400000, guid: 6a56230e3df84a1448d4c3a307cd2bd3, type: 2}
+  - {fileID: 11400000, guid: e3c112149ae94ff438c4a333ad3ee4fc, type: 2}
+  comingSoonScythes:
+  - {fileID: 11400000, guid: 4b5f0e1f2ad15f1428897067410816cc, type: 2}
+  - {fileID: 11400000, guid: d55323c0c2fe89646a91884a9036174a, type: 2}

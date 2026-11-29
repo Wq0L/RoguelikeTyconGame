@@ -153,7 +153,7 @@ Hiçbir azaltma, karşılığı olan ödül ve erişimi doğrulanmadan yapılmaz
 | Plazma, Yıldız, Hasat Zirvesi, İleri Ustalık | +6 200 düz, +%350 | 2–3 geç düğüm, değerler R50 canına göre (Legendary 294) | Keskin Bıçak · Altın Hedef · Kritik Göz · Ağır Darbe | her boss durağı |
 | Yıldırım Kesim | aralık ×0,136 (30 000 G) | tek düğüm, aralık ×0,8 | Hızlı Bilek (×0,9, 3 kez) · Seri Orak tırpanı | R5'ten |
 | Akıcı Kesim 2–4 | aralık ×0,78 (2–4. düğüm birlikte; deneyimli run'ların %18–28'i R50'ye kadar tamamlıyor) | fiyatı düşer, R20–35'e çekilir; toplam etki küçülür | Hızlı Bilek · Geniş Savuruş | R10'dan |
-| Seri Üretim | üretim ×0,138 | ×0,6 | Bereketli Toprak (×0,9, 3 kez) · Fidanlıkçı çiftçisi | R5'ten |
+| Seri Üretim | üretim ×0,138 | ×0,6 | Bereketli Toprak (×0,9, 3 kez) · Fidelerin Ustası çiftçisi | R5'ten |
 | Hasat Deneyimi II | XP +%150 | azalır, erkene | Bilgi Filizi (×1,25, 2 kez) · Âlim çiftçisi | R5'ten |
 | Nadir Filizler | nadir +10 puan | erkene, küçülür | Nadir Tohum (+8 puan, 3 kez) · Seçici Yetiştirici | R10'dan |
 | Kart Sezgisi | kart nadirliği +0,3 | küçülür | Şanslı El · Yeniden Çek | R10'dan |
@@ -195,10 +195,10 @@ Hiçbir azaltma, karşılığı olan ödül ve erişimi doğrulanmadan yapılmaz
 | Tüccar | Ekonomiyle erken ağaç | Hasat kaynakları ×1,25 | Harvest Score ×0,9 | Açık | Mevcut: global stat |
 | Seçici Yetiştirici | Aura'ya göre değerli hedef | Nadir şansı +15 puan | Üretim aralığı ×1,15 | Bir run'da 5 Legendary hasat et | Mevcut: `RareSpawnChance`, `PlantSpawnRate` |
 | Elektrikçi | Erken davranış build'i | Elektrik kartları baştan açık; ilk kart ekranında en az bir elektrik kartı | Başlangıç 60 Gold (80 yerine) | Bir run'da elektrikle 100 bitki hasat et | Kilit mevcut (`UnlockManager`); "ilk teklifte garanti kart" **küçük yeni** |
-| Fidanlıkçı | Çok küçük saksı, çok rezonans | 1–2 hücreli saksılarda üretim aralığı ×0,8 | 2×3 saksı kilidi +%50 fiyat | Aynı anda 3 farklı rezonans aktif | Saksı boyutuna bağlı değiştirici ve fiyat değiştirici **yeni** |
-| Kâşif | Geniş tarla, geniş alan hasadı | 5×5 grid ile başlar | Saksılar +%20 fiyat | Bir run'da 9×9'a ulaş | Grid mevcut (`GridUnlockSize`); fiyat değiştirici **yeni** (Fidanlıkçı'yla ortak) |
+| Fidelerin Ustası (eski adı Fidanlıkçı; 29 Kasım) | Çok küçük saksı, çok rezonans | 1–2 hücreli saksılarda üretim aralığı ×0,8 | 2×3 saksı kilidi +%50 fiyat | Aynı anda 3 farklı rezonans aktif | Saksı boyutuna bağlı değiştirici ve fiyat değiştirici **yeni** |
+| Kâşif | Geniş tarla, geniş alan hasadı | 5×5 grid ile başlar | Saksılar +%20 fiyat | Bir run'da 9×9'a ulaş | Grid mevcut (`GridUnlockSize`); fiyat değiştirici **yeni** (Fidelerin Ustası'yla ortak) |
 | Âlim | XP ile geç güçlenme | XP ×1,3; ilk 5 round'da +1 kart atlama | Hasat kaynakları ×0,85 | Bir run'da level 25 | Mevcut: XP stat, `CardSkip`, Bölüm 2.1 kaynak ölçeği |
-| Meydan Okuyan | Risk ve ödül | Boss ödül ekranında +1 seçenek ve +1 reroll | Boss kotaları ×1,2 | Bir run'da 5 boss'u %150 kota ile geç | Boss ödül sistemine bağlı; **yeni** (bölüm 5) |
+| Gözü Kara (eski adı Meydan Okuyan; 29 Kasım) | Risk ve ödül | Boss ödül ekranında +1 seçenek ve +1 reroll | Boss kotaları ×1,2 | Bir run'da 5 boss'u %150 kota ile geç | Boss ödül sistemine bağlı; **yeni** (bölüm 5) |
 
 ### 3.5 4 tırpan (hasat biçimi)
 Taslakla uyumlu, 2 açık ve 2 görevli. Davranış hasarı katsayısı hep 1; ortak ağaç hasarı davranışları beslemeye devam eder.
@@ -213,8 +213,8 @@ Taslakla uyumlu, 2 açık ve 2 görevli. Davranış hasarı katsayısı hep 1; o
 ### 3.6 Kademeli doldurma
 1. Altyapı + Bahçıvan/Tüccar + Standart/Dar Kesim + 2 görev (Seçici Yetiştirici, Geniş Orak). 32 kombinasyon bu pakette hedeflenmez.
 2. Seçici Yetiştirici, Elektrikçi, Âlim ve Geniş Orak içerikleri ve görevleri; her biri için tek başına etki testi.
-3. Fidanlıkçı ve Kâşif (fiyat ve saksı boyutu değiştiricisi), Seri Orak.
-4. Meydan Okuyan (boss ödül sistemi bitince).
+3. Fidelerin Ustası ve Kâşif (fiyat ve saksı boyutu değiştiricisi), Seri Orak.
+4. Gözü Kara (boss ödül sistemi bitince).
 5. Kombinasyon ölçümü: 8 × 4, simülatör ve seçili sahne kurulumları; baskın ya da işlevsiz eşleşme raporu.
 
 ## 4. Beş round'da bir boss
@@ -270,7 +270,7 @@ Kullanıcı kararı "5 round'da bir boss" olarak uygulanır. Kural "her round bo
 
 ### 5.1 Sunum modeli (öneri)
 - **Teklif:** Boss geçilince uygun havuzdan **3 farklı** ödül sunulur ve biri alınır.
-- **Reroll:** Boss durağı başına 1 ücretsiz reroll; bütün teklifi bir kez yeniler. Meydan Okuyan ve Yeniden Çek ödülü +1 verir.
+- **Reroll:** Boss durağı başına 1 ücretsiz reroll; bütün teklifi bir kez yeniler. Gözü Kara ve Yeniden Çek ödülü +1 verir.
 - **Nadirlik** = çıkma ağırlığı: Yaygın 3 · Orta 2 · Nadir 1. Nadirlik aynı ödülün güçlü sürümü değildir.
 - **Havuzdan düşme:**
   - Birikmeyen ya da sınırına ulaşan ödül düşer. Birikenler sınıra kadar kalır.
@@ -293,7 +293,7 @@ Kullanıcı kararı "5 round'da bir boss" olarak uygulanır. Kural "her round bo
 | 4 | **Kritik Göz** — "Kritik şansı +10 puan (sürekli)" | CritChance Flat +0,10 | Doğrudan | Yaygın (3) | Kritik < %100 | 3 kez; toplam ≤%100 | Kritik Odak ile toplanır | Mevcut stat | İleri Ustalık |
 | 5 | **Ağır Darbe** — "Kritik hasarı +0,5 kat (sürekli)" | CritMultiplier Flat +0,5 | Doğrudan | Orta (2) | – | 3 kez | Kritik Güç ile toplanır | Mevcut stat | Hasat Zirvesi |
 | 6 | **Canavar Kesimi** — "Doğrudan hasar ×1,5 (sürekli, bir kez)" | HarvestDamage More +0,5 | Doğrudan zirve | Nadir (1) | R30+ | 1 | Final çekirdeğine vurulan hasarı da büyütür | Mevcut stat | Aşırı Güç I |
-| 7 | **Bereketli Toprak** — "Üretim aralığı ×0,9 (sürekli)" | PlantSpawnRate More −0,1 (saksı) | Üretim | Yaygın (3) | – | 3 kez; 0,5 sn tabanı, fazlası nadirliğe | Fidanlıkçı; Don'u yumuşatır | Mevcut stat | Seri Üretim |
+| 7 | **Bereketli Toprak** — "Üretim aralığı ×0,9 (sürekli)" | PlantSpawnRate More −0,1 (saksı) | Üretim | Yaygın (3) | – | 3 kez; 0,5 sn tabanı, fazlası nadirliğe | Fidelerin Ustası; Don'u yumuşatır | Mevcut stat | Seri Üretim |
 | 8 | **Nadir Tohum** — "Nadir bitki şansı +8 puan (sürekli)" | RareSpawnChance Flat +8 (saksı) | Nadirlik / hedef | Orta (2) | – | 3 kez; toplam ≤95 puan | Seçici Yetiştirici; Kristal Bahçe | Mevcut stat | Nadir Filizler |
 | 9 | **Bilgi Filizi** — "XP ×1,25 (sürekli)" | XPGainMultiplier More +0,25 | XP | Yaygın (3) | R≤35 (geç XP işe yaramaz) | 2 kez | Âlim; Bilgelik rezonansı | Mevcut stat | Hasat Deneyimi II |
 | 10 | **Hasat Vergisi** — "Hasattan gelen Gold, Iron, Stone ×1,2 (sürekli)" | 3 kaynak More +0,2 | Ekonomi | Yaygın (3) | – | 3 kez | Tüccar, Bolluk | Mevcut stat | Altın Hasat II / Zengin Cevher |
@@ -304,7 +304,7 @@ Kullanıcı kararı "5 round'da bir boss" olarak uygulanır. Kural "her round bo
 | 15 | **Rezonans Yankısı** — "Aktif rezonansların stat etkisi ×1,25 (sürekli)" | ResonanceManager değiştiricilerinin değerine çarpan | Rezonans | Nadir (1) | En az 1 aktif rezonans | 1 | Odak ×2 → ×2,25 gibi; skor, kaynak, XP rezonanslarını da büyütür | **Yeni** (rezonans değer ölçeği) | – |
 | 16 | **Çifte Şans** — "Çifte hasat şansı ×1,5 (sürekli; Duplicate tile'ı olan saksılarda)" | DuplicateChance More +0,5 (saksı) | Ekonomi | Orta (2) | Duplicate tile'ı var | 1; ≤%100 | Bolluk ve Verimli Toprak | Mevcut stat | – |
 | 17 | **Ek Vazgeçiş** — "Her round +1 kart atlama hakkı (sürekli)" | CardSkip Flat +1 | Kart / ekonomi | Yaygın (3) | – | 2 kez | Atlama ödülü kaynağa dönüşür | Mevcut stat | İkinci Vazgeçiş |
-| 18 | **Yeniden Çek** — "Kart ekranında round başına 1 yenileme; boss ödül ekranında +1" | Reroll hakkı | Kart / şans | Orta (2) | – | 2 kez | Meydan Okuyan | **Yeni:** `RerollCard` stat'ı var ama okunmuyor; düğme ve mantık gerekir | Kart Sezgisi |
+| 18 | **Yeniden Çek** — "Kart ekranında round başına 1 yenileme; boss ödül ekranında +1" | Reroll hakkı | Kart / şans | Orta (2) | – | 2 kez | Gözü Kara | **Yeni:** `RerollCard` stat'ı var ama okunmuyor; düğme ve mantık gerekir | Kart Sezgisi |
 | 19 | **Şanslı El** — "Kart nadirliği şansı +0,06 (sürekli)" | MutationLuck Flat +0,06 | Kart / şans | Yaygın (3) | – | 3 kez | Tile seviyesi kartlarını da büyütür | Mevcut stat | Kart Sezgisi |
 | 20 | **Altın Hedef** — "Rare ve üstü bitkilere doğrudan hasar ×1,3 (sürekli)" | Nadirliğe bağlı doğrudan hasar | Hedef seçimi (aura) | Orta (2) | – | 2 kez | Dar Kesim, Seçici Yetiştirici; final filizleri | **Küçük yeni:** `AttackInRadius`'ta nadirlik koşulu | İleri Ustalık |
 | 21 | **Ödül Avcısı** — "Rare ve üstü bitkilerin skoru ×1,25 (sürekli)" | Nadirliğe bağlı skor çarpanı | Hedef seçimi / kota | Nadir (1) | – | 1 | Değerli Hasat rezonansı ile en güçlüsü seçilir (rezonans kuralı) | **Küçük yeni:** `HarvestScoreManager`'da nadirlik koşulu | – |

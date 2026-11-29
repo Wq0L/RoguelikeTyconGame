@@ -125,7 +125,7 @@ public static class FullGameFixVerification
             for (int i = 0; i < 1000; i++) BasePowerCardRules.Apply(offer, stats);
             float after = tuple.Item2 == StatTarget.Planter ? source.GetFinalStat(tuple.Item1) : stats.GetFinalStat(tuple.Item1, tuple.Item2);
             Check(Math.Abs(after / before - 2f) < .001f && stats.GlobalModifiers.Count == 1, tuple.Item1 + ": 1000 cards give x2 on actual target, one modifier");
-            Check(CardUI.SummedText(offer).Contains("0.1%"), "Card displays the actual 0.1% unit: " + tuple.Item1);
+            Check(CardUI.SummedText(offer).Contains(GameText.Format("ui.format.percent", GameText.Number(.1, "0.##"))), "Card displays the actual 0.1% unit (language number format): " + tuple.Item1);
         }
         stats.ClearGlobalModifiers();
         foreach (var tuple in new[] { (StatType.AttackSpeed, StatTarget.Player), (StatType.PlantSpawnRate, StatTarget.Planter) })

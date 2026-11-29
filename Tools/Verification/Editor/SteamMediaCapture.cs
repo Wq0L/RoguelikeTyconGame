@@ -88,7 +88,8 @@ public static class SteamMediaCapture
             var all = Shots();
             queue = wanted.Length == 0 ? all : wanted.Split(',').Select(w => all.FirstOrDefault(s => s.id == w.Trim())).Where(s => s != null).ToList();
             lines.Add("INFO shots: " + string.Join(", ", queue.Select(s => s.id)));
-            GameText.Language = "en";
+            string language = Environment.GetEnvironmentVariable("STEAM_LANG");
+            GameText.Language = string.IsNullOrEmpty(language) ? "en" : language;
             GameSettings.GridCoordinates = false; GameSettings.BackgroundEffects = true; GameSettings.DamageNumbers = true; GameSettings.RarityAuras = true;
             Time.captureDeltaTime = 1f / Fps;
             return;
@@ -635,6 +636,22 @@ public static class SteamMediaCapture
             onFrame = f => { float t = (f + 150) / Fps; Aim(5 + 1.6f * Mathf.Sin(t * .9f), 5 + 1.3f * Mathf.Cos(t * .6f)); }
         });
 
+        // G1 · güncel görünüm (27 Kasım 2026, kullanıcı: "içeriği doldurup bir foto"): arayüzlü, yazılı, 9×9 açık dolu tarla, geç tur,
+        // karışık tile'lar, nadir bitkiler, davranışlar (patlama / elektrik). Dil STEAM_LANG ile (Türkçe için "tr").
+        list.Add(new Shot
+        {
+            id = "g1", ui = true, width = W, height = H, warmup = 180, length = 121, stills = Every(10, 13),
+            build = () =>
+            {
+                Scenario s = Field("G1 güncel", 9, 24, 17, .7f, Deco, .3f); s.autoAttack = true; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree);
+                ScenarioPresets.Stat(s, StatType.ExplosionChance, StatTarget.Planter, ModifierOperation.MorePercent, 3f);
+                ScenarioPresets.Stat(s, StatType.ElectricChance, StatTarget.Planter, ModifierOperation.MorePercent, 3f);
+                s.gold = 1840; s.iron = 620; s.stone = 410;
+                return s;
+            },
+            onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.2f * Mathf.Sin(t * .8f), 5 + 1.9f * Mathf.Cos(t * .55f)); }
+        });
+
         // S8 · yetenek ağacı (İngilizce): bir kısmı alınmış.
         list.Add(new Shot
         {
@@ -822,6 +839,61 @@ public static class SteamMediaCapture
                 if (f >= 54) SweepToNearest(.16f, click: true);
             }
         });
+
+        // G2 · güce göre gökyüzü, hızlandırılmış (27 Kasım 2026, kullanıcı: "2-3 saniyelik, oynanırken, dolu tarlada, grid harfleri
+        // açık"). Oyunda her basamak bir Sınama ödülünden sonra yeni tur başlarken 3,5 sn'de geçer; burada 5 basamak ~2,5 sn'ye
+        // sıkıştırıldı. Renkler oyunun kendi paletinden (SpaceSkyPalette) ve kendi çizim yolundan (SpaceBackground.ApplySky) gelir.
+        list.Add(new Shot
+        {
+            id = "g2", ui = true, width = 2340, height = 1316, warmup = 150, length = 90,
+            build = () => { Scenario s = Field("G2 güç", 9, 24, 17, .7f, Deco, .3f); Busy(s, 5f); s.gold = 1840; s.iron = 620; s.stone = 410; return s; },
+            setup = () => { GameSettings.GridCoordinates = true; GameSettings.PowerSky = true; SegmentEventDirector.Instance?.EditorRestartBossRhythm(); },
+            onFrame = f =>
+            {
+                float t = (f + 150) / Fps; Aim(5 + 2.2f * Mathf.Sin(t * .8f), 5 + 1.9f * Mathf.Cos(t * .55f));
+                SkyRamp(Mathf.Clamp01((f - 8) / 74f));
+            }
+        });
+
+        // G3 · boş tarla (27 Kasım 2026, kullanıcı: "boş ama bazı yerleri renkli parselli tarla fotosu"): 9×9 açık, saksı yok;
+        // parsellerin ~%40'ı karışık tür, nadirlik ve seviyede. İlk kare koordinatsız, son kare koordinatlı.
+        list.Add(new Shot
+        {
+            id = "g3", ui = true, width = W, height = H, warmup = 90, length = 31, stills = new[] { 0, 30 },
+            build = () =>
+            {
+                Scenario s = ScenarioPresets.New("G3 boş", "", "", "", 9);
+                s.round = 24; s.seed = 23; s.boss = Scenario.NoBoss; s.autoAttack = false; s.aimFixed = true; s.aimX = 5; s.aimZ = 5;
+                s.gold = 1840; s.iron = 620; s.stone = 410;
+                TileModifierType[] types = (TileModifierType[])Enum.GetValues(typeof(TileModifierType));
+                uint r = unchecked(23u * 2654435761u + 777u);
+                int Next(int n) { r = r * 1664525u + 1013904223u; return (int)((r >> 8) % (uint)n); }
+                for (int x = 1; x <= 9; x++)
+                    for (int z = 1; z <= 9; z++)
+                        if (Next(1000) < 400) ScenarioPresets.Tile(s, x, z, types[Next(types.Length)], (TileRarity)Next(4), Next(3));
+                return s;
+            },
+            onFrame = f => GameSettings.GridCoordinates = f >= 15
+        });
         return list;
+    }
+
+    // Güç merdiveni boyunca u (0–1): her basamak arasına eşit süre, oyunun yumuşak geçişi (SmoothStep) ve kendi karışımıyla (OKLCh).
+    static void SkyRamp(float u)
+    {
+        const BindingFlags any = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+        var sky = Camera.main != null ? Camera.main.GetComponent<SpaceBackground>() : null;
+        if (sky == null || sky.SkyPalette == null || sky.SkyPalette.stages.Count == 0) return;
+        List<SpaceSkyPaletteSO.Stage> stages = sky.SkyPalette.stages;
+        SpaceSkyPaletteSO.SkyColors colors = stages[0].colors;
+        if (stages.Count > 1)
+        {
+            float x = u * (stages.Count - 1);
+            int i = Mathf.Min(Mathf.FloorToInt(x), stages.Count - 2);
+            colors = SpaceSkyPaletteSO.Blend(stages[i].colors, stages[i + 1].colors, Mathf.SmoothStep(0f, 1f, x - i));
+        }
+        typeof(SpaceBackground).GetField("skyBlendStart", any).SetValue(sky, -1f);
+        typeof(SpaceBackground).GetField("skyShown", any).SetValue(sky, colors);
+        typeof(SpaceBackground).GetMethod("ApplySky", any).Invoke(sky, null);
     }
 }

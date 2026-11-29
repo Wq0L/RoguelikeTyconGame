@@ -197,7 +197,9 @@ public static class MetaSave
     }
 
     // ---------------- içerik ----------------
-    public static bool IsUnlocked(StartOptionSO option) => option != null && (option.OpenAtStart || Data.unlocked.Contains(option.id));
+    // Henüz oyunda olmayan içerik (comingSoon) hiçbir koşulda açık sayılmaz: seçilemez, kayıttan da yüklenmez.
+    public static bool IsUnlocked(StartOptionSO option) =>
+        option != null && !option.comingSoon && (option.OpenAtStart || Data.unlocked.Contains(option.id));
 
     public static void SetSelection(FarmerSO farmer, ScytheSO scythe)
     {

@@ -17,6 +17,8 @@ MonoBehaviour:
   playstyle: "Ekonomiyle a\u011Faca erken ula\u015F; skor biraz geride kal\u0131r."
   unlockQuest: {fileID: 0}
   sortOrder: 1
+  icon: {fileID: 21300000, guid: d373642a7194d2b44b1f63f347b3199e, type: 3}
+  comingSoon: 0
   modifiers: []
   directDamageMultiplier: 1
   harvestResourceMultiplier: 1.25

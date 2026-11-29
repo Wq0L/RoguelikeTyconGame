@@ -231,6 +231,7 @@ Yeniden yazım hikâyeye ve onaylı Eri planına (14 taş / 14 konuşma) dokunma
 2. **Kart açıklama kutusu:** editör aracıyla sahneye; açıklama yazıları onaylanınca.
 3. **Terim kararları (K3)**, ardından K1 / K2 / K5 / K6 toplu düzeltme. Yaklaşık 250 yazı.
 4. **Diyaloglar (K4):** ayrı bir tur. Ses en çok burada önemli; satır satır birlikte gidilmeli.
+   **26 Kasım: yapıldı.** `Docs/AI-Kokan-Yazilar-Tam-Liste.md` J bölümü (167–215: Eri, öğretici, hikâye), kullanıcının düzeltmeleriyle uygulandı ve commit'lendi.
 
 Her adımdan sonra `LocalizationVerification` çalıştırılacak ve sonucu bildirilecek.
 Diğer dillere Türkçe ve İngilizce kesinleşmeden dokunulmayacak.

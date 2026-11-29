@@ -314,6 +314,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &18390334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -832,6 +833,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &50122613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1392,6 +1394,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &91402218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1758,6 +1761,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &113196973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2612,6 +2616,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &206171729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3158,6 +3163,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &261137691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5158,6 +5164,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &441164543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5466,6 +5473,224 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 444859640}
   m_CullTransparentMesh: 1
+--- !u!1001 &454179069
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1855436444}
+    m_Modifications:
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 175
+      objectReference: {fileID: 0}
+    - target: {fileID: 2395104497697953275, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562098596015929878, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_Name
+      value: StartSelectionPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562098596015929878, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 175
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431346015879473439, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6949013860426424178, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285423726
+      objectReference: {fileID: 0}
+    - target: {fileID: 6949013860426424178, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8475402141707857066, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285423726
+      objectReference: {fileID: 0}
+    - target: {fileID: 8475402141707857066, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 175
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951242472444751837, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -26
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+--- !u!224 &454179070 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5773846119083273762, guid: 38d2da7d246250d42ac54008472f2689, type: 3}
+  m_PrefabInstance: {fileID: 454179069}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &457593833
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,6 +6140,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &517977229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6148,6 +6374,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &544791256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6567,6 +6794,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &589665209
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6880,6 +7108,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &636651642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7999,6 +8228,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &719881133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8276,6 +8506,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &737786423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8694,6 +8925,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!1 &813178782
 GameObject:
   m_ObjectHideFlags: 0
@@ -8902,6 +9134,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &836516243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9502,6 +9735,7 @@ MonoBehaviour:
   breathe: 0.014
   breathePeriod: 3.6
   breathePhase: 2.1
+  breatheOnlyOnHover: 0
 --- !u!1001 &857601881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11376,6 +11610,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1133863643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12401,6 +12636,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1194088309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12879,6 +13115,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1284374206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13965,6 +14202,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1415650123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14289,6 +14527,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1446714430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15448,6 +15687,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1528593144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15688,6 +15928,7 @@ MonoBehaviour:
   breathe: 0.014
   breathePeriod: 3.6
   breathePhase: 4.2
+  breatheOnlyOnHover: 0
 --- !u!1 &1531170997
 GameObject:
   m_ObjectHideFlags: 0
@@ -15883,6 +16124,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1553238458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16816,6 +17058,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1641878102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18837,6 +19080,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1826651805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18977,6 +19221,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1834621099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19117,6 +19362,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1835362942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19367,6 +19613,7 @@ RectTransform:
   m_Children:
   - {fileID: 1787246770}
   - {fileID: 1679927254}
+  - {fileID: 454179070}
   m_Father: {fileID: 463420785}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -19842,6 +20089,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1906216580
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20226,6 +20474,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &1935442452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20919,6 +21168,7 @@ MonoBehaviour:
   breathe: 0.022
   breathePeriod: 3.6
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!1 &2013512790
 GameObject:
   m_ObjectHideFlags: 0
@@ -21052,6 +21302,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &2031168590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21952,6 +22203,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &2105040783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22090,6 +22342,7 @@ MonoBehaviour:
   breathe: 0
   breathePeriod: 2.8
   breathePhase: 0
+  breatheOnlyOnHover: 0
 --- !u!114 &2108098079
 MonoBehaviour:
   m_ObjectHideFlags: 0

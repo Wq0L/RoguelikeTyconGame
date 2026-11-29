@@ -490,24 +490,12 @@ MonoBehaviour:
     m_Localized: Pick a farmer and a scythe. Your choice lasts for this run.
     m_Metadata:
       m_Items: []
-  - m_Id: 158100917866498
-    m_Localized: "FARMER \xB7 how you'll play"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 158100917866499
-    m_Localized: "SCYTHE \xB7 how you'll cut"
-    m_Metadata:
-      m_Items: []
   - m_Id: 158100917866500
     m_Localized: BACK
     m_Metadata:
       m_Items: []
   - m_Id: 158100917866501
     m_Localized: START RUN
-    m_Metadata:
-      m_Items: []
-  - m_Id: 158100917866502
-    m_Localized: 'Choice: {0} + {1}'
     m_Metadata:
       m_Items: []
   - m_Id: 158100917866503
@@ -535,7 +523,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 158100917866509
-    m_Localized: everything as it is
+    m_Localized: compare the others to this one
     m_Metadata:
       m_Items: []
   - m_Id: 158100917866510
@@ -3291,6 +3279,142 @@ MonoBehaviour:
   - m_Id: 7052901554606095
     m_Localized: Spawning is already at top speed, so the extra speed turns into
       rarity.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339731050496
+    m_Localized: "1 \xB7 FARMER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604928
+    m_Localized: Sets how the whole run plays out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604929
+    m_Localized: "2 \xB7 SCYTHE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604930
+    m_Localized: Sets how your own hit works.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604931
+    m_Localized: YOUR PICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604932
+    m_Localized: NOT YET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604933
+    m_Localized: Electrician
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604934
+    m_Localized: Electric cards make you strong early on.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604935
+    m_Localized: Master of Seedlings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604936
+    m_Localized: Small planters let you build many resonances.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604937
+    m_Localized: Explorer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604938
+    m_Localized: You start with a bigger field.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604939
+    m_Localized: Scholar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604940
+    m_Localized: You start slow and grow stronger as you level up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604941
+    m_Localized: Daredevil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604942
+    m_Localized: You face harder Trials and pick from more rewards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604943
+    m_Localized: Broad Sickle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604944
+    m_Localized: You hit a wide area and cut soft plants down in bunches.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604945
+    m_Localized: Quick Sickle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8862339764604946
+    m_Localized: You hit often and jump quickly from target to target.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537376145408
+    m_Localized: Electric cards unlocked from the start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534016
+    m_Localized: Starting Gold 60 (instead of 80)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534017
+    m_Localized: "Spawn interval \xD70.80 on 1\u20132 cell planters"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534018
+    m_Localized: "2\xD73 planter price +50%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534019
+    m_Localized: "Starts with a 5\xD75 field"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534020
+    m_Localized: Planter prices +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534021
+    m_Localized: "XP gain \xD71.30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534022
+    m_Localized: "Harvest resources \xD70.85"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534023
+    m_Localized: +1 choice on Trial rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534024
+    m_Localized: "Trial quotas \xD71.20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534025
+    m_Localized: "Hit radius \xD71.20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534026
+    m_Localized: "Direct hit damage \xD70.80"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534027
+    m_Localized: "Attack interval \xD70.80"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865537384534028
+    m_Localized: "Direct hit damage \xD70.80"
     m_Metadata:
       m_Items: []
   references:

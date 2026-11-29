@@ -157,7 +157,7 @@ Kullanıcı kararı: "sonra taşırız, şu an bitirip yetiştirmemiz gerekenler
 | Ana menü butonları | `MainMenuUI.ApplyComicKit` (Start): konum / boyut 11 Kasım'dan beri sahnede (`sceneLayout`), sprite ve yazı stili hâlâ çalışma anında | menü sahnesine kaydedilmiş hâl |
 | Saksı dükkânı | `PlanterShopPanelUI.UseComicKit` | sahne / prefab |
 | Round özeti, yeni tile paneli | `RoundSummaryUI`, `RoundNewTilesUI` (Awake) | sahne / prefab |
-| Çiftçi / tırpan kartları | `StartSelectionPanelUI` (Awake, kartları kod çiziyor) | kart prefab'ı + editörde örnek veriyle önizleme |
+| ~~Çiftçi / tırpan kartları~~ **TAŞINDI (29 Kasım)** | prefab'lar `Assets/Resources/UI/StartSelection/`, MenuScene'de örnek; Tools > Comic UI > Seçim Ekranı | kart prefab'ı + katalogdan önizleme — yapıldı (UI-Envanter §7) |
 | Boss ödülü kare item kutusu | `BossRewardPanelUI` (Awake) | kutu prefab'ı + önizleme |
 | Harita grid'i, koordinat etiketleri | `RoundMapUI`, `GridCoordinateLabels` | hücre / etiket prefab'ı + önizleme |
 | Yetenek ağacı | `SkillNodeUI` (kare, noktalar, etiket) + `SkillTreeUI.ApplyLayout` (84 / 112, koridor sıkıştırma) yalnız oyunda | düğüm prefab'ı + "Ağacı önizle / güncelle" aracı (oyunla aynı yerleşim hesabı, oyun ilerlemesine dokunmaz) |

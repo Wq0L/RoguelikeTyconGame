@@ -66,6 +66,9 @@ Kaynaklar:
   - **Yedek font:** LilitaOne SDF. CJK gibi Bungee'de olmayan harfler oradan gelir.
   - Bungee'de: HUD, kite geçen butonlar, kart başlıkları, koordinatlar, dükkânın başlık / ad / fiyat / istatistik yazıları.
 - **Bungee'de olmayanlar:** uzun açıklama, diyalog ve kota satırları okunaklı gövde fontunda kalır.
+- **Bungee'nin küçük harfi yok** (29 Kasım 2026, fontun içinden ölçüldü: 32 küçük harf büyük harfle aynı çizim). Büyük harfle başlayıp
+  küçük harfle süren vurgu satırları (seçim ekranının yeşil + / kırmızı − etki satırları) **Exo 2 Black Italic** ile yazılır
+  (`Exo2-BlackItalic SDF`, SIL OFL; lisans kaydı ThirdParty-Licenses). Kısa açıklamalar LilitaOne'da kalır.
 - **Uzun açıklama ve diyalog:** okunaklı gövde fontu.
 - **Boyutlar** (1080p referans):
 

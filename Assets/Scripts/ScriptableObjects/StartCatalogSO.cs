@@ -14,6 +14,31 @@ public sealed class StartCatalogSO : ScriptableObject
     public FarmerSO defaultFarmer;
     public ScytheSO defaultScythe;
 
+    // Henüz oyunda olmayan içerik (29 Kasım 2026, kullanıcı: "görünsün"): yalnız seçim ekranında, "HENÜZ YOK" damgalı ve seçilemez.
+    // Oyunun öbür sistemleri (yükleme, test laboratuvarı, ölçümler) yalnız yukarıdaki listeleri okur; bu listeler onlara hiç girmez.
+    [Header("Henüz oyunda yok (seçim ekranında damgalı, seçilemez)")]
+    [Tooltip("Açıkken aşağıdaki çiftçi ve tırpanlar seçim ekranında \"HENÜZ YOK\" damgasıyla görünür.")]
+    public bool showComingSoon = true;
+    public List<FarmerSO> comingSoonFarmers = new();
+    public List<ScytheSO> comingSoonScythes = new();
+
+    // Seçim ekranında görünen sıra: oynanabilir içerik (sortOrder), ardından açıksa yer tutucular (sortOrder).
+    public List<StartOptionSO> ShownFarmers() => Shown(farmers, comingSoonFarmers);
+    public List<StartOptionSO> ShownScythes() => Shown(scythes, comingSoonScythes);
+
+    private List<StartOptionSO> Shown<T>(List<T> playable, List<T> soon) where T : StartOptionSO
+    {
+        var result = new List<StartOptionSO>();
+        foreach (T item in playable) if (item != null) result.Add(item);
+        result.Sort((a, b) => a.sortOrder.CompareTo(b.sortOrder));
+        if (!showComingSoon) return result;
+        var later = new List<StartOptionSO>();
+        foreach (T item in soon) if (item != null && !result.Contains(item)) later.Add(item);
+        later.Sort((a, b) => a.sortOrder.CompareTo(b.sortOrder));
+        result.AddRange(later);
+        return result;
+    }
+
     private static StartCatalogSO loaded;
     private static bool attempted;
 

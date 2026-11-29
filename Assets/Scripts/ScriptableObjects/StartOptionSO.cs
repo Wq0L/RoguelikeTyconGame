@@ -19,6 +19,13 @@ public abstract class StartOptionSO : ScriptableObject
     public QuestSO unlockQuest;
     public int sortOrder;
 
+    [Header("Seçim ekranı")]
+    [Tooltip("Kartta ve SEÇİMİN panelinde görünen ikon (Assets/Art/StartIcons).")]
+    public Sprite icon;
+    [Tooltip("Henüz oyunda yok: kart \"HENÜZ YOK\" damgalı, seçilemez. Etki satırları data.start.<id>.preview_plus / preview_minus " +
+             "anahtarlarından okunur (mekanik yazılınca asset değerleri yazılır ve bu kutu kapatılır).")]
+    public bool comingSoon;
+
     [Header("Etkiler")]
     public List<StatModifier> modifiers = new();
     [Min(0.01f)] public float directDamageMultiplier = 1f;
@@ -30,6 +37,8 @@ public abstract class StartOptionSO : ScriptableObject
     public string Playstyle => GameText.Data(StyleKey, playstyle);
     public string NameKey => DataKey("name");
     public string StyleKey => DataKey("style");
+    public string PreviewPlusKey => DataKey("preview_plus");
+    public string PreviewMinusKey => DataKey("preview_minus");
     private string DataKey(string field) => string.IsNullOrEmpty(id) ? null : "data.start." + id + "." + field;
 
     public bool OpenAtStart => unlockQuest == null;

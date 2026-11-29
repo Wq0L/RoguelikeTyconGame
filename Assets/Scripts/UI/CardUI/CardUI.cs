@@ -117,6 +117,13 @@ public class CardUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         button.onClick.AddListener(() => onSelected?.Invoke(currentOffer));
     }
 
+    // Dil değişince kart aynı teklifi yeni dilde yeniden yazar (26 Kasım 2026: ad, nadirlik ve değerler eski dilde kalıyordu).
+    // Teklif ve oyun durumu değişmez; yalnız yazılar.
+    public void RefreshText()
+    {
+        if (currentOffer != null) Setup(currentOffer, onSelected);
+    }
+
     // Birikim grubuna eklenen temel güç kartı (Bölüm 3.7.7): kartın değeri ve grubun toplamının nasıl değişeceği. Uygulama da
     // aynısını yapar (StatManager.AddToSummedGroup): değerler toplanır, gruptan tek çarpan çıkar.
     //   "XP kazancı +5%"

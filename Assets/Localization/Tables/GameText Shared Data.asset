@@ -580,16 +580,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 221144893936369865
-  - m_Id: 158100917866498
-    m_Key: ui.start.farmer_row
-    m_Metadata:
-      m_Items:
-      - rid: 221144893936369866
-  - m_Id: 158100917866499
-    m_Key: ui.start.scythe_row
-    m_Metadata:
-      m_Items:
-      - rid: 221144893936369867
   - m_Id: 158100917866500
     m_Key: ui.start.back
     m_Metadata:
@@ -600,11 +590,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 221144893936369869
-  - m_Id: 158100917866502
-    m_Key: ui.start.summary
-    m_Metadata:
-      m_Items:
-      - rid: 221144893936369870
   - m_Id: 158100917866503
     m_Key: ui.start.selected
     m_Metadata:
@@ -3945,6 +3930,176 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 221145325576388624
+  - m_Id: 8862339731050496
+    m_Key: ui.start.farmer_head
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883072
+  - m_Id: 8862339764604928
+    m_Key: ui.start.farmer_note
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883073
+  - m_Id: 8862339764604929
+    m_Key: ui.start.scythe_head
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883074
+  - m_Id: 8862339764604930
+    m_Key: ui.start.scythe_note
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883075
+  - m_Id: 8862339764604931
+    m_Key: ui.start.pick_title
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883076
+  - m_Id: 8862339764604932
+    m_Key: ui.start.not_ready
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883077
+  - m_Id: 8862339764604933
+    m_Key: data.start.elektrikci.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883078
+  - m_Id: 8862339764604934
+    m_Key: data.start.elektrikci.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883079
+  - m_Id: 8862339764604935
+    m_Key: data.start.fidelerin_ustasi.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883080
+  - m_Id: 8862339764604936
+    m_Key: data.start.fidelerin_ustasi.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883081
+  - m_Id: 8862339764604937
+    m_Key: data.start.kasif.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883082
+  - m_Id: 8862339764604938
+    m_Key: data.start.kasif.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883083
+  - m_Id: 8862339764604939
+    m_Key: data.start.alim.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883084
+  - m_Id: 8862339764604940
+    m_Key: data.start.alim.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883085
+  - m_Id: 8862339764604941
+    m_Key: data.start.gozu_kara.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883086
+  - m_Id: 8862339764604942
+    m_Key: data.start.gozu_kara.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883087
+  - m_Id: 8862339764604943
+    m_Key: data.start.genis_orak.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883088
+  - m_Id: 8862339764604944
+    m_Key: data.start.genis_orak.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883089
+  - m_Id: 8862339764604945
+    m_Key: data.start.seri_orak.name
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883090
+  - m_Id: 8862339764604946
+    m_Key: data.start.seri_orak.style
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883091
+  - m_Id: 8865537376145408
+    m_Key: data.start.elektrikci.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883175
+  - m_Id: 8865537384534016
+    m_Key: data.start.elektrikci.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883176
+  - m_Id: 8865537384534017
+    m_Key: data.start.fidelerin_ustasi.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883177
+  - m_Id: 8865537384534018
+    m_Key: data.start.fidelerin_ustasi.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883178
+  - m_Id: 8865537384534019
+    m_Key: data.start.kasif.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883179
+  - m_Id: 8865537384534020
+    m_Key: data.start.kasif.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883180
+  - m_Id: 8865537384534021
+    m_Key: data.start.alim.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883181
+  - m_Id: 8865537384534022
+    m_Key: data.start.alim.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883182
+  - m_Id: 8865537384534023
+    m_Key: data.start.gozu_kara.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883183
+  - m_Id: 8865537384534024
+    m_Key: data.start.gozu_kara.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883184
+  - m_Id: 8865537384534025
+    m_Key: data.start.genis_orak.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883185
+  - m_Id: 8865537384534026
+    m_Key: data.start.genis_orak.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883186
+  - m_Id: 8865537384534027
+    m_Key: data.start.seri_orak.preview_plus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883187
+  - m_Id: 8865537384534028
+    m_Key: data.start.seri_orak.preview_minus
+    m_Metadata:
+      m_Items:
+      - rid: 221145438666883188
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -4451,17 +4606,7 @@ MonoBehaviour:
     - rid: 221144893936369865
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: "Start screen, line under the title. Keep the \xB7 separators."
-    - rid: 221144893936369866
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: Start screen, caption above the farmer cards. Farmer = the
-          character's overall strategy.
-    - rid: 221144893936369867
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: Start screen, caption above the scythe cards. Scythe = how
-          the player's own hit harvests.
+        m_CommentText: Start screen, line under the title.
     - rid: 221144893936369868
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -4471,11 +4616,6 @@ MonoBehaviour:
       data:
         m_CommentText: 'Start screen main button: starts the run with the chosen
           farmer and scythe.'
-    - rid: 221144893936369870
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: Start screen, the chosen pair. {0} = farmer name, {1} = scythe
-          name (both already coloured).
     - rid: 221144893936369871
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -4506,7 +4646,8 @@ MonoBehaviour:
     - rid: 221144893936369877
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
-        m_CommentText: Start card, small line under the neutral text.
+        m_CommentText: 'Start card, small line under the neutral text: this option
+          is the baseline the others are measured against.'
     - rid: 221144893936369878
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -7359,3 +7500,168 @@ MonoBehaviour:
       data:
         m_CommentText: 'Card choice info box: the planters already spawn at top speed,
           so extra speed turns into rarity.'
+    - rid: 221145438666883072
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, numbered section plate above the farmer cards.
+          Step 1 of 2. Keep the number and the \xB7 separator."
+    - rid: 221145438666883073
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Start screen, short line next to the farmer section plate.
+          Farmer = the overall strategy for the whole run.
+    - rid: 221145438666883074
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, numbered section plate above the scythe cards.
+          Step 2 of 2. Keep the number and the \xB7 separator."
+    - rid: 221145438666883075
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Start screen, short line next to the scythe section plate.
+          Scythe = how the player's own click hits.
+    - rid: 221145438666883076
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Start screen, header of the side panel that shows the chosen
+          farmer and scythe and their combined effects.
+    - rid: 221145438666883077
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Start screen, stamp on a card whose content is not in the
+          game yet (cannot be picked). Short.
+    - rid: 221145438666883078
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer name. Starts with electric cards unlocked.
+    - rid: 221145438666883079
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer card, one-line playstyle.
+    - rid: 221145438666883080
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Farmer name. Favors small planters (seedlings). Formerly
+          Fidanl\u0131k\xE7\u0131."
+    - rid: 221145438666883081
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer card, one-line playstyle. Resonance = bonus for several
+          planters of the same kind.
+    - rid: 221145438666883082
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer name. Starts with a bigger field.
+    - rid: 221145438666883083
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer card, one-line playstyle.
+    - rid: 221145438666883084
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer name. Gains more XP and grows strong late.
+    - rid: 221145438666883085
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer card, one-line playstyle.
+    - rid: 221145438666883086
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Farmer name. Risk taker: harder Trials, more reward choices.'
+    - rid: 221145438666883087
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Farmer card, one-line playstyle. Trial = boss round.
+    - rid: 221145438666883088
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Scythe name. Wide radius, weaker hit.
+    - rid: 221145438666883089
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Scythe card, one-line playstyle.
+    - rid: 221145438666883090
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Scythe name. Faster hits, weaker hit.
+    - rid: 221145438666883091
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Scythe card, one-line playstyle.
+    - rid: 221145438666883175
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883176
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883177
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883178
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883179
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883180
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883181
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883182
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883183
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883184
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883185
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883186
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145438666883187
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet (stamped \"not yet\"): planned advantage, shown after a green
+          '+ '. Keep \xD7, %, numbers."
+    - rid: 221145438666883188
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
+          game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."

@@ -58,7 +58,8 @@ namespace MechanicsTestLab
         // ---------------------------------------------------------------- ortak yardımcılar
         private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-        // Oyunun yazdığı metindeki ilk işaretli sayı ("+90% puan" → 90, "−15%" → −15, "×1.5" → 1.5).
+        // Oyunun yazdığı metindeki ilk işaretli sayı ("+90% puan" → 90, "−15%" → −15, "×1.5" → 1.5). 26 Kasım 2026: sayılar dilin
+        // kuralıyla yazılıyor; Türkçede yüzde önde ve ondalık virgül ("+%90 puan", "−%15", "×1,5"). Bu metinlerde binlik ayırıcı yok.
         private static bool Declared(string text, out double number)
         {
             number = 0d;
@@ -66,10 +67,12 @@ namespace MechanicsTestLab
             int i = 0;
             while (i < text.Length && !char.IsDigit(text[i])) i++;
             if (i >= text.Length) return false;
-            bool negative = i > 0 && (text[i - 1] == '−' || text[i - 1] == '-');
+            int sign = i - 1;
+            if (sign >= 0 && text[sign] == '%') sign--;
+            bool negative = sign >= 0 && (text[sign] == '−' || text[sign] == '-');
             int start = i;
-            while (i < text.Length && (char.IsDigit(text[i]) || text[i] == '.')) i++;
-            if (!double.TryParse(text.Substring(start, i - start), NumberStyles.Float, Inv, out number)) return false;
+            while (i < text.Length && (char.IsDigit(text[i]) || text[i] == '.' || text[i] == ',' && i + 1 < text.Length && char.IsDigit(text[i + 1]))) i++;
+            if (!double.TryParse(text.Substring(start, i - start).Replace(',', '.'), NumberStyles.Float, Inv, out number)) return false;
             if (negative) number = -number;
             return true;
         }

@@ -280,10 +280,12 @@ public static class StartLoadoutVerification
     // ---------------- 1) menü: seçim ekranı, kilitli kart ----------------
     static StartSelectionPanelUI Panel => Object.FindFirstObjectByType<StartSelectionPanelUI>(FindObjectsInactive.Include);
 
-    sealed class CardView { public StartOptionSO option; public Button button; public GameObject cover; public string effects, lockText, footer; }
-    static List<CardView> Cards(string field) => ((System.Collections.IEnumerable)F<object>(Panel, field)).Cast<object>().Select(c => new CardView
+    sealed class CardView { public StartOptionSO option; public Button button; public GameObject cover, stamp; public string effects, lockText, footer; }
+    static List<CardView> Cards(string field) => ((System.Collections.IEnumerable)F<object>(Panel, field)).Cast<object>()
+        .Where(c => ((Component)c).gameObject.activeSelf).Select(c => new CardView
     {
         option = (StartOptionSO)c.GetType().GetField("option").GetValue(c), button = (Button)c.GetType().GetField("button").GetValue(c),
+        stamp = (GameObject)c.GetType().GetField("stamp").GetValue(c),
         cover = (GameObject)c.GetType().GetField("lockCover").GetValue(c), effects = ((TextMeshProUGUI)c.GetType().GetField("effects").GetValue(c)).text,
         lockText = ((TextMeshProUGUI)c.GetType().GetField("lockText").GetValue(c)).text, footer = ((TextMeshProUGUI)c.GetType().GetField("footer").GetValue(c)).text
     }).Where(c => c.option != null).ToList();
@@ -301,8 +303,21 @@ public static class StartLoadoutVerification
         Require(SceneManager.GetActiveScene().name == "MenuScene", "Still in the menu until the run is started");
         Require(panel.SelectedFarmer == Tuccar && panel.SelectedScythe == DarKesim, "Last valid selection pre-selected: Tüccar + Dar Kesim");
         var farmers = Cards("farmerCards"); var scythes = Cards("scytheCards");
-        Require(farmers.Select(c => c.option).SequenceEqual(new StartOptionSO[] { Bahcivan, Tuccar, Secici }) && scythes.Select(c => c.option).SequenceEqual(new StartOptionSO[] { Standart, DarKesim }),
-            "Cards: Bahçıvan, Tüccar, Seçici Yetiştirici | Standart, Dar Kesim");
+        // 29 Kasım 2026: kalıcı seçim ekranı (prefab). Oynanabilir içerik önce; ardından katalog açıksa "henüz yok" kartları (seçilemez).
+        Require(farmers.Take(3).Select(c => c.option).SequenceEqual(new StartOptionSO[] { Bahcivan, Tuccar, Secici }) && scythes.Take(2).Select(c => c.option).SequenceEqual(new StartOptionSO[] { Standart, DarKesim }),
+            "Cards: Bahçıvan, Tüccar, Seçici Yetiştirici | Standart, Dar Kesim (playable first)");
+        var startCatalog = StartCatalogSO.Active;
+        var soonFarmers = farmers.Skip(3).ToList(); var soonScythes = scythes.Skip(2).ToList();
+        var expectedSoonFarmers = startCatalog.showComingSoon ? startCatalog.comingSoonFarmers.Where(o => o != null).OrderBy(o => o.sortOrder).Cast<StartOptionSO>().ToList() : new List<StartOptionSO>();
+        var expectedSoonScythes = startCatalog.showComingSoon ? startCatalog.comingSoonScythes.Where(o => o != null).OrderBy(o => o.sortOrder).Cast<StartOptionSO>().ToList() : new List<StartOptionSO>();
+        Require(soonFarmers.Select(c => c.option).SequenceEqual(expectedSoonFarmers) && soonScythes.Select(c => c.option).SequenceEqual(expectedSoonScythes) &&
+                soonFarmers.Concat(soonScythes).All(c => c.option.comingSoon && !c.button.interactable && c.stamp.activeSelf && !c.cover.activeSelf),
+            $"Coming-soon cards follow ({soonFarmers.Count} farmers, {soonScythes.Count} scythes): stamped, not clickable");
+        foreach (var soon in soonFarmers.Concat(soonScythes))
+        {
+            soon.button.onClick.Invoke();
+            Require(!panel.Select(soon.option) && panel.SelectedFarmer == Tuccar && panel.SelectedScythe == DarKesim, "Coming-soon card cannot be selected: " + soon.option.id);
+        }
         var sec = farmers[2];
         Require(!sec.button.interactable && sec.cover.activeSelf && Strip(sec.lockText).StartsWith("KİLİTLİ · GÖREV/Tek denemede 5 Efsanevi bitki hasat et") && Strip(sec.lockText).Contains("En iyi deneme: 0 / 5"),
             "Locked card shows the quest and progress: " + Strip(sec.lockText));
@@ -311,12 +326,19 @@ public static class StartLoadoutVerification
         farmers[0].button.onClick.Invoke();
         Require(panel.SelectedFarmer == Bahcivan, "Click selects Bahçıvan");
         farmers[1].button.onClick.Invoke();
-        Require(panel.SelectedFarmer == Tuccar && Strip(F<TextMeshProUGUI>(panel, "summary").text) == "Seçim: Tüccar + Dar Kesim", "Click Tüccar; summary: " + Strip(F<TextMeshProUGUI>(panel, "summary").text));
+        string pick = Strip(F<TextMeshProUGUI>(panel, "pickFarmerName").text) + " + " + Strip(F<TextMeshProUGUI>(panel, "pickScytheName").text);
+        Require(panel.SelectedFarmer == Tuccar && pick == "Tüccar + Dar Kesim", "Click Tüccar; SEÇİMİN panel: " + pick);
         farmers = Cards("farmerCards"); scythes = Cards("scytheCards");
         string tuc = Strip(farmers[1].effects), dar = Strip(scythes[1].effects), secText = Strip(farmers[2].effects), neutral = Strip(farmers[0].effects);
-        Require(tuc.Contains("+ Hasat kaynağı ×1,25") && tuc.Contains("− Hasat skoru ×0,90") && dar.Contains("+ Doğrudan vuruş hasarı ×1,40") && dar.Contains("davranış hasarı değişmez") &&
-                dar.Contains("− Vuruş yarıçapı ×0,75") && secText.Contains("+ Nadirlik bonusu +15 puan") && secText.Contains("− Üretim aralığı ×1,15") && neutral.StartsWith("Nötr"),
-            "Card texts from asset values");
+        Require(tuc.Contains("+ Hasat kaynağı ×1,25") && tuc.Contains("− Hasat skoru ×0,90") && dar.Contains("+ Doğrudan vuruş hasarı ×1,40") &&
+                dar.Contains("− Vuruş yarıçapı ×0,75") && secText.Contains("+ Nadirlik bonusu +15 puan") && secText.Contains("− Üretim aralığı ×1,15") && neutral == Strip(GameText.Get("ui.start.neutral")),
+            "Card texts from asset values (cards: effect lines only)");
+        // Açıklama satırları SEÇİMİN panelinde (Tüccar + Dar Kesim): her etki kendi satırında, açıklaması altında.
+        var rows = ((System.Collections.IEnumerable)F<object>(panel, "effectRows")).Cast<object>()
+            .Select(r => (root: (GameObject)r.GetType().GetField("root").GetValue(r), head: (TextMeshProUGUI)r.GetType().GetField("head").GetValue(r), detail: (TextMeshProUGUI)r.GetType().GetField("detail").GetValue(r)))
+            .Where(r => r.root.activeSelf).Select(r => Strip(r.head.text) + (r.detail.gameObject.activeSelf ? " | " + Strip(r.detail.text) : "")).ToList();
+        Require(rows.Count == 4 && rows[0].StartsWith("+ Hasat kaynağı ×1,25") && rows.Any(r => r.StartsWith("+ Doğrudan vuruş hasarı ×1,40 | davranış hasarı değişmez")) && rows.Any(r => r.StartsWith("− Vuruş yarıçapı ×0,75")),
+            "SEÇİMİN panel rows: " + string.Join(" / ", rows));
         Require(!dar.Contains("hedef") && !dar.Contains("bitki"), "Dar Kesim text makes no target-count or area claim: " + dar);
         Note("Tüccar: " + tuc); Note("Dar Kesim: " + dar); Note("Seçici Yetiştirici: " + secText);
         Require(farmers[1].footer == "SEÇİLİ" && scythes[1].footer == "SEÇİLİ" && farmers[0].footer == "Seçmek için tıkla", "Selected cards marked");
