@@ -631,10 +631,6 @@ MonoBehaviour:
     m_Localized: A narrow area but a heavy hit. Aim for valuable, tough plants.
     m_Metadata:
       m_Items: []
-  - m_Id: 158100922060825
-    m_Localized: Harvest 5 Legendary plants in a single run
-    m_Metadata:
-      m_Items: []
   - m_Id: 161690688442368
     m_Localized: PREPARATION
     m_Metadata:
@@ -3415,6 +3411,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8865537384534028
     m_Localized: "Direct hit damage \xD70.80"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623352881152
+    m_Localized: LOADOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623390629888
+    m_Localized: NEW FARMER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623390629889
+    m_Localized: NEW SCYTHE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042261725184
+    m_Localized: 'Total: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473920
+    m_Localized: 'Best swing: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473921
+    m_Localized: Harvest 1,000 plants in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473922
+    m_Localized: Harvest 2,000 plants with your scythe in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473923
+    m_Localized: Harvest 150 Legendary plants in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473924
+    m_Localized: Harvest 600 plants with electricity in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473925
+    m_Localized: Gain 150 levels in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473926
+    m_Localized: Place 30 one- or two-cell planters in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473927
+    m_Localized: Swing your scythe 2,500 times in total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473928
+    m_Localized: Reach round 35 in a single run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473929
+    m_Localized: Harvest 9 plants with a single swing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473930
+    m_Localized: Win a run
     m_Metadata:
       m_Items: []
   references:

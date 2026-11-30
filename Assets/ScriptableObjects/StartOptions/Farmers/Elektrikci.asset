@@ -15,7 +15,7 @@ MonoBehaviour:
   id: elektrikci
   displayName: "Elektrik\xE7i"
   playstyle: "Elektrik kartlar\u0131yla erkenden g\xFC\xE7lenirsin."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: e608be401f0ffab439ab943a07f0772b, type: 2}
   sortOrder: 100
   icon: {fileID: 21300000, guid: c598cc322709cc14584c1fc5ea0444da, type: 3}
   comingSoon: 1

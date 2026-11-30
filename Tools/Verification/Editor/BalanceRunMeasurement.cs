@@ -187,7 +187,7 @@ public static class BalanceRunMeasurement
     // ---------------------------------------------------------------- run listeleri
     sealed class RunConfig
     {
-        public string Profile = "Run50_DengeV1", Farmer = "bahcivan", Scythe = "standart", PolicyName = "Dengeli", Label = "";
+        public string Profile = "Run50_GecOyunV1", Farmer = "bahcivan", Scythe = "standart", PolicyName = "Dengeli", Label = "";
         public int Seed, MaxRound = 50;
         public string[] FirstBuys; public bool NoPurchases;
         public string BossOnly;        // "none": kuralsız boss (hedef ve ödül sürer) · "don" / "shell" / "fog": havuzda yalnız o boss
@@ -265,7 +265,7 @@ public static class BalanceRunMeasurement
     static List<RunConfig> BuildSet(string set)
     {
         var list = new List<RunConfig>();
-        void Add(string policy, string farmer, string scythe, int seeds, int maxRound = 50, string profile = "Run50_DengeV1", string label = "", string[] first = null, bool none = false,
+        void Add(string policy, string farmer, string scythe, int seeds, int maxRound = 50, string profile = "Run50_GecOyunV1", string label = "", string[] first = null, bool none = false,
                  string boss = null, bool noRewards = false, string[] rewards = null, Cat[] never = null,
                  bool noBreak = false, int choices = 0, int[] lab = null, string labReward = null, int synergy = 0, bool decline = false, string declineId = null, int firstSeed = 100,
                  double wallLimit = 0, string xp = null, float tail = -1f, int additive = -1,
@@ -280,184 +280,10 @@ public static class BalanceRunMeasurement
                                          Aim = aim, NoTargets = noTargets, Hp = hp, Quota = quota, Boss = bossTargets,
                                          ChainChance = chainChance, ChainDamage = chainDamage, LabChain = labChain });
         }
-        const string K = "Run50_KirilmaV1";
-        const string X = "Run50_XPV1";
         const string A8 = "Run50_AlphaDengeV1";
-        var paths = new[] { ("Patlama yolu", "artci_patlama"), ("Elektrik yolu", "cifte_akim"), ("Hız-alan + Ritim", "hasat_ritmi") };
         switch (set)
         {
-            case "smoke":
-                Add("Dengeli", "bahcivan", "standart", 1, 12);
-                break;
-            case "calib":   // kalibrasyon: hedefler 1; dört yatırım politikası + dengeli + yeni, nötr başlangıç
-                foreach (string p in new[] { "Hız-alan", "Hasar-değerli hedef", "Davranış-rezonans", "Erken XP-ekonomi", "Dengeli", "Yeni" })
-                    Add(p, "bahcivan", "standart", 2);
-                break;
-            case "openings": // ilk boss: tek bir zorunlu açılış var mı? İlk 5 round, farklı açılışlar
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "hiçbir şey almaz", none: true);
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "yalnız saksı", first: new[] { "-" });
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "önce hasar", first: new[] { "Keskin Başlangıç - 1", "Keskin Başlangıç - 2" });
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "önce hız", first: new[] { "Hızlı Eller - 1", "Hızlı Eller - 2" });
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "önce ekonomi", first: new[] { "Altın Hasat I - 1", "Altın Hasat I - 2" });
-                Add("Dengeli", "bahcivan", "standart", 3, 5, label: "önce üretim", first: new[] { "Düzenli Üretim - 1", "Grid Genişleme I" });
-                Add("Yeni", "bahcivan", "standart", 3, 5, label: "yeni oyuncu");
-                Add("Yeni", "bahcivan", "dar_kesim", 3, 5, label: "yeni oyuncu · Dar Kesim");
-                break;
-            case "bossab":  // boss açık / kapalı: aynı politika ve seed, havuzda tek boss ya da kuralsız boss
-                foreach (string p in new[] { "Dengeli", "Hasar-değerli hedef" })
-                    foreach (string b in new[] { "none", "don", "shell", "fog" })
-                        Add(p, "bahcivan", "standart", 2, label: "boss=" + b, boss: b);
-                break;
-            case "rewardab": // ödül yolları: aynı politika (dengeli alım) ve seed, yalnız ödül tercihi değişir; "ödül yok" taban
-                Add("Dengeli", "bahcivan", "standart", 2, label: "ödül yok", noRewards: true);
-                Add("Dengeli", "bahcivan", "standart", 2, label: "hasar yolu", rewards: new[] { "keskin_bicak", "canavar_kesimi", "kritik_goz", "agir_darbe", "altin_hedef" });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "hız yolu", rewards: new[] { "hizli_bilek", "firtina_bilegi" });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "alan yolu", rewards: new[] { "genis_savurus" });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "üretim-nadirlik yolu", rewards: new[] { "bereketli_toprak", "nadir_tohum" });
-                Add("Davranış-rezonans", "bahcivan", "standart", 2, label: "davranış yolu", rewards: new[] { "yikim_gucu", "kivilcim" });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "XP yolu", rewards: new[] { "bilgi_filizi" });
-                break;
-            case "payback": // yatırımın geri ödemesi: dengeli politika, bir kategori hiç alınmaz; taban = aynı seed'lerle hepsini alan
-                Add("Dengeli", "bahcivan", "standart", 2, label: "hepsini alır (taban)");
-                Add("Dengeli", "bahcivan", "standart", 2, label: "ekonomi düğümü almaz", never: new[] { Cat.Economy });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "XP ve kart düğümü almaz", never: new[] { Cat.Xp, Cat.Cards });
-                Add("Dengeli", "bahcivan", "standart", 2, label: "üretim düğümü almaz", never: new[] { Cat.Production });
-                break;
-            case "xpspeed": // eşit başlangıç bütçesi, ilk yatırım farklı: hız mı, XP mi, ekonomi mi (30 round)
-                Add("Dengeli", "bahcivan", "standart", 3, 30, label: "önce hız", first: new[] { "Hızlı Eller - 1", "Hızlı Eller - 2", "Hızlı Eller - 3", "Hızlı Eller - 4" });
-                Add("Dengeli", "bahcivan", "standart", 3, 30, label: "önce XP", first: new[] { "Düzenli Üretim - 1@1", "Hasat Deneyimi I - 1", "Hasat Deneyimi I - 2", "Hasat Deneyimi I - 3", "Hasat Deneyimi I - 4" });
-                Add("Dengeli", "bahcivan", "standart", 3, 30, label: "önce ekonomi", first: new[] { "Altın Hasat I - 1", "Altın Hasat I - 2", "Altın Hasat I - 3", "Altın Hasat I - 4" });
-                Add("Dengeli", "bahcivan", "standart", 3, 30, label: "önce hasar", first: new[] { "Keskin Başlangıç - 1", "Keskin Başlangıç - 2", "Keskin Başlangıç - 3", "Keskin Başlangıç - 4" });
-                Add("Dengeli", "bahcivan", "standart", 3, 30, label: "önce üretim", first: new[] { "Düzenli Üretim - 1", "Düzenli Üretim - 2", "Düzenli Üretim - 3", "Düzenli Üretim - 4" });
-                break;
-            case "final":   // teslim ölçümü: politikalar × başlangıçlar × seed
-                foreach (string p in new[] { "Hız-alan", "Hasar-değerli hedef", "Davranış-rezonans", "Erken XP-ekonomi" })
-                    Add(p, "bahcivan", "standart", 4);
-                Add("Yeni", "bahcivan", "standart", 4);
-                Add("Erken XP-ekonomi", "tuccar", "standart", 4);
-                Add("Hız-alan", "tuccar", "standart", 4);
-                Add("Hasar-değerli hedef", "secici_yetistirici", "dar_kesim", 4);
-                Add("Davranış-rezonans", "secici_yetistirici", "standart", 4);
-                Add("Hasar-değerli hedef", "bahcivan", "dar_kesim", 4);
-                Add("Hız-alan", "bahcivan", "dar_kesim", 4);
-                break;
-            // ---------------- Bölüm 3.6 ----------------
-            case "k36smoke":  // araç denemesi: kısa run + laboratuvar
-                Add("Patlama yolu", "bahcivan", "standart", 1, 12, K, "ödülsüz eş", noBreak: true, lab: new[] { 8, 11 }, labReward: "artci_patlama", synergy: 11);
-                Add("Hız-alan + Ritim", "bahcivan", "standart", 1, 11, K, "kırılma");
-                break;
-            case "k36base":   // düzeltilmiş temiz taban: DengeV1 (üç hata düzeltmesi + yeni temas kuralı), aynı politikalar ve seed'ler
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 10, label: "taban DengeV1");
-                Add("Dengeli", "bahcivan", "standart", 4, label: "taban DengeV1");
-                Add("Yeni", "bahcivan", "standart", 4, label: "taban DengeV1");
-                break;
-            case "k36kirilma": // Kırılma V1: gerçek run, kırılma ödülleri açık
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 10, 50, K, "kırılma");
-                Add("Dengeli", "bahcivan", "standart", 4, 50, K, "kırılma");
-                Add("Yeni", "bahcivan", "standart", 4, 50, K, "kırılma");
-                break;
-            case "k36twin":   // ödülsüz eş: aynı profil, politika ve seed; kırılma ödülleri havuzda yok. Ardından laboratuvar (R15 / R25 / R40).
-                foreach (var (p, reward) in paths) Add(p, "bahcivan", "standart", 10, 50, K, "ödülsüz eş", noBreak: true, lab: new[] { 15, 25, 40 }, labReward: reward, synergy: 25);
-                break;
-            case "k36decline": // almayan eş: teklifler birebir aynı, bot kırılma ödülünü almaz (ödülün alındığı round'a kadar aynı run)
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 10, 50, K, "almayan eş", decline: true);
-                break;
-            case "k36lab25":  // ayar turu için kısa laboratuvar: ödülsüz eş R25'e kadar oynanır, yalnız R25 (ve güçlü sinerji) kaydı
-                foreach (var (p, reward) in paths) Add(p, "bahcivan", "standart", 10, 25, K, "ödülsüz eş", noBreak: true, lab: new[] { 25 }, labReward: reward, synergy: 25);
-                break;
-            case "k36choice": // üç seçimin etkisi: level başına 1 seçim; ve boss ödülü hiç yokken (3 ve 1 seçim)
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 5, 50, K, "1 seçim", choices: 1);
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 5, 50, K, "3 seçim · boss ödülü yok", noRewards: true);
-                foreach (var (p, _) in paths) Add(p, "bahcivan", "standart", 5, 50, K, "1 seçim · boss ödülü yok", choices: 1, noRewards: true);
-                break;
-            // ---------------- Bölüm 3.7.2 ----------------
-            case "takvimsmoke": // araç denemesi (denge ölçümü değil): açık boss takviminde dönem skoru ve boss sütunları doğru round'larda mı
-                Add("Dengeli", "bahcivan", "standart", 1, 13, "Run50_TakvimV1", "takvim araç denemesi");
-                break;
-            // ---------------- Bölüm 3.7.5 ----------------
-            case "k375tekrar": // tekrar kontrolü: Artçı Patlama'lı tam run aynı seed'le iki ayrı çalıştırmada aynı mı (yankı zamanlaması düzeltmesi)
-                Add("Patlama yolu", "bahcivan", "standart", 5, 50, K, "tekrar kontrolü");
-                break;
-            case "k375patlama": // seçilen Artçı adayının birikimli run doğrulaması: aday / mevcut ödül / almayan eş (aynı seed'ler)
-                Add("Patlama yolu", "bahcivan", "standart", 10, 50, "Run50_KirilmaErisimiV1", "aday");
-                Add("Patlama yolu", "bahcivan", "standart", 10, 50, "Run50_BedelliOdullerV1", "mevcut");
-                Add("Patlama yolu", "bahcivan", "standart", 10, 50, "Run50_KirilmaErisimiV1", "almayan eş", decline: true);
-                break;
-            case "k375elektrik": // seçilen Çifte Akım adayının birikimli run doğrulaması (havuzda kaldıysa)
-                Add("Elektrik yolu", "bahcivan", "standart", 10, 50, "Run50_KirilmaErisimiV1", "aday");
-                Add("Elektrik yolu", "bahcivan", "standart", 10, 50, "Run50_BedelliOdullerV1", "mevcut");
-                Add("Elektrik yolu", "bahcivan", "standart", 10, 50, "Run50_KirilmaErisimiV1", "almayan eş", decline: true);
-                break;
-            case "k376zincir": // Bölüm 3.7.6: Zincir Hasat'ın birikimli run etkisi. aday: teklif edilince alır · eş: yalnız onu almaz (aynı seed)
-                foreach (string policy in new[] { "Patlama yolu", "Elektrik yolu", "Davranış-rezonans" })
-                {
-                    Add(policy, "bahcivan", "standart", 10, 50, "Run50_ZincirV1", "aday", rewards: new[] { "zincir_hasat" });
-                    Add(policy, "bahcivan", "standart", 10, 50, "Run50_ZincirV1", "almayan eş", declineId: "zincir_hasat");
-                }
-                break;
-            case "k376zincirdevam": // k376zincir'in kalanı: run 52'den (Davranış-rezonans seed 101, almayan eş) sonrası. Seed 101'in iki kolu
-                                    // geç round'da seviye patlamasına girdi (bkz. Docs/Bolum3-7-6-DavranisZinciri.md); onuncu çift seed 110.
-                Add("Davranış-rezonans", "bahcivan", "standart", 8, 50, "Run50_ZincirV1", "almayan eş", declineId: "zincir_hasat", firstSeed: 102);
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "aday", rewards: new[] { "zincir_hasat" }, firstSeed: 110);
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "almayan eş", declineId: "zincir_hasat", firstSeed: 110);
-                break;
-            // ---------------- Bölüm 3.7.6.1 ----------------
-            case "k3761": // sayısal güvenlik ve refactor karşılaştırması: P6'nın birikimli setinin (k376zincir + devam) aynısı, seed 101 Davranış-rezonans çifti hariç
-                foreach (string policy in new[] { "Patlama yolu", "Elektrik yolu", "Davranış-rezonans" })
-                    foreach (var (label, decline, order) in new[] { ("aday", (string)null, new[] { "zincir_hasat" }), ("almayan eş", "zincir_hasat", (string[])null) })
-                    {
-                        bool dr = policy == "Davranış-rezonans";
-                        Add(policy, "bahcivan", "standart", dr ? 1 : 10, 50, "Run50_ZincirV1", label, rewards: order, declineId: decline);
-                        if (dr) Add(policy, "bahcivan", "standart", 9, 50, "Run50_ZincirV1", label, rewards: order, declineId: decline, firstSeed: 102);
-                    }
-                break;
-            case "k3761seed101": // kabul senaryosu: P6'da taşan seed 101 Davranış-rezonans çifti; run başına 25 dk gerçek süre sınırı
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "aday", rewards: new[] { "zincir_hasat" }, firstSeed: 101, wallLimit: 1500);
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "almayan eş", declineId: "zincir_hasat", firstSeed: 101, wallLimit: 1500);
-                break;
-            // ---------------- Bölüm 3.7.7 (P7) ----------------
-            case "k377smoke": // araç denemesi
-                Add("Hasar-alan", "bahcivan", "standart", 1, 8, X, "XP'siz", xp: "yok");
-                Add("Hasar-alan", "bahcivan", "standart", 1, 8, X, "erken XP", xp: "erken");
-                Add("XP stresi", "bahcivan", "standart", 1, 8, X, "stres");
-                break;
-            case "k377pilot": // tablo sonrası büyüme katsayısı: küçük eşleştirilmiş pilot. Yalnız level 140'ı aşan ya da aşabilecek run'lar
-                              // katsayıdan etkilenir: P6'da taşan seed 101 (zincirsiz eş), level 141'e ulaşan seed 110 ve XP stresi.
-                foreach (float s in new[] { .025f, .05f, .10f })
-                {
-                    string label = "s=" + s.ToString("0.###", CultureInfo.InvariantCulture);
-                    Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, label, declineId: "zincir_hasat", firstSeed: 101, wallLimit: 1500, tail: s);
-                    Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, label, rewards: new[] { "zincir_hasat" }, firstSeed: 110, wallLimit: 1500, tail: s);
-                    Add("XP stresi", "bahcivan", "standart", 2, 50, X, label, firstSeed: 100, wallLimit: 1500, tail: s);
-                }
-                break;
-            case "k377ab": // eş bütçeli XP yatırımı: iki devam yönü × iki kol × 10 seed
-                foreach (string policy in new[] { "Hasar-alan", "Davranış yönü" })
-                {
-                    Add(policy, "bahcivan", "standart", 10, 50, X, "XP'siz", xp: "yok");
-                    Add(policy, "bahcivan", "standart", 10, 50, X, "erken XP", xp: "erken");
-                }
-                break;
-            case "k377ab2": // üçüncü kol: XP düğümleri yazılı vadesinde (aynı yönler ve seed'ler; k377ab'nin A koluyla karşılaştırılır)
-                foreach (string policy in new[] { "Hasar-alan", "Davranış yönü" })
-                    Add(policy, "bahcivan", "standart", 10, 50, X, "vadesinde XP", xp: "vadesinde");
-                break;
-            case "k377seed101": // kabul: P6'da taşan seed 101 Davranış-rezonans çifti, yeni profilde (politika ve seed P6 ile aynı)
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, "aday", rewards: new[] { "zincir_hasat" }, firstSeed: 101, wallLimit: 1500);
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, "almayan eş", declineId: "zincir_hasat", firstSeed: 101, wallLimit: 1500);
-                break;
-            case "k377stres": // ikinci stres tanımı (temel güç evresine ulaşan build + her XP kartı), yeni profil: seed 100–104 ve 110
-                Add("Temel güç XP stresi", "bahcivan", "standart", 5, 50, X, "stres", wallLimit: 1500);
-                Add("Temel güç XP stresi", "bahcivan", "standart", 1, 50, X, "stres", firstSeed: 110, wallLimit: 1500);
-                break;
-            case "k377stresEski": // aynı stres politikası eski kuralla (Run50_ZincirV1): karşılaştırma. Run başına 15 dk gerçek süre sınırı.
-                Add("Temel güç XP stresi", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "stres (eski kural)", firstSeed: 101, wallLimit: 900);
-                Add("Temel güç XP stresi", "bahcivan", "standart", 1, 50, "Run50_ZincirV1", "stres (eski kural)", firstSeed: 110, wallLimit: 900);
-                break;
-            case "k377ayristirma": // iki kuralın ayrı etkisi, seed 101 zincirsiz kol: yalnız toplanan XP kartı (kuyruk sabit) / yalnız büyüyen kuyruk
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, "yalnız toplanan XP kartı (s=0)", declineId: "zincir_hasat", firstSeed: 101, wallLimit: 1500, tail: 0f);
-                Add("Davranış-rezonans", "bahcivan", "standart", 1, 50, X, "yalnız büyüyen kuyruk (s=0.05; kartlar çarpımsal)", declineId: "zincir_hasat", firstSeed: 101, wallLimit: 1500, additive: 0);
-                break;
+            // 29 Kasım 2026: Bölüm 3.5–3.7.7 ölçüm setleri (eski denge profilleri) profillerle birlikte silindi; kayıtlı sonuçlar Docs altında.
             // ---------------- Bölüm 3.7.8 (P8) ----------------
             case "k378smoke": // araç denemesi: süre tablosu, ikinci nişan, zincir laboratuvarı (kısa)
                 Add("Hasar-alan", "bahcivan", "standart", 1, 12, A8, "araç denemesi", xp: "vadesinde");
@@ -579,37 +405,6 @@ public static class BalanceRunMeasurement
     }
 
     // ---------------------------------------------------------------- batch girişleri
-    public static void RunSmoke() => Begin("smoke");
-    public static void RunCalibration() => Begin("calib");
-    public static void RunOpenings() => Begin("openings");
-    public static void RunFinal() => Begin("final");
-    public static void RunBossAB() => Begin("bossab");
-    public static void RunRewardAB() => Begin("rewardab");
-    public static void RunXpSpeed() => Begin("xpspeed");
-    public static void RunPayback() => Begin("payback");
-    public static void RunK36Smoke() => Begin("k36smoke");
-    public static void RunK36Base() => Begin("k36base");
-    public static void RunK36Kirilma() => Begin("k36kirilma");
-    public static void RunK36Twin() => Begin("k36twin");
-    public static void RunK36Choice() => Begin("k36choice");
-    public static void RunK36Decline() => Begin("k36decline");
-    public static void RunK36Lab25() => Begin("k36lab25");
-    public static void RunTakvimSmoke() => Begin("takvimsmoke");
-    public static void RunK375Tekrar() => Begin("k375tekrar");
-    public static void RunK375Patlama() => Begin("k375patlama");
-    public static void RunK375Elektrik() => Begin("k375elektrik");
-    public static void RunK376Zincir() => Begin("k376zincir");
-    public static void RunK376ZincirDevam() => Begin("k376zincirdevam");
-    public static void RunK3761() => Begin("k3761");
-    public static void RunK3761Seed101() => Begin("k3761seed101");
-    public static void RunK377Smoke() => Begin("k377smoke");
-    public static void RunK377Pilot() => Begin("k377pilot");
-    public static void RunK377AB() => Begin("k377ab");
-    public static void RunK377AB2() => Begin("k377ab2");
-    public static void RunK377Seed101() => Begin("k377seed101");
-    public static void RunK377Stres() => Begin("k377stres");
-    public static void RunK377StresEski() => Begin("k377stresEski");
-    public static void RunK377Ayristirma() => Begin("k377ayristirma");
     public static void RunK378Smoke() => Begin("k378smoke");
     public static void RunK378TabanA() => Begin("k378tabanA");
     public static void RunK378TabanB() => Begin("k378tabanB");

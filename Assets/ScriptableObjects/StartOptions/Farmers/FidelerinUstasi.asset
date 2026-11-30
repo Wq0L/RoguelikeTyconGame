@@ -15,7 +15,7 @@ MonoBehaviour:
   id: fidelerin_ustasi
   displayName: "Fidelerin Ustas\u0131"
   playstyle: "K\xFC\xE7\xFCk saks\u0131larla \xE7ok say\u0131da rezonans kurars\u0131n."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: c835acf23c4697f429b81d9bff1bca7c, type: 2}
   sortOrder: 101
   icon: {fileID: 21300000, guid: 56e3808e72a35af4baeab4d96d73b92c, type: 3}
   comingSoon: 1

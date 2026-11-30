@@ -198,8 +198,10 @@ public static class MetaSave
 
     // ---------------- içerik ----------------
     // Henüz oyunda olmayan içerik (comingSoon) hiçbir koşulda açık sayılmaz: seçilemez, kayıttan da yüklenmez.
+    // Açık: baştan açık, kayıtta açılmış ya da açtığı görev tamamlanmış (30 Kasım 2026: görev seçenek henüz HENÜZ YOK iken bitmişse
+    // seçenek oyuna girince açık sayılır; açılış listesine o an eklenmemiş olabilir).
     public static bool IsUnlocked(StartOptionSO option) =>
-        option != null && !option.comingSoon && (option.OpenAtStart || Data.unlocked.Contains(option.id));
+        option != null && !option.comingSoon && (option.OpenAtStart || Data.unlocked.Contains(option.id) || IsQuestDone(option.unlockQuest));
 
     public static void SetSelection(FarmerSO farmer, ScytheSO scythe)
     {

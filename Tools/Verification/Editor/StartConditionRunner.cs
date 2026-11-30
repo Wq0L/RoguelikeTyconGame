@@ -6,9 +6,9 @@ using UnityEditor;
 using UnityEngine;
 
 // Batch (izole kopya): bir testi, projede belirli bir profil seçiliyken başlatır. Profil bağımsızlığı bununla denetlenir:
-// aynı test farklı başlangıç seçimleriyle (ör. eski bir profil ve Run50_KirilmaV1) aynı sonucu vermelidir.
+// aynı test farklı başlangıç seçimleriyle (ör. Run50_AlphaDengeV1, Run50_GecOyunV1 ya da "none") aynı sonucu vermelidir.
 // Ortam değişkenleri: VERIFY_TARGET = test sınıfı (RunBatch'i çağrılır), VERIFY_START_PROFILE = profil asset adı ya da "none".
-//   $env:VERIFY_TARGET = 'HarvestBehaviorVerification'; $env:VERIFY_START_PROFILE = 'Run50_DengeV1'
+//   $env:VERIFY_TARGET = 'HarvestBehaviorVerification'; $env:VERIFY_START_PROFILE = 'Run50_AlphaDengeV1'
 //   Tools/run-isolated-verification.ps1 -Method StartConditionRunner.Run -Full
 // Yalnız izole kopyadaki seçim dosyası yazılır (her çalıştırmada gerçek projeden yeniden kopyalanır); testin kendisi değişmez.
 public static class StartConditionRunner

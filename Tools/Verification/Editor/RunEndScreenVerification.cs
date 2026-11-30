@@ -92,6 +92,8 @@ public static class RunEndScreenVerification
                     int granted = 0;
                     foreach (BossRewardSO reward in pool) { if (granted >= 9) break; if (TestRewards.GrantWithPrerequisites(reward).Ok) granted++; }
                     lines.Add($"INFO {granted} boss ödülü kuruldu, kip {mode}");
+                    // Kalıcı açılış kartı görünsün (29 Kasım 2026): kayıpta bir çiftçi, zaferde çiftçi + tırpan (görevin kendi listesine).
+                    if (mode != "capture") InjectUnlocks(mode == "victory" ? 2 : 1);
                     if (mode == "victory")
                     {
                         RM.EditorJumpToRound(RM.MaxRounds);
@@ -139,7 +141,7 @@ public static class RunEndScreenVerification
                 case 3:
                 {
                     string language = Languages[languageIndex];
-                    if (mode != "capture") { if (languageIndex == 0) VignetteDone(); Fit(language); }
+                    if (mode != "capture") { if (languageIndex == 0) { VignetteDone(); UnlockChecks(); } Fit(language); }
                     Capture($"{mode}_{language}.png");
                     languageIndex++;
                     if (mode != "capture" && languageIndex < Languages.Length) { phase = 2; next = now + .2; return; }
@@ -204,7 +206,7 @@ public static class RunEndScreenVerification
             Check(bossRow != null && bossRow.gameObject.activeSelf && badge != null && badge.gameObject.activeSelf && bossName != null && bossName.text.Length > 0,
                 "kayıp: boss round'unda SINAMA HASADI çubuğu ve 'seni durduran' boss rozeti", bossName?.text);
         string[] gone = { "Reason", "Details", "Times", "Rewards Card" };
-        Check(gone.All(n => Screen.GetComponentsInChildren<Transform>(true).All(t => t.name != n)), "açıklama cümlesi, başlangıç ve süre satırları yok");
+        Check(gone.All(n => Screen.GetComponentsInChildren<Transform>(true).All(t => t.name != n)), "açıklama cümlesi ve süre satırları yok (başlangıç yazı değil, ikon satırı)");
         var title = Screen.transform.Find("Result Content/Title Plate/Title")?.GetComponent<TMP_Text>();
         Check(title != null && title.text == GameText.Get(win ? "ui.runend.win_title" : "ui.runend.over"), win ? "başlık ZAFER!" : "başlık DENEME BİTTİ", title?.text);
         var dim = Screen.transform.Find("Backdrop")?.GetComponent<Image>();
@@ -213,6 +215,75 @@ public static class RunEndScreenVerification
             "kararma ayarları geçerli (ortası tam mürekkep değil)", m != null ? $"güç {m.GetFloat("_Power")}, nokta {m.GetFloat("_Cells")}, taban {m.GetFloat("_BaseDim")}" : "-");
         Check(dim != null && (win ? dim.color.r > .7f : dim.color.r < .4f), win ? "zafer: kenarlar altın tram (sahne açık)" : "kayıp: kenarlar kırmızı-mürekkep tram",
             dim != null ? ColorUtility.ToHtmlStringRGB(dim.color) : "-");
+    }
+
+    // ---------------------------------------------------------------- başlangıç satırı ve kalıcı açılış (29 Kasım 2026)
+    static readonly string[] UnlockPaths =
+        { "Assets/ScriptableObjects/StartOptions/Farmers/SeciciYetistirici.asset", "Assets/ScriptableObjects/StartOptions/Scythes/DarKesim.asset" };
+    static readonly List<StartOptionSO> injected = new();
+
+    static void InjectUnlocks(int count)
+    {
+        injected.Clear();
+        var tracker = QuestTracker.Instance;
+        if (tracker == null) { lines.Add("FAIL QuestTracker yok: kalıcı açılış kartı sınanamadı"); return; }
+        var list = (List<StartOptionSO>)typeof(QuestTracker).GetField("unlockedThisRun", Any).GetValue(tracker);
+        for (int i = 0; i < count; i++)
+        {
+            var option = AssetDatabase.LoadAssetAtPath<StartOptionSO>(UnlockPaths[i]);
+            if (option == null) { lines.Add("FAIL seçenek yok: " + UnlockPaths[i]); continue; }
+            list.Add(option); injected.Add(option);
+        }
+        lines.Add($"INFO kalıcı açılış (test): {string.Join(", ", injected.Select(o => o.name))}");
+    }
+
+    static void UnlockChecks()
+    {
+        Transform root = Screen.transform;
+        Transform unlocks = root.Find("Result Content/Unlocks");
+        var cards = Enumerable.Range(0, 2).Select(i => unlocks?.Find("Unlock Card " + i)).ToList();
+        var shown = cards.Where(c => c != null && c.gameObject.activeInHierarchy).ToList();
+        var detail = new List<string>();
+        bool content = unlocks != null && shown.Count == injected.Count;
+        for (int i = 0; i < injected.Count && content; i++)
+        {
+            Transform card = cards[i];
+            string name = card?.Find("Name")?.GetComponent<TMP_Text>()?.text, header = card?.Find("Tag/Header")?.GetComponent<TMP_Text>()?.text;
+            Sprite icon = card?.Find("Slot/Icon")?.GetComponent<Image>()?.sprite;
+            string expectHeader = GameText.Get(injected[i] is ScytheSO ? "ui.runend.new_scythe" : "ui.runend.new_farmer");
+            content &= card != null && name == injected[i].DisplayName && header == expectHeader && icon == injected[i].icon && injected[i].icon != null &&
+                       Mathf.Abs(card.localScale.x - 1f) < .02f;
+            detail.Add($"{header} · {name} · {(icon != null ? icon.name : "ikon yok")} · ölçek {card?.localScale.x:0.##}");
+        }
+        Check(content, $"kalıcı açılış: {injected.Count} kart, etiket / ad / portre doğru, zıplama bitti", string.Join(" | ", detail));
+
+        // Kartlar ekranın içinde, panelin alt kenarına iliştirili (en çok 40 px biner) ve butonlarla çakışmıyor.
+        var screenBox = Box((RectTransform)root, root);
+        var window = root.Find("Result Content/Result Panel") as RectTransform;
+        var buttons = root.GetComponentsInChildren<Button>(false).Select(b => Box((RectTransform)b.transform, root)).ToList();
+        var place = new List<string>();
+        foreach (Transform card in shown)
+        {
+            Rect r = Box((RectTransform)card, root);
+            bool inside = r.xMin >= screenBox.xMin && r.xMax <= screenBox.xMax && r.yMin >= screenBox.yMin && r.yMax <= screenBox.yMax;
+            float onWindow = window != null ? r.yMax - Box(window, root).yMin : 0f;
+            bool hitsButton = buttons.Any(b => Mathf.Min(r.xMax, b.xMax) > Mathf.Max(r.xMin, b.xMin) && Mathf.Min(r.yMax, b.yMax) > Mathf.Max(r.yMin, b.yMin));
+            if (!inside || onWindow > 40f || onWindow < 0f || hitsButton) place.Add($"{card.name}: içeride {inside}, panele biniş {onWindow:0} px, buton çakışması {hitsButton}");
+        }
+        Check(place.Count == 0, "açılış kartları ekranda, panelin alt kenarına iliştirili, butonlarla çakışmıyor", string.Join(" | ", place));
+
+        var loadout = StartLoadoutManager.Instance;
+        Transform row = root.Find("Result Content/Result Panel/Loadout Row");
+        Sprite farmer = row?.Find("Farmer Slot/Icon")?.GetComponent<Image>()?.sprite, scythe = row?.Find("Scythe Slot/Icon")?.GetComponent<Image>()?.sprite;
+        Check(loadout != null && loadout.Farmer != null && row != null && row.gameObject.activeInHierarchy && farmer == loadout.Farmer.icon && scythe == loadout.Scythe.icon && farmer != null && scythe != null,
+            "başlangıç satırı: bu run'ın çiftçi ve tırpan ikonu", $"{loadout?.Farmer?.name}/{farmer?.name} · {loadout?.Scythe?.name}/{scythe?.name}");
+        var rows = Enumerable.Range(0, 4).Select(i => root.Find("Result Content/Result Panel/Row " + i) as RectTransform).Append(row as RectTransform).ToList();
+        bool rowsClear = rows.All(r => r != null) && buttons.All(b => rows.All(r =>
+        {
+            Rect a = Box(r, root);
+            return !(Mathf.Min(a.xMax, b.xMax) > Mathf.Max(a.xMin, b.xMin) && Mathf.Min(a.yMax, b.yMax) > Mathf.Max(a.yMin, b.yMin));
+        }));
+        Check(rowsClear, "beş tablo satırı butonlara değmiyor");
     }
 
     // Görünen her yazı kutusuna sığar (kaydırılan liste dışında: o kendi görünümünde kaydırılır, yalnız genişlik denetlenir).

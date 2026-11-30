@@ -20,7 +20,7 @@ public static class StartLoadoutVerification
 {
     const string Key = "StartLoadoutVerification";
     const string SelectionPath = "Assets/Resources/RunProfileSelection.asset";
-    const string ProfilePath = "Assets/ScriptableObjects/RunProfiles/Run50_Referans.asset";
+    const string ProfilePath = "Assets/ScriptableObjects/RunProfiles/Run50_GecOyunV1.asset"; // güncel profil (29 Kasım: Run50_Referans silindi)
     const string Options = "Assets/ScriptableObjects/StartOptions/";
     const float FrameTime = 1f / 30f;
     static readonly List<string> notes = new();
@@ -37,6 +37,13 @@ public static class StartLoadoutVerification
         selection.active = AssetDatabase.LoadAssetAtPath<RunProfileSO>(ProfilePath);
         EditorUtility.SetDirty(selection); AssetDatabase.SaveAssets();
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Scenes/MenuScene.unity", true), new EditorBuildSettingsScene("Assets/Scenes/GameScene.unity", true) };
+        // Açılma koşulları (30 Kasım 2026) ve seçim ekranı verisi güncel kurulumla (izole kopyada; ana projede kullanıcı çalıştırır).
+        TestQuestData.InstallFresh();
+        // Run sonu ekranı güncel kurulumla sınanır (29 Kasım 2026: başlangıç satırı + kalıcı açılış kartı). Yalnız izole kopyanın sahnesi değişir.
+        EditorSceneManager.OpenScene("Assets/Scenes/GameScene.unity");
+        string installError = RunEndScreenInstaller.InstallInOpenScene();
+        if (installError != null) throw new Exception("run sonu kurulumu: " + installError);
+        EditorSceneManager.SaveOpenScenes();
         EditorSceneManager.OpenScene("Assets/Scenes/MenuScene.unity");
         if (Object.FindAnyObjectByType<GameManager>() == null) new GameObject("Game Manager (verification)").AddComponent<GameManager>();
         EditorApplication.EnterPlaymode();
@@ -103,7 +110,12 @@ public static class StartLoadoutVerification
     static FarmerSO Secici => Option<FarmerSO>("Farmers/SeciciYetistirici");
     static ScytheSO Standart => Option<ScytheSO>("Scythes/Standart");
     static ScytheSO DarKesim => Option<ScytheSO>("Scythes/DarKesim");
-    static QuestSO Quest => Option<QuestSO>("Quests/Legendary5");
+    // Dar Kesim'li yarıçap: profilin temel yarıçapı × tırpanın kendi çarpanı (güncel profilde 0,9 × 0,75).
+    static float ExpectedDarRadius => Stats.GetBaseStat(StatType.AreaRadius) * (1f + DarKesim.modifiers.Single(m => m.statType == StatType.AreaRadius).value);
+    // 30 Kasım 2026: Seçici Yetiştirici birikimli görevle açılır (toplam 150 Efsanevi); Tüccar ve Dar Kesim de görevle açılır.
+    static QuestSO Quest => Option<QuestSO>("Quests/LegendaryTotal150");
+    // Test, Tüccar ve Dar Kesim'i görevlerini tamamlayarak açar (oyuncunun bu görevleri bitirmiş olması gibi).
+    static void UnlockByQuest(StartOptionSO option) => MetaSave.CompleteQuest(option.unlockQuest, new[] { option });
     static string SaveDir => Path.GetFullPath("Logs/MetaSaveTest");
     static string RealPath => Path.Combine(Application.persistentDataPath, MetaSave.FileName);
     static List<PlantSpawner> Spawners() => Object.FindObjectsByType<PlantSpawner>(FindObjectsSortMode.None).Where(s => s.GridObject != null)
@@ -211,13 +223,16 @@ public static class StartLoadoutVerification
         MetaSave.UseDirectory(SaveDir);
 
         var catalog = StartCatalogSO.Active;
-        Require(catalog != null && catalog.farmers.Count == 3 && catalog.scythes.Count == 2 && catalog.quests.Count == 1, "Catalog: 3 farmers, 2 scythes, 1 quest (Geniş Orak and the rest are not listed)");
+        Require(catalog != null && catalog.farmers.Count == 3 && catalog.scythes.Count == 2 && catalog.quests.Count == StartSelectionInstaller.Quests.Length,
+            $"Catalog: 3 farmers, 2 scythes, {StartSelectionInstaller.Quests.Length} unlock quests (Geniş Orak and the rest are not listed as playable)");
         var ids = catalog.farmers.Select(f => f.id).Concat(catalog.scythes.Select(s => s.id)).ToList();
         Require(ids.All(id => !string.IsNullOrEmpty(id)) && ids.Distinct().Count() == ids.Count, "Stable unique ids: " + string.Join(", ", ids));
         Require(catalog.defaultFarmer == Bahcivan && catalog.defaultScythe == Standart && Bahcivan.IsNeutral && Standart.IsNeutral && Bahcivan.OpenAtStart && Standart.OpenAtStart,
             "Defaults Bahçıvan + Standart: neutral and always open");
-        Require(Tuccar.OpenAtStart && DarKesim.OpenAtStart && !Secici.OpenAtStart && Secici.unlockQuest == Quest && Quest.target == 5 && Quest.counter == QuestCounter.LegendaryHarvestInRun,
-            "Open at start: Bahçıvan, Tüccar, Standart, Dar Kesim; Seçici Yetiştirici needs the 5-Legendary quest");
+        Require(!Tuccar.OpenAtStart && !DarKesim.OpenAtStart && !Secici.OpenAtStart && Tuccar.unlockQuest != null && Tuccar.unlockQuest.id == "harvest_total_1000" &&
+                DarKesim.unlockQuest != null && DarKesim.unlockQuest.id == "direct_total_2000" && Secici.unlockQuest == Quest && Quest.target == 150 &&
+                Quest.counter == QuestCounter.TotalLegendaryHarvests && Quest.Cumulative,
+            "Open at start: Bahçıvan, Standart; Tüccar (1.000 harvests), Dar Kesim (2.000 scythe harvests) and Seçici Yetiştirici (150 Legendary) are unlocked by cumulative quests");
         Require(Mathf.Approximately(Tuccar.harvestResourceMultiplier, 1.25f) && Mathf.Approximately(Tuccar.harvestScoreMultiplier, 0.9f) && Tuccar.modifiers.Count == 0 &&
                 Mathf.Approximately(DarKesim.directDamageMultiplier, 1.4f) && DarKesim.modifiers.Count == 1 && DarKesim.modifiers[0].statType == StatType.AreaRadius && Mathf.Approximately(DarKesim.modifiers[0].value, -0.25f) &&
                 Secici.modifiers.Count == 2, "Test values from the 3.1 plan (Tüccar ×1,25 / ×0,9; Dar Kesim ×1,4 / radius ×0,75; Seçici +15 points / spawn ×1,15)");
@@ -225,7 +240,11 @@ public static class StartLoadoutVerification
         MetaSave.Load();
         var fresh = StartLoadoutManager.Resolve(catalog);
         Require(MetaSave.LastLoad == MetaSave.LoadResult.Fresh && fresh.farmer == Bahcivan && fresh.scythe == Standart && !fresh.fallback, "No save: Bahçıvan + Standart, no fallback flag");
-        Require(MetaSave.IsUnlocked(Bahcivan) && MetaSave.IsUnlocked(Tuccar) && MetaSave.IsUnlocked(Standart) && MetaSave.IsUnlocked(DarKesim) && !MetaSave.IsUnlocked(Secici), "Open / locked state");
+        Require(MetaSave.IsUnlocked(Bahcivan) && MetaSave.IsUnlocked(Standart) && !MetaSave.IsUnlocked(Tuccar) && !MetaSave.IsUnlocked(DarKesim) && !MetaSave.IsUnlocked(Secici),
+            "Open / locked state: only the two defaults are open in a fresh save");
+        UnlockByQuest(Tuccar); UnlockByQuest(DarKesim);
+        Require(MetaSave.IsUnlocked(Tuccar) && MetaSave.IsUnlocked(DarKesim) && MetaSave.IsQuestDone(Tuccar.unlockQuest) && !MetaSave.IsUnlocked(Secici),
+            "A finished quest unlocks its option (Tüccar, Dar Kesim); Seçici stays locked");
 
         MetaSave.SetSelection(Tuccar, DarKesim);
         Require(File.Exists(MetaSave.FilePath), "Selection written: " + MetaSave.FilePath);
@@ -257,7 +276,7 @@ public static class StartLoadoutVerification
         MetaSave.UseDirectory(SaveDir); MetaSave.Load();
         Require(MetaSave.LastLoad == MetaSave.LoadResult.CorruptReset && MetaSave.Data.unlocked.Count == 0 && MetaSave.Data.farmer == "" && Directory.GetFiles(SaveDir, "meta.corrupt-*.json").Length >= 1,
             "Empty/corrupt file without backup: defaults, nothing crashes");
-        File.WriteAllText(MetaSave.FilePath, "{\"version\": 99, \"farmer\": \"tuccar\", \"scythe\": \"standart\", \"unlocked\": [], \"quests\": []}");
+        File.WriteAllText(MetaSave.FilePath, "{\"version\": 99, \"farmer\": \"tuccar\", \"scythe\": \"standart\", \"unlocked\": [\"tuccar\"], \"quests\": []}");
         MetaSave.UseDirectory(SaveDir);
         var newer = StartLoadoutManager.Resolve(catalog);
         string before = File.ReadAllText(MetaSave.FilePath);
@@ -266,6 +285,7 @@ public static class StartLoadoutVerification
 
         Directory.Delete(SaveDir, true); Directory.CreateDirectory(SaveDir);
         MetaSave.UseDirectory(SaveDir);
+        UnlockByQuest(Tuccar); UnlockByQuest(DarKesim);
         MetaSave.SetSelection(Tuccar, DarKesim);
 
         // Kesir taşıma: küçük değerlerde bonus ve bedel kaybolmaz.
@@ -287,7 +307,7 @@ public static class StartLoadoutVerification
         option = (StartOptionSO)c.GetType().GetField("option").GetValue(c), button = (Button)c.GetType().GetField("button").GetValue(c),
         stamp = (GameObject)c.GetType().GetField("stamp").GetValue(c),
         cover = (GameObject)c.GetType().GetField("lockCover").GetValue(c), effects = ((TextMeshProUGUI)c.GetType().GetField("effects").GetValue(c)).text,
-        lockText = ((TextMeshProUGUI)c.GetType().GetField("lockText").GetValue(c)).text, footer = ((TextMeshProUGUI)c.GetType().GetField("footer").GetValue(c)).text
+        lockText = ((TextMeshProUGUI)c.GetType().GetField("lockText").GetValue(c)).text + (c.GetType().GetField("lockDetail")?.GetValue(c) is TextMeshProUGUI d && d.text.Length > 0 ? "\n" + d.text : ""), footer = ((TextMeshProUGUI)c.GetType().GetField("footer").GetValue(c)).text
     }).Where(c => c.option != null).ToList();
 
     static double MenuLocked()
@@ -319,7 +339,7 @@ public static class StartLoadoutVerification
             Require(!panel.Select(soon.option) && panel.SelectedFarmer == Tuccar && panel.SelectedScythe == DarKesim, "Coming-soon card cannot be selected: " + soon.option.id);
         }
         var sec = farmers[2];
-        Require(!sec.button.interactable && sec.cover.activeSelf && Strip(sec.lockText).StartsWith("KİLİTLİ · GÖREV/Tek denemede 5 Efsanevi bitki hasat et") && Strip(sec.lockText).Contains("En iyi deneme: 0 / 5"),
+        Require(!sec.button.interactable && sec.cover.activeSelf && Strip(sec.lockText).StartsWith("KİLİTLİ · GÖREV/Toplam 150 Efsanevi bitki hasat et") && Strip(sec.lockText).Contains("Toplam: 0 / 150"),
             "Locked card shows the quest and progress: " + Strip(sec.lockText));
         sec.button.onClick.Invoke();
         Require(!panel.Select(Secici) && panel.SelectedFarmer == Tuccar, "Locked card cannot be selected (click and direct request)");
@@ -358,11 +378,15 @@ public static class StartLoadoutVerification
 
     static double TuccarEconomy()
     {
-        Require(SceneManager.GetActiveScene().name == "GameScene" && State == GameStates.RunSetup && RM.Profile != null && RM.Profile.name == "Run50_Referans", "Start → GameScene, Run50_Referans, run setup");
+        Require(SceneManager.GetActiveScene().name == "GameScene" && State == GameStates.RunSetup && RM.Profile != null && RM.Profile.name == "Run50_GecOyunV1", "Start → GameScene, Run50_GecOyunV1, run setup");
         Require(Loadout != null && Loadout.Farmer == Tuccar && Loadout.Scythe == DarKesim && !Loadout.UsedFallback && Loadout.OwnedModifiers.Count == 1, "Run uses Tüccar + Dar Kesim (one owned modifier: radius)");
-        Require(Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 0.75f) && Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1.4f) &&
+        // Yarıçap profilin temel statından (güncel profil 0,9) × Dar Kesim'in kendi çarpanı; 29 Kasım öncesi sabit 0,75 eski profilin tabanıydı.
+        var radiusMod = DarKesim.modifiers.Single(m => m.statType == StatType.AreaRadius);
+        float radius = ExpectedDarRadius;
+        Require(radiusMod.operation == ModifierOperation.MorePercent && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), radius) &&
+                Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1.4f) &&
                 Mathf.Approximately(StartLoadoutManager.HarvestResourceMultiplier, 1.25f) && Mathf.Approximately(StartLoadoutManager.HarvestScoreMultiplier, 0.9f),
-            "Effects: radius 0,75 · direct ×1,4 · harvest resources ×1,25 · score ×0,9");
+            $"Effects: radius {Stats.GetBaseStat(StatType.AreaRadius):0.##} × {1f + radiusMod.value:0.##} = {radius:0.###} · direct ×1,4 · harvest resources ×1,25 · score ×0,9");
         Require(Res(ResourceType.Gold) == 80 && Res(ResourceType.Iron) == 0 && Res(ResourceType.Stone) == 0, "Starting money not scaled by Tüccar: 80 / 0 / 0");
         StartRound(12);
         TestMod(Mod(StatType.HarvestDamage, StatTarget.Player, 100000f, ModifierOperation.Set));
@@ -410,7 +434,9 @@ public static class StartLoadoutVerification
         StartRound50();
         TestMod(Mod(StatType.HarvestDamage, StatTarget.Player, 40f, ModifierOperation.Set));
         TestMod(Mod(StatType.CritChance, StatTarget.Player, 0f, ModifierOperation.Set));
-        var usta = AssetDatabase.LoadAssetAtPath<SpecializationSO>("Assets/ScriptableObjects/Specializations/UstaBicici.asset");
+        // Eski Usta Biçici uzmanlaşmasının değerleri (asset 29 Kasım'da eski profillerle silindi; güncel profilde uzmanlaşma yok):
+        // yalnız çarpanların birbirine karışmadığını sınamak için bellekte kurulur.
+        var usta = ScriptableObject.CreateInstance<SpecializationSO>(); usta.directDamageMultiplier = 1.25f; usta.behaviorDamageMultiplier = .85f;
         SetP(SpecializationManager.Instance, "Chosen", usta);
         var a = Place(PlanterAsset("1x1"), -1, -1, Tile("Electric", "Legendary"), 1f);
         Place(PlanterAsset("1x1"), 0, 0);
@@ -419,7 +445,7 @@ public static class StartLoadoutVerification
         Require(plantA != null && plantB != null && plantB.MaxHealth > 90 && Mathf.Approximately(a.GetFinalStat(StatType.ElectricChance), 1f), $"Electric source A and diagonal target B (B HP {plantB.MaxHealth} at R50)");
         SetF(plantA, "currentHealth", 1);
         int triggered = HarvestBehaviorStats.Triggered(DamageType.Electric);
-        Attack(Pos(-1, -1)); // yarıçap 0,75: yalnız A
+        Attack(Pos(-1, -1)); // Dar Kesim yarıçapı: yalnız A
         int electric = plantB.MaxHealth - plantB.CurrentHealth;
         Require(plantA.IsDead && HarvestBehaviorStats.Triggered(DamageType.Electric) == triggered + 1, "Direct kill of A triggered electric once");
         Require(electric == (int)Math.Round(40 * (double)usta.behaviorDamageMultiplier), $"Electric on B = 40 × {usta.behaviorDamageMultiplier} (Usta Biçici behavior) = {electric}: Dar Kesim ×1,4 not applied to behaviors");
@@ -430,6 +456,7 @@ public static class StartLoadoutVerification
         int expected = Mathf.Max(1, Mathf.RoundToInt(40f * v * usta.directDamageMultiplier * DarKesim.directDamageMultiplier));
         Require(direct == expected, $"Direct hit on B = 40 × {v:0.000} × 1,25 (Usta) × 1,4 (Dar Kesim) = {direct}: each multiplier once, one rounding");
         SetP(SpecializationManager.Instance, "Chosen", null);
+        Object.DestroyImmediate(usta);
         return .2;
     }
 
@@ -448,7 +475,7 @@ public static class StartLoadoutVerification
         var hits = FieldHits();
         darHits = hits;
         float dar = Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player);
-        Require(Mathf.Approximately(dar, 0.75f) && hits == (1, 2, 4), $"Dar Kesim in the scene: radius {dar:0.00}; plants hit per swing on a full 3×3 (center / between two cells / corner) {hits}");
+        Require(Mathf.Approximately(dar, ExpectedDarRadius) && hits == (1, 2, 4), $"Dar Kesim in the scene: radius {dar:0.000}; plants hit per swing on a full 3×3 (center / between two cells / corner) {hits}");
         Respawn(); // görüntü için taze bitkiler; hasar yazıları sönsün
         return 1.5;
     }
@@ -493,21 +520,25 @@ public static class StartLoadoutVerification
         Place(Only(grape), 0, 0);                                       // çapraz: elektrikle ölür
         Place(Only(grape), 1, -1, Tile("Duplicate", "Legendary"), 1f);  // çifte ödül
         var tracker = QuestTracker.Instance;
-        Require(tracker != null && tracker.Progress(Quest) == 0 && !MetaSave.IsUnlocked(Secici) && MetaSave.BestProgress(Quest) == 0, "Before: progress 0, Seçici locked");
+        // Önceki run'lardan kalan toplam: 145 (birikimli görev; kayıtta toplam tutulur). Önce bu run'ın bekleyen artışı kayda geçer.
+        Call(tracker, "FlushSave");
+        Require(MetaSave.ReportProgress(Quest, 145) && MetaSave.FlushPending(), "Earlier runs: 145 Legendary saved");
+        Require(tracker != null && tracker.Progress(Quest) == 145 && !MetaSave.IsUnlocked(Secici) && MetaSave.BestProgress(Quest) == 145, "Before: total 145 / 150, Seçici locked");
         harvests.Clear();
         Respawn(); Attack(Pos(-1, -1));
-        Require(harvests.Count(h => h.rarity == PlantRarity.Legendary) == 2 && harvests.Any(h => h.by == DamageType.Electric) && tracker.Progress(Quest) == 2 && !MetaSave.IsUnlocked(Secici),
-            "Direct kill + electric kill = 2 Legendary; still locked");
-        Require(MetaSave.BestProgress(Quest) == 2 && MetaSave.HasPendingChanges, "Progress is buffered outside the synchronous harvest path");
-        Require(MetaSave.FlushPending() && File.ReadAllText(MetaSave.FilePath).Contains("\"best\": 2"), "Buffered best progress persists on flush (2)");
+        Require(harvests.Count(h => h.rarity == PlantRarity.Legendary) == 2 && harvests.Any(h => h.by == DamageType.Electric) && tracker.Progress(Quest) == 147 && !MetaSave.IsUnlocked(Secici),
+            "Direct kill + electric kill = 2 Legendary: total 147; still locked");
+        Require(MetaSave.BestProgress(Quest) == 145, "The total is buffered in memory during the round (the save is not written on every harvest)");
+        Call(tracker, "FlushSave");
+        Require(MetaSave.BestProgress(Quest) == 147 && File.ReadAllText(MetaSave.FilePath).Contains("\"best\": 147"), "Round end writes the new total (147) to disk");
         Respawn(); Attack(Pos(-1, -1));
-        Require(tracker.Progress(Quest) == 4 && !MetaSave.IsUnlocked(Secici), "4 Legendary: still locked");
+        Require(tracker.Progress(Quest) == 149 && !MetaSave.IsUnlocked(Secici), "149 Legendary: still locked");
         int gold0 = Res(ResourceType.Gold); long raw0 = SpecializationManager.Instance.HarvestResources.Raw(ResourceType.Gold);
         Attack(Pos(1, -1));
         long raw = SpecializationManager.Instance.HarvestResources.Raw(ResourceType.Gold) - raw0;
         Require(raw == 60 && Res(ResourceType.Gold) - gold0 >= 74, $"Duplicate: reward doubled (raw {raw} Gold, paid {Res(ResourceType.Gold) - gold0} with ×1,25)");
-        Require(tracker.Progress(Quest) == 5 && MetaSave.IsUnlocked(Secici) && MetaSave.IsQuestDone(Quest) && tracker.UnlockedThisRun.Count == 1 && tracker.UnlockedThisRun[0] == Secici,
-            "5th Legendary (with double reward) counted once → quest done, Seçici Yetiştirici unlocked");
+        Require(tracker.Progress(Quest) >= 150 && MetaSave.IsUnlocked(Secici) && MetaSave.IsQuestDone(Quest) && tracker.UnlockedThisRun.Count == 1 && tracker.UnlockedThisRun[0] == Secici,
+            "150th Legendary (with double reward) counted once → quest done, Seçici Yetiştirici unlocked");
         string saved = File.ReadAllText(MetaSave.FilePath);
         Require(saved.Contains("secici_yetistirici") && saved.Contains("\"done\": true"), "Unlock saved to disk immediately");
         Respawn(); Attack(Pos(-1, -1)); Attack(Pos(1, -1));
@@ -516,7 +547,7 @@ public static class StartLoadoutVerification
         Note($"hasatlar: {harvests.Count(h => h.by == DamageType.Direct)} doğrudan, {harvests.Count(h => h.by == DamageType.Electric)} elektrik");
         // Run ortasında seçim değişirse aktif build değişmez.
         MetaSave.SetSelection(Secici, Standart);
-        Require(Loadout.Farmer == Tuccar && Loadout.Scythe == DarKesim && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 0.75f) &&
+        Require(Loadout.Farmer == Tuccar && Loadout.Scythe == DarKesim && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), ExpectedDarRadius) &&
                 Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1.4f), "Changing the saved selection mid-run does not change the active build");
         MetaSave.SetSelection(Tuccar, DarKesim);
         return .2;
@@ -537,8 +568,23 @@ public static class StartLoadoutVerification
         if (n == 1)
         {
             var complete = F<GameObject>(Object.FindFirstObjectByType<UIManager>(), "runCompletePanel");
-            string text = Strip(complete.GetComponentsInChildren<TextMeshProUGUI>(true).Select(t => t.text).FirstOrDefault(t => t.Contains("Hasat skoru")));
-            Require(text.StartsWith("KOTA TUTMADI") && text.Contains("Başlangıç: Tüccar · Dar Kesim") && text.Contains("Kalıcı olarak açıldı: Seçici Yetiştirici"), "Run end screen: " + text);
+            var view = complete.GetComponentInChildren<RunCompleteUI>(true);
+            var texts = complete.GetComponentsInChildren<TextMeshProUGUI>(true).Select(t => Strip(t.text)).ToList();
+            // 29 Kasım 2026: GameScene'de run sonu artık comic kit ekranı (başlık, skor, tur, ödül, süre, "seni durduran" + kota çubuğu).
+            // Eski tek yazılık ekranın "Başlangıç: …" ve "Kalıcı olarak açıldı: …" satırları kit ekranında YOK (yalnız eski yolda kaldı).
+            Require(view != null && view.UsesKit && !view.Won && texts.Contains(GameText.Get("ui.runend.over")) && texts.Contains(GameText.Get("ui.runend.stopped_by")),
+                $"Run end screen (comic kit): \"{GameText.Get("ui.runend.over")}\" and \"{GameText.Get("ui.runend.stopped_by")}\" with the quota bar");
+            // 29 Kasım 2026: kit ekranına başlangıç satırı (ikon) ve kalıcı açılış kartı eklendi (kullanıcı kararı).
+            var loadoutRow = complete.transform.Find("Result Content/Result Panel/Loadout Row") ?? complete.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Loadout Row");
+            Sprite farmerIcon = loadoutRow?.Find("Farmer Slot/Icon")?.GetComponent<Image>()?.sprite, scytheIcon = loadoutRow?.Find("Scythe Slot/Icon")?.GetComponent<Image>()?.sprite;
+            Require(loadoutRow != null && loadoutRow.gameObject.activeInHierarchy && farmerIcon == Tuccar.icon && scytheIcon == DarKesim.icon && farmerIcon != null,
+                "Run end screen shows the loadout icons (Tüccar + Dar Kesim)");
+            var card = complete.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Unlock Card 0");
+            Require(card != null && card.gameObject.activeInHierarchy && card.Find("Name")?.GetComponent<TMP_Text>()?.text == Secici.DisplayName &&
+                    card.Find("Slot/Icon")?.GetComponent<Image>()?.sprite == Secici.icon &&
+                    card.Find("Tag/Header")?.GetComponent<TMP_Text>()?.text == GameText.Get("ui.runend.new_farmer"),
+                "Run end screen shows the permanent unlock card: YENİ ÇİFTÇİ! · Seçici Yetiştirici with its portrait");
+            Require(QuestTracker.Instance != null && QuestTracker.Instance.UnlockedThisRun.Contains(Secici), "The quest unlock itself is recorded for this run (QuestTracker): Seçici Yetiştirici");
             Screenshot("RunEnd_Unlocked");
             Object.FindFirstObjectByType<RunCompleteUI>(FindObjectsInactive.Include).OnRestartPressed();
             return 3;
@@ -558,9 +604,9 @@ public static class StartLoadoutVerification
     static void CheckRestarted(int n)
     {
         Require(State == GameStates.RunSetup && Loadout.Farmer == Tuccar && Loadout.Scythe == DarKesim && Loadout.OwnedModifiers.Count == 1 && CountMod(DarRadius) == 1 &&
-                Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 0.75f) && Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1.4f) &&
-                Mathf.Approximately(StartLoadoutManager.HarvestResourceMultiplier, 1.25f), $"Restart {n}: same combination, effects applied once (radius 0,75, direct ×1,4)");
-        Require(QuestTracker.Instance.Progress(Quest) == 0 && QuestTracker.Instance.UnlockedThisRun.Count == 0, $"Restart {n}: single-run counter reset");
+                Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), ExpectedDarRadius) && Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1.4f) &&
+                Mathf.Approximately(StartLoadoutManager.HarvestResourceMultiplier, 1.25f), $"Restart {n}: same combination, effects applied once (radius {ExpectedDarRadius:0.###}, direct ×1,4)");
+        Require(QuestTracker.Instance.Progress(Quest) >= Quest.target && QuestTracker.Instance.UnlockedThisRun.Count == 0, $"Restart {n}: this run's unlock list reset; the total is kept");
         MetaSave.UseDirectory(SaveDir);
         Require(MetaSave.IsUnlocked(Secici) && MetaSave.LastLoad == MetaSave.LoadResult.Loaded, $"Restart {n}: unlock read back from disk");
     }
@@ -596,7 +642,7 @@ public static class StartLoadoutVerification
     // ---------------- Seçici Yetiştirici: mevcut ve sonradan saksı ----------------
     static double SeciciEffects()
     {
-        Require(Loadout.Farmer == Secici && Loadout.Scythe == Standart && Loadout.OwnedModifiers.Count == 2 && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 1f) &&
+        Require(Loadout.Farmer == Secici && Loadout.Scythe == Standart && Loadout.OwnedModifiers.Count == 2 && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), Stats.GetBaseStat(StatType.AreaRadius)) &&
                 Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1f) && Mathf.Approximately(StartLoadoutManager.HarvestResourceMultiplier, 1f), "Seçici Yetiştirici + Standart: two planter modifiers, player radius and damage unchanged");
         var small = PlanterAsset("1x1"); var big = PlanterAsset("2x2");
         var first = Place(small, -1, -1);
@@ -642,13 +688,18 @@ public static class StartLoadoutVerification
     {
         Require(Loadout.Farmer == Bahcivan && Loadout.Scythe == Standart && Loadout.OwnedModifiers.Count == 0 && Stats.GlobalModifiers.Count == 0 &&
                 Mathf.Approximately(StartLoadoutManager.DirectDamageMultiplier, 1f) && Mathf.Approximately(StartLoadoutManager.HarvestResourceMultiplier, 1f) &&
-                Mathf.Approximately(StartLoadoutManager.HarvestScoreMultiplier, 1f) && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 1f),
+                Mathf.Approximately(StartLoadoutManager.HarvestScoreMultiplier, 1f) && Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), Stats.GetBaseStat(StatType.AreaRadius)),
             "Bahçıvan + Standart: no modifiers, all multipliers 1 (same as before Bölüm 3.3)");
         Require(StartLoadoutManager.ScaleScore(7) == 7 && FractionalIdentity(), "Neutral score scaling is the identity");
         StartRound50();
         var hits = FieldHits();
-        Require(Mathf.Approximately(Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player), 1f) && hits == (5, 6, 4), // edge tangency now includes the four neighbouring surfaces
-            $"Standart in the scene: radius 1,00; plants hit per swing {hits} (Dar Kesim {darHits})");
+        // 29 Kasım 2026: sabit (5, 6, 4) eski profilin yarıçapına (1,0) aitti. Güncel profilde yarıçap profilin temel statıdır; kural:
+        // Standart hiçbir nişan noktasında Dar Kesim'den az bitkiye vurmaz. İkisi eşitse Dar Kesim'in yarıçap bedeli bu düzende işlemiyor (bulgu).
+        float standart = Stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player);
+        Require(Mathf.Approximately(standart, Stats.GetBaseStat(StatType.AreaRadius)) &&
+                hits.Item1 >= darHits.Item1 && hits.Item2 >= darHits.Item2 && hits.Item3 >= darHits.Item3,
+            $"Standart in the scene: radius {standart:0.###}; plants hit per swing {hits}, never fewer than Dar Kesim {darHits}");
+        if (hits == darHits) Note($"BULGU: güncel profilde Standart ({standart:0.###}) ile Dar Kesim ({ExpectedDarRadius:0.###}) dolu 3×3'te aynı sayıda bitkiye vuruyor {hits}: Dar Kesim'in yarıçap bedeli bu düzende bitki kaybettirmiyor");
         Note($"yarıçap bedeli (sahne, 3×3 dolu tarla, gerçek AttackInRadius; merkez / iki hücre arası / köşe): Standart {hits} · Dar Kesim {darHits}");
         Respawn();
         Require(File.Exists(RealPath) == realExisted && (!realExisted || File.GetLastWriteTimeUtc(RealPath) == realTime), "Player's real save untouched by the whole test");

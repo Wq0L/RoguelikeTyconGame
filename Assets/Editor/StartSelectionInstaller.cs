@@ -128,8 +128,71 @@ public static class StartSelectionInstaller
             EditorUtility.SetDirty(option);
             icons++;
         }
+        string quests = EnsureQuests(catalog);
         AssetDatabase.SaveAssets();
-        return $"veri: {icons} ikon bağlandı, {created} yer tutucu oluşturuldu, {listed} kataloğa eklendi (henüz yok listesi görünür: {catalog.showComingSoon})";
+        return $"veri: {icons} ikon bağlandı, {created} yer tutucu oluşturuldu, {listed} kataloğa eklendi (henüz yok listesi görünür: {catalog.showComingSoon})\n{quests}";
+    }
+
+    // ------------------------------------------------------------------ açılma koşulları
+    // 30 Kasım 2026, kullanıcı onayı: tek run'da her şey açılmasın; 3–4 run, bazıları 5 run; birkaçı kolay, kalanı zor. Birikimli görevlerde
+    // ilerleme run'lar boyunca toplanır; en iyi deneme görevlerinde tek run'ın değeri sayılır. Bahçıvan ve Standart baştan açık (listede yok).
+    // Görev asset'i ilk kurulumda bu tabloyla oluşturulur ve o anda seçeneğe bağlanır; sonra değerler (hedef, metin) ve bağlantılar
+    // Inspector'dan değiştirilebilir, araç tekrar çalışınca onları ezmez. Sayılar ölçüme göre yer tutucudur (Play testinden sonra ayarlanır).
+    public const string QuestFolder = "Assets/ScriptableObjects/StartOptions/Quests";
+    const string LegacyQuestId = "legendary_5_run";   // eski "tek denemede 5 Efsanevi": Seçici'nin yeni görevi yerine geçer
+    public static readonly (string asset, string id, QuestCounter counter, int target, string text, string option)[] Quests =
+    {
+        ("HarvestTotal1000", "harvest_total_1000", QuestCounter.TotalHarvests, 1000, "Toplam 1.000 bitki hasat et", "tuccar"),
+        ("DirectTotal2000", "direct_total_2000", QuestCounter.TotalDirectHarvests, 2000, "Tırpanla toplam 2.000 bitki hasat et", "dar_kesim"),
+        ("LegendaryTotal150", "legendary_total_150", QuestCounter.TotalLegendaryHarvests, 150, "Toplam 150 Efsanevi bitki hasat et", "secici_yetistirici"),
+        ("ElectricTotal600", "electric_total_600", QuestCounter.TotalElectricHarvests, 600, "Elektrikle toplam 600 bitki hasat et", "elektrikci"),
+        ("LevelsTotal150", "levels_total_150", QuestCounter.TotalLevelsGained, 150, "Toplam 150 seviye atla", "alim"),
+        ("SmallPlanters30", "small_planters_30", QuestCounter.TotalSmallPlantersPlaced, 30, "Toplam 30 tane 1 ya da 2 hücreli saksı yerleştir", "fidelerin_ustasi"),
+        ("AttacksTotal2500", "attacks_total_2500", QuestCounter.TotalAttacks, 2500, "Tırpanını toplam 2.500 kez savur", "seri_orak"),
+        ("ReachRound35", "reach_round_35", QuestCounter.RoundReachedInRun, 35, "Tek denemede 35. tura ulaş", "kasif"),
+        ("NineInOne", "nine_in_one", QuestCounter.HarvestsInOneAttack, 9, "Tek vuruşta 9 bitki hasat et", "genis_orak"),
+        ("WinRun", "win_run", QuestCounter.RunsWon, 1, "Bir denemeyi kazan", "gozu_kara"),
+    };
+
+    static string EnsureQuests(StartCatalogSO catalog)
+    {
+        int created = 0, linked = 0, listed = 0;
+        var options = catalog.farmers.Cast<StartOptionSO>().Concat(catalog.scythes).Concat(catalog.comingSoonFarmers).Concat(catalog.comingSoonScythes)
+            .Where(o => o != null).ToList();
+        var existing = AssetDatabase.FindAssets("t:QuestSO", new[] { QuestFolder }).Select(g => AssetDatabase.LoadAssetAtPath<QuestSO>(AssetDatabase.GUIDToAssetPath(g)))
+            .Where(q => q != null).ToList();
+        QuestSO legacy = existing.FirstOrDefault(q => q.id == LegacyQuestId);
+        foreach (var row in Quests)
+        {
+            QuestSO quest = existing.FirstOrDefault(q => q.id == row.id);
+            bool fresh = quest == null;
+            if (fresh)
+            {
+                quest = ScriptableObject.CreateInstance<QuestSO>();
+                quest.id = row.id; quest.counter = row.counter; quest.target = row.target; quest.description = row.text;
+                AssetDatabase.CreateAsset(quest, $"{QuestFolder}/{row.asset}.asset");
+                created++;
+            }
+            if (!catalog.quests.Contains(quest)) { catalog.quests.Add(quest); listed++; }
+            StartOptionSO option = options.FirstOrDefault(o => o.id == row.option);
+            // Yalnız görev ilk kez kurulurken (ya da seçenek hâlâ eski görevi gösteriyorsa) bağlanır: sonradan elle açık bırakılan seçenek kilitlenmez.
+            if (option != null && option.unlockQuest != quest && (fresh && option.unlockQuest == null || legacy != null && option.unlockQuest == legacy))
+            {
+                option.unlockQuest = quest;
+                EditorUtility.SetDirty(option);
+                linked++;
+            }
+        }
+        string old = "eski görev yok";
+        if (legacy != null)
+        {
+            bool unlisted = catalog.quests.Remove(legacy);
+            bool used = options.Any(o => o.unlockQuest == legacy);
+            if (!used) AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(legacy));
+            old = $"eski görev ({LegacyQuestId}) {(unlisted ? "listeden çıktı" : "listede değildi")}, {(used ? "hâlâ bağlı: silinmedi" : "silindi")}";
+        }
+        EditorUtility.SetDirty(catalog);
+        return $"görevler: {created} oluşturuldu, {linked} seçeneğe bağlandı, {listed} göreve liste yeri açıldı, {old}";
     }
 
     static int Placeholders<T>((string asset, string id, string name, string style)[] items, string sub, List<T> list, int order, ref int listed) where T : StartOptionSO
@@ -179,16 +242,18 @@ public static class StartSelectionInstaller
         string path = scythe ? ScytheCardPath : FarmerCardPath;
         if (!rebuild && AssetDatabase.LoadAssetAtPath<GameObject>(path) != null)
         {
-            // Var olan prefab'a dokunulmaz; yalnız sonradan eklenen yönetilen parça eksikse eklenir (elle düzenlemeler korunur).
-            if (scythe) return $"kart: {Path.GetFileName(path)} var (dokunulmadı)";
+            // Var olan prefab'a dokunulmaz; yalnız sonradan eklenen yönetilen parça eksikse eklenir / eski hâli yenilenir (elle düzenlemeler korunur).
             GameObject contents = PrefabUtility.LoadPrefabContents(path);
             try
             {
                 var view = contents.GetComponent<StartOptionCardView>();
-                if (view.effectsComingSoonArea != null || view.body == null) return $"kart: {Path.GetFileName(path)} var (dokunulmadı)";
-                AddSoonArea(view, view.body);
+                if (view == null || view.body == null) return $"kart: {Path.GetFileName(path)} var (dokunulmadı)";
+                var changes = new List<string>();
+                if (!scythe && view.effectsComingSoonArea == null) { AddSoonArea(view, view.body); changes.Add("\"henüz yok\" etki alanı eklendi"); }
+                if (UpgradeLock(view, scythe)) changes.Add("kilit bandı yenilendi (başlık + görev yazısı)");
+                if (changes.Count == 0) return $"kart: {Path.GetFileName(path)} var (dokunulmadı)";
                 PrefabUtility.SaveAsPrefabAsset(contents, path);
-                return $"kart: {Path.GetFileName(path)} var, \"henüz yok\" etki alanı eklendi";
+                return $"kart: {Path.GetFileName(path)} var, {string.Join(", ", changes)}";
             }
             finally { PrefabUtility.UnloadPrefabContents(contents); }
         }
@@ -241,11 +306,12 @@ public static class StartSelectionInstaller
         view.style = Label("Playstyle", body, new Vector2(0f, top - 88f), new Vector2(W - 30f, 42f), Font.Body, 17f, 11f, Muted, TextAlignmentOptions.Center, true);
         Vector2 fxPos = new(0f, (top - 112f + (-top + 36f)) * .5f), fxSize = new(W - 28f, H - 148f);
         view.effectsOpenArea = Marker("Effects Area (açık)", body, fxPos, fxSize);
-        view.effectsLockedArea = Marker("Effects Area (kilitli)", body, new Vector2(0f, (top - 106f + (-top + 66f)) * .5f), new Vector2(W - 28f, (top - 106f) - (-top + 66f)));
+        // Kilitli: etkiler oyun tarzının yerine çıkar (oyun tarzı gizlenir), bant altta (30 Kasım 2026).
+        view.effectsLockedArea = Marker("Effects Area (kilitli)", body, FarmerLockedFxPos, FarmerLockedFxSize);
         AddSoonArea(view, body);
         view.effects = Label("Effects", body, fxPos, fxSize, Font.Exo, 19f, 9f, Ink, TextAlignmentOptions.Center, true);
         view.footer = Label("Footer", body, new Vector2(0f, -top + 20f), new Vector2(W - 34f, 26f), Font.Body, 16f, 10f, Muted, TextAlignmentOptions.Center, false);
-        LockParts(view, body, new Vector2(14f, 16f), new Vector2(-18f, 70f));
+        LockParts(view, body, FarmerBandMin, FarmerBandMax);
         Stamp(view, body, new Vector2(W * .5f - 86f, -top + 12f), new Vector2(168f, 36f), -5f);
         view.capsTexts = new TMP_Text[] { view.title, view.lockText, view.stamp.GetComponentInChildren<TMP_Text>(true) };
         return go;
@@ -269,15 +335,27 @@ public static class StartSelectionInstaller
         view.style = Label("Playstyle", body, new Vector2(contentLeft + 92f, -top + 40f), new Vector2(166f, 62f), Font.Body, 17f, 11f, Muted, TextAlignmentOptions.Left, true);
         Vector2 fxPos = new(W * .5f - 142f, -top + 35f), fxSize = new(264f, 56f);
         view.effectsOpenArea = Marker("Effects Area (açık)", body, fxPos, fxSize);
-        view.effectsLockedArea = Marker("Effects Area (kilitli)", body, new Vector2(W * .5f - 142f, -top + 62f), new Vector2(264f, 30f));
+        view.effectsLockedArea = Marker("Effects Area (kilitli)", body, ScytheLockedFxPos, ScytheLockedFxSize);   // kilitli: ad şeridinin sağ yarısı
         view.effects = Label("Effects", body, fxPos, fxSize, Font.Exo, 19f, 10f, Ink, TextAlignmentOptions.Center, false);
-        LockParts(view, body, new Vector2(slotEdge + 4f, 8f), new Vector2(-12f, 48f));
+        LockParts(view, body, ScytheBandMin, ScytheBandMax);
+        view.hideEffectsWhenLocked = true;
         Stamp(view, body, new Vector2(W * .5f - 96f, top - 27f), new Vector2(160f, 36f), -3f);
         view.capsTexts = new TMP_Text[] { view.title, view.lockText, view.stamp.GetComponentInChildren<TMP_Text>(true) };
         return go;
     }
 
-    // Kilitli kart: panelin silüetinde yarı saydam örtü + lacivert görev bandı (kilit ikonu solda).
+    // Kilitli kart: panelin silüetinde yarı saydam örtü + lacivert görev bandı (kilit ikonu solda). 30 Kasım 2026: bant iki yazı:
+    // üstte başlık (Bungee, "KİLİTLİ · GÖREV"), altında görev ve ilerleme (gövde fontu, en az ~14 pt; eskiden tek yazıda %72 boyla
+    // 9–10 pt'ye iniyordu). Kilitli kartta oyun tarzı cümlesi gizlenir (StartOptionCardView), bant onun yerini de kullanır.
+    // Çiftçi kartı: bant alt kısımda, etkiler oyun tarzının yerine çıkar. Tırpan plakası (120 px): bant ad şeridinin altındaki bütün alanda,
+    // kilitliyken oyun tarzı ve etkiler gizli (açılınca görünür). Kilit ikonu başlık satırında: görev metni bandın tam genişliğini kullanır.
+    static readonly Vector2 FarmerBandMin = new(14f, 10f), FarmerBandMax = new(-18f, 92f);
+    static readonly Vector2 FarmerLockedFxPos = new(0f, 103f - 92f), FarmerLockedFxSize = new(290f - 28f, 40f);
+    static Vector2 ScytheBandMin => new(ScytheSlotEdge + 4f, 3f);
+    static readonly Vector2 ScytheBandMax = new(-12f, 70f);
+    static readonly Vector2 ScytheLockedFxPos = new(144f, 60f - 27f), ScytheLockedFxSize = new(272f, 40f);
+    const float ScytheW = 583f, ScytheSlotEdge = 124f;
+
     static void LockParts(StartOptionCardView view, RectTransform body, Vector2 bandMin, Vector2 bandMax)
     {
         var cover = Sliced("Lock cover", body, Pack + "panel_cream.png", Vector2.zero, Vector2.zero, 1.9f);
@@ -286,15 +364,43 @@ public static class StartSelectionInstaller
         var band = Sliced("Lock banner", cover.rectTransform, Pack + "window_navy.png", Vector2.zero, Vector2.zero, 3.2f);
         var br = band.rectTransform; br.anchorMin = Vector2.zero; br.anchorMax = new Vector2(1f, 0f); br.pivot = new Vector2(.5f, 0f);
         br.offsetMin = bandMin; br.offsetMax = bandMax;
-        var lockIcon = Picture("Lock icon", br, Vector2.zero, 42f, -6f);
-        var li = lockIcon.rectTransform; li.anchorMin = li.anchorMax = new Vector2(0f, .5f); li.anchoredPosition = new Vector2(30f, 0f);
+        var lockIcon = Picture("Lock icon", br, Vector2.zero, 24f, -6f);
+        var li = lockIcon.rectTransform; li.anchorMin = li.anchorMax = new Vector2(0f, 1f); li.anchoredPosition = new Vector2(22f, -15f);
         lockIcon.sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{IconFolder}/kilit.png");
         lockIcon.enabled = lockIcon.sprite != null;
-        var text = Label("Lock", br, Vector2.zero, Vector2.zero, Font.Display, 19f, 9f, LockCream, TextAlignmentOptions.Center, true);
-        Offsets(Stretch(text.rectTransform), new Vector2(58f, 6f), new Vector2(-12f, -4f));
+        var text = Label("Lock", br, Vector2.zero, Vector2.zero, Font.Display, 16f, 12f, LockCream, TextAlignmentOptions.Center, false);
+        var tr = text.rectTransform; tr.anchorMin = new Vector2(0f, 1f); tr.anchorMax = Vector2.one; tr.pivot = new Vector2(.5f, 1f);
+        tr.offsetMin = new Vector2(40f, -28f); tr.offsetMax = new Vector2(-12f, -4f);
+        var detail = Label("Lock detail", br, Vector2.zero, Vector2.zero, Font.Body, 16f, 14f, LockCream, TextAlignmentOptions.Center, true);
+        Offsets(Stretch(detail.rectTransform), new Vector2(10f, 3f), new Vector2(-10f, -29f));
+        detail.lineSpacing = -6f;
         view.lockCover = cover.gameObject;
         view.lockText = text;
+        view.lockDetail = detail;
         cover.gameObject.SetActive(false);
+    }
+
+    // Var olan kart prefab'ında eski tek yazılı kilit bandı varsa yeni bantla değişir; kilitli etki alanı yeni yerine taşınır.
+    // Başka parçaya dokunulmaz (elle düzenlemeler korunur). Değişiklik yoksa false.
+    static bool UpgradeLock(StartOptionCardView view, bool scythe)
+    {
+        if (view.lockDetail != null || view.body == null) return false;
+        Transform old = view.body.Find("Lock cover");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        LockParts(view, view.body, scythe ? ScytheBandMin : FarmerBandMin, scythe ? ScytheBandMax : FarmerBandMax);
+        view.hideEffectsWhenLocked = scythe;
+        Transform cover = view.body.Find("Lock cover");
+        // Örtü, damganın ve halkanın altında kalsın (eski bantla aynı sıra: etkilerden sonra, damgadan önce).
+        if (cover != null && view.stamp != null && view.stamp.transform.parent == view.body) cover.SetSiblingIndex(view.stamp.transform.GetSiblingIndex());
+        if (view.effectsLockedArea != null)
+        {
+            view.effectsLockedArea.anchoredPosition = scythe ? ScytheLockedFxPos : FarmerLockedFxPos;
+            view.effectsLockedArea.sizeDelta = scythe ? ScytheLockedFxSize : FarmerLockedFxSize;
+        }
+        if (view.capsTexts != null)
+            for (int i = 0; i < view.capsTexts.Length; i++)
+                if (view.capsTexts[i] == null) view.capsTexts[i] = view.lockText;
+        return true;
     }
 
     // "Henüz yok" damgası: kırmızı plaka (uyarı), eğik; yazı tablodan (ui.start.not_ready).

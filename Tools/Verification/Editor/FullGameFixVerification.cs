@@ -93,7 +93,7 @@ public static class FullGameFixVerification
         var planter = AssetDatabase.LoadAssetAtPath<PlanterSO>("Assets/ScriptableObjects/Planters/GrassPlanter 1x1.asset");
         foreach (var cell in RewardOfferLab.OpenCells())
         {
-            var brain = KirilmaErisimMeasurement.PlacePlanter(planter, cell, null, 0f);
+            var brain = TestPlanters.Place(planter, cell, null, 0f);
             foreach (var spawner in brain.GetComponentsInChildren<PlantSpawner>(true))
             {
                 spawner.RemoveSpawnedPlant(); spawner.enabled = true; Call(spawner, "TrySpawnPlant"); spawner.enabled = false;
@@ -113,8 +113,10 @@ public static class FullGameFixVerification
         float[] wanted = { .0002f, .0004f, .0007f, .001f };
         foreach (TileRarity rarity in Enum.GetValues(typeof(TileRarity)))
             Check(BasePowerCardRules.Amount(rarity, Profile.balance) == wanted[(int)rarity], "Base card amount " + rarity);
-        var old = AssetDatabase.LoadAssetAtPath<RunProfileSO>("Assets/ScriptableObjects/RunProfiles/Run50_XPV1.asset");
-        Check(BasePowerCardRules.Amount(TileRarity.Legendary, old.balance) == .05f && old.balance.movingBehaviorLimit == 0, "Legacy profile keeps 5% and old pool policy");
+        // 29 Kasım 2026: eski Run50_XPV1 silindi. Eski kural (küçük kart kuralı kapalı bir denge seti) bellekteki bir sette sınanır.
+        var legacy = ScriptableObject.CreateInstance<RunBalanceSO>();
+        Check(BasePowerCardRules.Amount(TileRarity.Legendary, legacy) == .05f && legacy.movingBehaviorLimit == 0, "A balance set without the small-card rule keeps 5% and the old pool policy");
+        Object.DestroyImmediate(legacy);
         foreach (var tuple in new[] { (StatType.HarvestDamage, StatTarget.Player), (StatType.XPGainMultiplier, StatTarget.Planter),
             (StatType.GoldGainMultiplier, StatTarget.Planter), (StatType.IronGainMultiplier, StatTarget.Planter), (StatType.StoneGainMultiplier, StatTarget.Planter) })
         {

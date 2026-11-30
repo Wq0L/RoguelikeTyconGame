@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    // Bir doğrudan saldırı (tırpan savuruşu) bitti; değer: bu saldırıyla doğrudan hasat edilen bitki. Kalıcı görev sayacı dinler
+    // (QuestTracker, 30 Kasım 2026). Oynanış buna bağlı değildir.
+    public static event System.Action<int> DirectAttackFinished;
+
     [SerializeField] private GridManager gridManager;
     [SerializeField] private LayerMask groundLayerMask;
     [SerializeField] private LineRenderer radiusIndicator;
@@ -262,6 +266,8 @@ public class PlayerController : MonoBehaviour
         RunPower.Rhythm.Complete(attack, directHarvests, touchedLivingPlant);
         // Bütün doğrudan vuruşlar uygulandı: ödül etkileri ve tarla olayları bu saldırının kaydını şimdi okur.
         AttackFeed.End(directHarvests, touchedLivingPlant);
+        // Kalıcı görev sayacı (QuestTracker): saldırı sayısı ve bu saldırının doğrudan hasatları. Dinleyici yokken hiçbir şey yapmaz.
+        DirectAttackFinished?.Invoke(directHarvests);
         return anyCrit;
     }
 

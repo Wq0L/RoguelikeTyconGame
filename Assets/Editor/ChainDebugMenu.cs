@@ -11,7 +11,7 @@ using UnityEngine;
 public static class ChainDebugMenu
 {
     private const string Item = "Tools/Zincir Deneme/Bu run'a Zincir Hasat ver (yalnız Play · karşılaştırma)";
-    private const string RewardPath = "Assets/ScriptableObjects/BossRewards/ZincirV1/ZincirHasat_Z1.asset";
+    private const string RewardPath = "Assets/ScriptableObjects/BossRewards/AlphaDengeV1/ZincirHasat_A1.asset";
 
     [MenuItem(Item, priority = 100)]
     private static void Grant()

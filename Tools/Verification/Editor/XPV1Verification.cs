@@ -12,9 +12,10 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-// Batch (izole kopya): Bölüm 3.7.7 (P7) İŞLEV testi — Run50_XPV1 verisi, tablo sonrası level maliyeti, level işleme, temel güç XP
-// kartlarının birikim grubu, tile → yükseltme → temel güç geçişi, seçim akışı (arka arkaya, kalan seçim sayacı, "hesaplanıyor"
-// durumu, sıra) ve eski profillerin korunması. Denge ölçümü DEĞİLDİR: tarla ve XP testin kurduğu sabit durumdur; XP doğrudan
+// Batch (izole kopya): Bölüm 3.7.7 (P7) İŞLEV testi — XP kuralları GÜNCEL profilde (Run50_GecOyunV1): tablo sonrası level maliyeti,
+// level işleme, temel güç XP kartlarının birikim grubu, tile → yükseltme → temel güç geçişi, seçim akışı (arka arkaya, kalan seçim
+// sayacı, "hesaplanıyor" durumu, sıra). 29 Kasım 2026: test Run50_XPV1 yerine güncel profille koşar; eski profillerle karşılaştırma
+// adımları, o profiller silindiği için çıkarıldı. Denge ölçümü DEĞİLDİR: tarla ve XP testin kurduğu sabit durumdur; XP doğrudan
 // verilir (ProgressionManager.AddXP), kartlar oyunun kendi yoluyla seçilir (CardSelectionUI.OnCardSelected).
 // Yüksek level adımları izole bir ilerleme testidir; endless oynanış testi değildir (oyunda R50 sonrası akış yok).
 [InitializeOnLoad]
@@ -38,7 +39,7 @@ public static class XPV1Verification
         SessionState.SetBool(Key, true);
         var pipeline = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
         GraphicsSettings.defaultRenderPipeline = pipeline; QualitySettings.renderPipeline = pipeline;
-        foreach (var profile in new[] { X1, Z1 }) { profile.bossSeed = Seed; EditorUtility.SetDirty(profile); }
+        X1.bossSeed = Seed; EditorUtility.SetDirty(X1);
         var selection = AssetDatabase.LoadAssetAtPath<RunProfileSelectionSO>(SelectionPath);
         selection.active = X1;
         EditorUtility.SetDirty(selection); AssetDatabase.SaveAssets();
@@ -109,8 +110,8 @@ public static class XPV1Verification
     static ProgressionManager Progress => ProgressionManager.Instance;
     static StatManager Stats => StatManager.Instance;
     static GameStates State => GameManager.Instance.CurrentState;
-    static RunProfileSO X1 => AssetDatabase.LoadAssetAtPath<RunProfileSO>(Profiles + "Run50_XPV1.asset");
-    static RunProfileSO Z1 => AssetDatabase.LoadAssetAtPath<RunProfileSO>(Profiles + "Run50_ZincirV1.asset");
+    // Güncel profil (proje seçim dosyasının gösterdiği; testte seçim yine bu profile yazılır).
+    static RunProfileSO X1 => AssetDatabase.LoadAssetAtPath<RunProfileSO>(Profiles + "Run50_GecOyunV1.asset");
     static RunProfileSelectionSO Selection => AssetDatabase.LoadAssetAtPath<RunProfileSelectionSO>(SelectionPath);
     static PlayerController Player => Object.FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include);
     static CardSelectionUI Cards => Object.FindFirstObjectByType<CardSelectionUI>(FindObjectsInactive.Include);
@@ -250,7 +251,7 @@ public static class XPV1Verification
     {
         Add("veri: profil, denge seti, XP tablosu", DataChecks);
         Add("maliyet formülü", CostFormula);
-        Add("sahne: Run50_XPV1", StartX);
+        Add("sahne: güncel profil", StartX);
         Add("XP: normal aralık", XpNormal);
         Add("XP: tablo sonrası", XpTail);
         Add("XP: tablo sonrası sonucu", XpTailResult);
@@ -268,55 +269,23 @@ public static class XPV1Verification
         Add("seçim hakkı: bedelli ödülden önce kazanılanlar", ChoiceDelta);
         Add("teknik sınır raporlanır", Limits);
         Add("ana menüye dönüş: liste temizlenince grup sıfırlanır", RestartClear);
-        Add("sahne yeniden: Run50_XPV1", () => Load(X1));
+        Add("sahne yeniden: güncel profil", () => Load(X1));
         Add("yeni run temiz", CleanStart);
-        Add("sahne: Run50_ZincirV1 (eski kural)", () => Load(Z1));
-        Add("eski profil: sabit kuyruk", OldTail);
-        Add("eski profil: sabit kuyruk sonucu", OldTailResult);
-        Add("eski profil: kartlar", OldCards);
         Add("kapanış", FinalCheck);
     }
 
     // ================================================================ veri
     static double DataChecks()
     {
-        var x = X1; var z = Z1;
-        Must(x != null && z != null, "profiles missing");
-        Require(x.runLength == 50 && x.choicesPerLevel == 3 && z.choicesPerLevel == 3 && x.fixedRoundDuration == z.fixedRoundDuration &&
-                x.bossCalendar.Select(d => d.round).SequenceEqual(z.bossCalendar.Select(d => d.round)) && x.segmentTargets.SequenceEqual(z.segmentTargets) &&
-                x.bossTargets.SequenceEqual(z.bossTargets) && x.bossPool == z.bossPool && x.bossRewards == z.bossRewards &&
-                x.startingGold == z.startingGold && x.startingIron == z.startingIron && x.startingStone == z.startingStone,
-            "Run50_XPV1 keeps Run50_ZincirV1's run: 50 rounds, 3 choices per level, boss calendar, quota and boss targets, boss pool, reward pool (chain included), round duration, starting economy");
-        var xb = x.balance; var zb = z.balance;
-        Require(xb != zb && xb.coreStats == zb.coreStats && xb.plantHealth == zb.plantHealth && xb.skillTree == zb.skillTree &&
-                xb.rarityXpMultipliers.SequenceEqual(zb.rarityXpMultipliers) && xb.startingUnlocks.SequenceEqual(zb.startingUnlocks) &&
-                xb.firstBehaviorOffer.SequenceEqual(zb.firstBehaviorOffer) && xb.planterPrices.Count == zb.planterPrices.Count &&
-                xb.planterBaseStats.Select(e => (e.statType, e.value)).SequenceEqual(zb.planterBaseStats.Select(e => (e.statType, e.value))),
-            "Its balance set is its own asset but shares core stats, plant health, skill tree, rarity XP, planter base stats, starting unlocks and the early behavior offer");
-        Require(xb.additiveBaseXpCards && xb.hideFlooredBaseStats && !zb.additiveBaseXpCards && !zb.hideFlooredBaseStats,
-            "Only the new balance set turns on the two base-card rules (summed XP cards, floored attack-interval card hidden)");
-        var xt = xb.progression; var zt = zb.progression;
-        Require(xt != zt && xt.useAuthoredRequirements && xt.xpRequirements.SequenceEqual(zt.xpRequirements) && xt.xpRequirements.Count == 140 &&
-                xt.tailGrowth == .05f && zt.tailGrowth == 0f && xt.Validate() == null,
-            "XP table: the 140 authored costs are identical to the old table; the new table adds only the tail growth (s = 0.05), the old one has none");
-        int old = 0;
-        foreach (string guid in AssetDatabase.FindAssets("t:RunProfileSO", new[] { "Assets/ScriptableObjects/RunProfiles" }))
-        {
-            var p = AssetDatabase.LoadAssetAtPath<RunProfileSO>(AssetDatabase.GUIDToAssetPath(guid));
-            if (p == x) continue;
-            // Bölüm 3.7.8: Run50_AlphaDengeV1, XP V1'den sonra gelen adaydır ve P7 kurallarını aynen taşır (eski profil değildir).
-            // Bölüm 3.8: Run50_GecOyunV1 aynı denge setini (Alpha Denge V1) kullanır; aynı denetimden geçer.
-            if (p.name == "Run50_AlphaDengeV1" || p.name == "Run50_GecOyunV1")
-            {
-                Must(p.balance != null && p.balance.additiveBaseXpCards && p.balance.hideFlooredBaseStats && p.balance.progression != null &&
-                     p.balance.progression.tailGrowth == xt.tailGrowth, "the later candidate should keep the P7 rules: " + p.name);
-                continue;
-            }
-            old++;
-            Must(p.balance == null || (!p.balance.additiveBaseXpCards && !p.balance.hideFlooredBaseStats && (p.balance.progression == null || p.balance.progression.tailGrowth == 0f)),
-                "old profile changed: " + p.name);
-        }
-        Require(old >= 13, $"None of the {old} older profiles has the new rules: constant cost after the table, separate XP card multipliers, no card filter");
+        var x = X1;
+        Must(x != null && x.balance != null && x.balance.progression != null, "current profile, balance set or XP table missing");
+        Require(x.runLength == 50 && x.choicesPerLevel == 3, "Current profile: 50 rounds, 3 choices per level");
+        var xb = x.balance;
+        Require(xb.additiveBaseXpCards && xb.hideFlooredBaseStats,
+            "The balance set turns on the two P7 base-card rules (summed XP cards, floored attack-interval card hidden)");
+        var xt = xb.progression;
+        Require(xt.useAuthoredRequirements && xt.xpRequirements.Count == 140 && xt.tailGrowth == .05f && xt.Validate() == null,
+            "XP table: 140 authored costs, tail growth s = 0.05 after the table, valid");
         return .05;
     }
 
@@ -357,9 +326,11 @@ public static class XPV1Verification
         bad.tailGrowth = float.PositiveInfinity; bool infinite = bad.Validate() != null;
         Object.DestroyImmediate(bad);
         Require(nan && negative && infinite, "A NaN, negative or infinite growth value is rejected by the table validation");
-        var z = Z1.balance.progression;
+        // Büyümesiz tablo (s = 0) kuralı: eski profiller silindi; aynı tablonun geçici kopyasında sınanır.
+        var z = Object.Instantiate(source); z.tailGrowth = 0f;
         bool constant = z.CostIsConstantFrom(n) && Enumerable.Range(n, 2000).All(l => z.GetXPForLevel(l) == last) && z.GetXPForLevel(int.MaxValue) == last && z.LevelsAffordable(n, 3e6) == 3e6 / last;
-        Require(constant, $"Old table (growth 0): the cost stays {last} after level {n}, as before");
+        Object.DestroyImmediate(z);
+        Require(constant, $"A table without growth (s = 0): the cost stays {last} after level {n}");
         return .05;
     }
 
@@ -469,8 +440,10 @@ public static class XPV1Verification
         xpBefore = XpStat; int count0 = XpMoreCount;
         var a = Roll(o => IsBase(o, StatType.XPGainMultiplier));
         Must(a != null, "no XP base card in 200 rolls");
-        Require(a.IsSummed && a.Modifiers.Count == 1 && new[] { .02f, .03f, .04f, .05f }.Contains(a.Modifiers[0].value) && a.Modifiers[0].target == StatTarget.Planter,
-            $"A rolled \"XP kazancı\" base card belongs to the summed group and keeps the old values (+2 / +3 / +4 / +5 %; this one +{Pct(a.Modifiers[0].value)} %)");
+        // Güncel profil: kart miktarı profilin denge setinden (küçük temel güç kartı kuralı); nadirlik başına bir değer.
+        var amounts = Enum.GetValues(typeof(TileRarity)).Cast<TileRarity>().Select(r => BasePowerCardRules.Amount(r, X1.balance)).ToArray();
+        Require(a.IsSummed && a.Modifiers.Count == 1 && amounts.Contains(a.Modifiers[0].value) && a.Modifiers[0].target == StatTarget.Planter,
+            $"A rolled \"XP kazancı\" base card belongs to the summed group and uses the profile's amounts ({string.Join(" / ", amounts.Select(x => "+" + Pct(x)))} %; this one +{Pct(a.Modifiers[0].value)} %)");
         string text = SlotText(a);
         Require(text == CardUI.SummedText(a) && text.Contains("Toplanır:") && text.Contains(CardPct(0f)) && text.Contains(CardPct(a.Modifiers[0].value * 100f)),
             $"The card says what will happen: \"{text.Replace("\n", " / ")}\"");
@@ -484,7 +457,10 @@ public static class XPV1Verification
             $"The second card shows the group total before and after: \"{second.Replace("\n", " / ")}\"");
         Pick(b);
         float ratio = XpStat / xpBefore;
-        Require(Near(GroupTotal, v1 + v2, 1e-6) && XpMoreCount == count0 + 1 && Near(ratio, 1f + v1 + v2, 1e-5) && !Near(ratio, (1f + v1) * (1f + v2), 1e-5),
+        // Güncel profilin kartları küçük (%0,02–0,1): toplam ile çarpım arasındaki fark (v1 × v2) float hassasiyetinin altında kalabilir.
+        // Toplama kuralı grubun kendi toplamından sınanır; çarpımdan ayrım yalnız fark ölçülebiliyorsa istenir.
+        bool measurable = v1 * v2 > 1e-4f;
+        Require(Near(GroupTotal, v1 + v2, 1e-6) && XpMoreCount == count0 + 1 && Near(ratio, 1f + v1 + v2, 1e-5) && (!measurable || !Near(ratio, (1f + v1) * (1f + v2), 1e-5)),
             $"Two XP cards (+{Pct(v1)} % and +{Pct(v2)} %) give ×{ratio:0.####} from this card group — the sum (×{1f + v1 + v2:0.####}), not the product (×{(1f + v1) * (1f + v2):0.######}); the group is one modifier in the list");
         return .02;
     }
@@ -513,16 +489,19 @@ public static class XPV1Verification
         Pick(d);
         Require(Near(planter.GetHarvestXP() / planterBefore, (1f + t + v4) / (1f + t), 1e-5),
             $"The planter's harvest XP grows by the same group step (×{(1f + t + v4) / (1f + t):0.####}) — the card reaches the real harvest XP path");
-        // Diğer temel güç kartları eskisi gibi ayrı çarpan.
-        float damage0 = Stats.GetFinalStat(StatType.HarvestDamage, StatTarget.Player);
+        // Diğer temel güç kartları profilin kuralına uyar (BasePowerCardRules): güncel profilde hasar kartları da KENDİ grubunda toplanır;
+        // XP grubuna karışmaz. (29 Kasım 2026: eski "ayrı çarpan" beklentisi silinen Run50_XPV1'e aitti.)
+        float damage0 = Stats.GetFinalStat(StatType.HarvestDamage, StatTarget.Player), xpGroup = GroupTotal;
+        bool summedDamage = BasePowerCardRules.IsSummed(StatType.HarvestDamage, X1.balance);
         var d1 = Roll(o => IsBase(o, StatType.HarvestDamage)); Must(d1 != null, "no damage base card");
-        bool plain = !d1.IsSummed && SlotText(d1) == TileBuffText.Modifiers(d1.Modifiers);
+        bool textKind = d1.IsSummed == summedDamage && (summedDamage ? SlotText(d1) == CardUI.SummedText(d1) : SlotText(d1) == TileBuffText.Modifiers(d1.Modifiers));
         float a = d1.Modifiers[0].value; Pick(d1);
         var d2 = Roll(o => IsBase(o, StatType.HarvestDamage)); Must(d2 != null, "no second damage base card");
         float b = d2.Modifiers[0].value; Pick(d2);
         float damageRatio = Stats.GetFinalStat(StatType.HarvestDamage, StatTarget.Player) / damage0;
-        Require(plain && Near(damageRatio, (1f + a) * (1f + b), 1e-5) && !Near(damageRatio, 1f + a + b, 1e-5),
-            $"Other base cards are unchanged: two damage cards (+{Pct(a)} %, +{Pct(b)} %) still multiply (×{damageRatio:0.######}) and their text is the old one");
+        float expectedRatio = summedDamage ? 1f + a + b : (1f + a) * (1f + b);
+        Require(textKind && Near(damageRatio, expectedRatio, 1e-5) && GroupTotal == xpGroup,
+            $"Damage base cards follow the profile rule ({(summedDamage ? "summed in their own group" : "separate multipliers")}): +{Pct(a)} % and +{Pct(b)} % give ×{damageRatio:0.######}; the XP group stays +{Pct(xpGroup)} %");
         return .02;
     }
 
@@ -712,58 +691,6 @@ public static class XPV1Verification
             "New scene / new run: level 1, no stored XP, no pending level work or choices, no halt, the XP card group is empty, every base-power card is gone (stats and modifier list equal the first run's start), 3 choices per level again");
         return .05;
     }
-    static int oldLevel0; static (int levels, double rest, double spent) oldRef;
-    static double OldTail()
-    {
-        if (RM == null || GameManager.Instance == null || State != GameStates.RunSetup || RM.Profile != Z1 || Progress == null || Progress.CurrentLevel != 1) return Again;
-        Player.enabled = false;
-        Must(Table == Z1.balance.progression && Table.tailGrowth == 0f && !RunBalanceSO.AdditiveBaseXpCards && !RunBalanceSO.HideFlooredBaseStats, "old profile data not active");
-        RM.StartNextRound();
-        Must(State == GameStates.Round, "round 1 should be running");
-        SetP(RM, "RemainingTime", 100000f);
-        Time.timeScale = 1f;
-        Subscribe();
-        levelEvents.Clear();
-        oldLevel0 = Progress.CurrentLevel;
-        double amount = CostSum(Table, 0f, 1, Table.TableLevels - 1) + 60.5 * Table.xpRequirements[Table.TableLevels - 1];
-        oldRef = Reference(Table, 0f, oldLevel0, amount);
-        Progress.AddXP(amount);
-        return .02;
-    }
-    static double OldTailResult()
-    {
-        if (Progress.HasPendingLevels) return Again;
-        float last = Table.xpRequirements[Table.TableLevels - 1];
-        Require(Progress.CurrentLevel == oldLevel0 + oldRef.levels && Progress.CurrentLevel == Table.TableLevels + 60 && Progress.StoredXP == oldRef.rest && Progress.XPToNextLevel == last &&
-                Table.CostIsConstantFrom(Progress.CurrentLevel) && RM.PendingCardSelections == oldRef.levels * 3,
-            $"Old profile (Run50_ZincirV1): after the table every level still costs {last:0} XP (level {Progress.CurrentLevel}, {Progress.StoredXP:0} XP left = reference), 3 choices per level");
-        return .05;
-    }
-
-    static double OldCards()
-    {
-        var cells = RewardOfferLab.OpenCells();
-        RewardOfferLab.Place(cells[0]);
-        FillTiles(GroundCell.MaxLevel);
-        OpenCards(1000);
-        float before = XpStat; int count0 = XpMoreCount;
-        var a = Roll(o => IsBase(o, StatType.XPGainMultiplier)); Must(a != null, "no XP base card (old)");
-        bool plain = !a.IsSummed && SlotText(a) == TileBuffText.Modifiers(a.Modifiers);
-        float a1 = a.Modifiers[0].value; Pick(a);
-        var b = Roll(o => IsBase(o, StatType.XPGainMultiplier)); Must(b != null, "no second XP base card (old)");
-        float b1 = b.Modifiers[0].value; Pick(b);
-        float ratio = XpStat / before;
-        Require(plain && GroupTotal == 0f && XpMoreCount == count0 + 2 && Near(ratio, (1f + a1) * (1f + b1), 1e-5) && !Near(ratio, 1f + a1 + b1, 1e-5),
-            $"Old profile: two XP base cards (+{Pct(a1)} %, +{Pct(b1)} %) still multiply (×{ratio:0.######}), as two separate modifiers, with the old card text");
-        var floor = new StatModifier { statType = StatType.AttackSpeed, target = StatTarget.Player, operation = ModifierOperation.Set, value = PlayerController.MinAttackInterval };
-        Stats.AddGlobalModifier(floor);
-        var speed = Roll(o => IsBase(o, StatType.AttackSpeed));
-        Stats.RemoveGlobalModifier(floor);
-        Require(speed != null && Cards.RemainingText != null, "Old profile: the attack-interval card is still offered at the floor (old behavior); the remaining-choice counter is shown in every profile");
-        CloseCardsAndContinue();
-        return .05;
-    }
-
     static double FinalCheck()
     {
         Require(errors == 0 && expected.Count == 0,

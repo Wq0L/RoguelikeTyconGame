@@ -639,10 +639,6 @@ MonoBehaviour:
       hedefle."
     m_Metadata:
       m_Items: []
-  - m_Id: 158100922060825
-    m_Localized: Tek denemede 5 Efsanevi bitki hasat et
-    m_Metadata:
-      m_Items: []
   - m_Id: 161690688442368
     m_Localized: HAZIRLIK
     m_Metadata:
@@ -3441,6 +3437,66 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8865537384534028
     m_Localized: "Do\u011Frudan vuru\u015F hasar\u0131 \xD70,80"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623352881152
+    m_Localized: "BA\u015ELANGI\xC7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623390629888
+    m_Localized: "YEN\u0130 \xC7\u0130FT\xC7\u0130!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9011623390629889
+    m_Localized: "YEN\u0130 TIRPAN!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042261725184
+    m_Localized: 'Toplam: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473920
+    m_Localized: "En iyi vuru\u015F: {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473921
+    m_Localized: Toplam 1.000 bitki hasat et
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473922
+    m_Localized: "T\u0131rpanla toplam 2.000 bitki hasat et"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473923
+    m_Localized: Toplam 150 Efsanevi bitki hasat et
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473924
+    m_Localized: Elektrikle toplam 600 bitki hasat et
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473925
+    m_Localized: Toplam 150 seviye atla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473926
+    m_Localized: "Toplam 30 tane 1 ya da 2 h\xFCcreli saks\u0131 yerle\u015Ftir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473927
+    m_Localized: "T\u0131rpan\u0131n\u0131 toplam 2.500 kez savur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473928
+    m_Localized: "Tek denemede 35. tura ula\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473929
+    m_Localized: "Tek vuru\u015Fta 9 bitki hasat et"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9225042299473930
+    m_Localized: Bir denemeyi kazan
     m_Metadata:
       m_Items: []
   references:

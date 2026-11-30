@@ -7021,13 +7021,21 @@ PrefabInstance:
       propertyPath: m_text
       value: "Halkaya bak\u0131p de\u011Ferli bitkiyi se\xE7."
       objectReference: {fileID: 0}
+    - target: {fileID: 1982219105957525888, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_text
+      value: "K\u0130L\u0130TL\u0130 \xB7 G\xD6REV"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2969121980213602144, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3285115652176810158, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 34
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 3285115652176810158, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -20
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 4431803016372752820, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_Color.b
@@ -7134,9 +7142,20 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8242367757129503431, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_text
+      value: 'Toplam 150 Efsanevi bitki hasat et
+
+        <color=#F7C05D>Toplam:
+        0 / 150</color>'
+      objectReference: {fileID: 0}
     - target: {fileID: 8315692380040980232, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_text
       value: "Se\xE7ici Yeti\u015Ftirici"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8617315291940394487, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8893330756414317867, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_text
@@ -7172,15 +7191,32 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4256814520060327523}
     m_Modifications:
+    - target: {fileID: 16880119826720478, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 21633004448142973, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2077496492854251061, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_text
       value: "<color=#2E7D32>+ Do\u011Frudan vuru\u015F hasar\u0131 \xD71,40</color>\n<color=#B42318>\u2212
         Vuru\u015F yar\u0131\xE7ap\u0131 \xD70,75</color>"
       objectReference: {fileID: 0}
+    - target: {fileID: 2164278113877603772, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_text
+      value: "T\u0131rpanla toplam 2.000 bitki hasat et\n<color=#F7C05D>Toplam: 0
+        / 2.000</color>"
+      objectReference: {fileID: 0}
     - target: {fileID: 2281294254521766985, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_text
       value: "Alan\u0131 dar ama a\u011F\u0131r vurur. De\u011Ferli ve sert bitkileri
         hedefle."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2472999644804418788, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3795825325003631790, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_Name
@@ -7266,9 +7302,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4516723982094816606, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_text
+      value: "K\u0130L\u0130TL\u0130 \xB7 G\xD6REV"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4534803212973462754, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4534803212973462754, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_Color.g
+      value: 0.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4534803212973462754, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5561370905807712346, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_text
       value: Dar Kesim
+      objectReference: {fileID: 0}
+    - target: {fileID: 5796764526849093899, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 272
+      objectReference: {fileID: 0}
+    - target: {fileID: 5796764526849093899, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5796764526849093899, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 144
+      objectReference: {fileID: 0}
+    - target: {fileID: 5796764526849093899, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: 6120949298157055544, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_Sprite
@@ -7276,7 +7344,11 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 13f3a730648184b4e867bbb641d5f658, type: 3}
     - target: {fileID: 6345153755646773637, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
       propertyPath: m_text
-      value: "Se\xE7mek i\xE7in t\u0131kla"
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6891859038381869649, guid: 4a9bf8eaacdf63a4fbb1ca0da3daabaf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7637,14 +7709,46 @@ PrefabInstance:
       value: "Daha \xE7ok kaynak toplar, yetenek a\u011Fac\u0131na erken ula\u015F\u0131rs\u0131n.
         Skorun biraz geride kal\u0131r."
       objectReference: {fileID: 0}
+    - target: {fileID: 1982219105957525888, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_text
+      value: "K\u0130L\u0130TL\u0130 \xB7 G\xD6REV"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2969121980213602144, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285115652176810158, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285115652176810158, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431803016372752820, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_Color.b
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431803016372752820, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_Color.g
+      value: 0.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431803016372752820, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5022020803436819240, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_text
       value: "<color=#2E7D32>+ Hasat kayna\u011F\u0131 \xD71,25</color>\n<color=#B42318>\u2212
         Hasat skoru \xD70,90</color>"
       objectReference: {fileID: 0}
+    - target: {fileID: 6894334783261505753, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7862969424287365072, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_text
-      value: "Se\xE7mek i\xE7in t\u0131kla"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7953357587503040468, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_Pivot.x
@@ -7726,9 +7830,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8242367757129503431, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_text
+      value: 'Toplam 1.000 bitki hasat et
+
+        <color=#F7C05D>Toplam: 0 / 1.000</color>'
+      objectReference: {fileID: 0}
     - target: {fileID: 8315692380040980232, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
       propertyPath: m_text
       value: "T\xFCccar"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8617315291940394487, guid: 22bb4b4fffc089f4f82734355bfa3f92, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

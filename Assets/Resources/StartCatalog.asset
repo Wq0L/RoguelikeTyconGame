@@ -20,7 +20,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c244eb1c5c4546e0a29e07fe4492afc3, type: 2}
   - {fileID: 11400000, guid: 0a224799e671466cb88aa2e72763a9ba, type: 2}
   quests:
-  - {fileID: 11400000, guid: 4c652817cd8941ea8d6d744093e130ca, type: 2}
+  - {fileID: 11400000, guid: 57f484d5c59c900498e8c67ddb490745, type: 2}
+  - {fileID: 11400000, guid: a2920bf18a041df45b2d02380d9b2033, type: 2}
+  - {fileID: 11400000, guid: feb40db7093408a469d4a4939dd38efa, type: 2}
+  - {fileID: 11400000, guid: e608be401f0ffab439ab943a07f0772b, type: 2}
+  - {fileID: 11400000, guid: c62d30c34b0da664fafe598ce473b988, type: 2}
+  - {fileID: 11400000, guid: c835acf23c4697f429b81d9bff1bca7c, type: 2}
+  - {fileID: 11400000, guid: df13bcccb3ee3bc4f85559c4983502c8, type: 2}
+  - {fileID: 11400000, guid: 340393030ccbc034ba0e01c0ca06ec0f, type: 2}
+  - {fileID: 11400000, guid: 8876ca7b0e5afc04bb41f3d1fe00765b, type: 2}
+  - {fileID: 11400000, guid: 734c8e06715549d4f8552feeb57c9125, type: 2}
   defaultFarmer: {fileID: 11400000, guid: d0b496e313a54f9db79043debefa5ea8, type: 2}
   defaultScythe: {fileID: 11400000, guid: c244eb1c5c4546e0a29e07fe4492afc3, type: 2}
   showComingSoon: 1

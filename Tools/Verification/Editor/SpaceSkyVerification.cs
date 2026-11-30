@@ -33,8 +33,8 @@ public static class SpaceSkyVerification
     static readonly (string id, string boss)[] Scenes =
     {
         ("normal", null),
-        ("don_cephesi", "Assets/ScriptableObjects/SegmentEvents/DonCephesi.asset"),
-        ("sert_kabuk", "Assets/ScriptableObjects/SegmentEvents/SertKabuk.asset"),
+        ("don_cephesi", "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset"),
+        ("sert_kabuk", "Assets/ScriptableObjects/SegmentEvents/DengeV1/SertKabuk_V1.asset"),
     };
 
     static SpaceSkyVerification() { EditorApplication.update += Tick; }

@@ -755,11 +755,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 221144893936369903
-  - m_Id: 158100922060825
-    m_Key: data.quest.legendary_5_run
-    m_Metadata:
-      m_Items:
-      - rid: 221144893936369904
   - m_Id: 161690688442368
     m_Key: ui.summary.preparation
     m_Metadata:
@@ -4100,6 +4095,81 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 221145438666883188
+  - m_Id: 9011623352881152
+    m_Key: ui.runend.loadout_label
+    m_Metadata:
+      m_Items:
+      - rid: 221145447994753097
+  - m_Id: 9011623390629888
+    m_Key: ui.runend.new_farmer
+    m_Metadata:
+      m_Items:
+      - rid: 221145447994753098
+  - m_Id: 9011623390629889
+    m_Key: ui.runend.new_scythe
+    m_Metadata:
+      m_Items:
+      - rid: 221145447994753099
+  - m_Id: 9225042261725184
+    m_Key: ui.start.total_progress
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164105
+  - m_Id: 9225042299473920
+    m_Key: ui.start.best_attack
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164106
+  - m_Id: 9225042299473921
+    m_Key: data.quest.harvest_total_1000
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164107
+  - m_Id: 9225042299473922
+    m_Key: data.quest.direct_total_2000
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164108
+  - m_Id: 9225042299473923
+    m_Key: data.quest.legendary_total_150
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164109
+  - m_Id: 9225042299473924
+    m_Key: data.quest.electric_total_600
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164110
+  - m_Id: 9225042299473925
+    m_Key: data.quest.levels_total_150
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164111
+  - m_Id: 9225042299473926
+    m_Key: data.quest.small_planters_30
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164112
+  - m_Id: 9225042299473927
+    m_Key: data.quest.attacks_total_2500
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164113
+  - m_Id: 9225042299473928
+    m_Key: data.quest.reach_round_35
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164114
+  - m_Id: 9225042299473929
+    m_Key: data.quest.nine_in_one
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164115
+  - m_Id: 9225042299473930
+    m_Key: data.quest.win_run
+    m_Metadata:
+      m_Items:
+      - rid: 221145461333164116
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -4764,11 +4834,6 @@ MonoBehaviour:
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
         m_CommentText: Scythe card, one-line playstyle.
-    - rid: 221144893936369904
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: Unlock quest, shown on a locked start card. Legendary = the
-          highest plant rarity.
     - rid: 221144893936369908
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
@@ -7665,3 +7730,78 @@ MonoBehaviour:
       data:
         m_CommentText: "Start screen, card of a farmer/scythe that is NOT in the
           game yet: planned cost, shown after a red '\u2212 '. Keep \xD7, %, numbers."
+    - rid: 221145447994753097
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Run end screen: table row label; the farmer and scythe icons
+          of this run follow it. Short.'
+    - rid: 221145447994753098
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Run end screen: tag on the card of a farmer unlocked for
+          good this run. Short.'
+    - rid: 221145447994753099
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Run end screen: tag on the card of a scythe unlocked for
+          good this run. Short.'
+    - rid: 221145461333164105
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Start screen, locked card: quest progress added up over all
+          runs. {0} = current total, {1} = target.'
+    - rid: 221145461333164106
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: 'Start screen, locked card: the best single swing so far for
+          a quest. {0} = best value, {1} = target.'
+    - rid: 221145461333164107
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164108
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164109
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs. Legendary = the highest plant rarity.
+    - rid: 221145461333164110
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164111
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164112
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164113
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.
+    - rid: 221145461333164114
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Counts within
+          a single run (best run is kept).
+    - rid: 221145461333164115
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Counts within
+          a single run (best run is kept). One swing = one scythe attack.
+    - rid: 221145461333164116
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: Unlock quest, shown on a locked start card. Progress counts
+          across runs.

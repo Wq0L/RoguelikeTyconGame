@@ -15,7 +15,7 @@ MonoBehaviour:
   id: genis_orak
   displayName: "Geni\u015F Orak"
   playstyle: "Geni\u015F bir alana vurur, yumu\u015Fak bitkileri topluca bi\xE7ersin."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: 8876ca7b0e5afc04bb41f3d1fe00765b, type: 2}
   sortOrder: 100
   icon: {fileID: 21300000, guid: 834dd24b21a1ec44fadcb04e26512d6c, type: 3}
   comingSoon: 1

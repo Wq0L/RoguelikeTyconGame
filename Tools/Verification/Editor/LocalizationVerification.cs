@@ -40,6 +40,8 @@ public static class LocalizationVerification
         EditorUtility.audioMasterMute = true;
         try
         {
+            // Açılma koşulu verisi güncel kurulumla (30 Kasım 2026): eski görev asset'i ve metni birlikte kalkar (ana projede kullanıcı kurar).
+            TestQuestData.InstallFresh();
             SetupChecks();
             ImportChecks();
             CsvPathChecks();
@@ -359,11 +361,12 @@ public static class LocalizationVerification
             "numbers, symbols, colour codes and icon glyphs are not counted as text");
         Check(items.All(i => !i.Location.Contains("TextMesh Pro")), "TextMesh Pro samples are skipped");
         HashSet<string> shipped = HardcodedTextScanner.ShippedAssets();
-        Check(shipped.Contains("Assets/ScriptableObjects/RunProfiles/Run50_GecOyunV1.asset") && !shipped.Contains("Assets/ScriptableObjects/RunProfiles/Run50_DengeV1.asset"),
-            "shipped data = what the build scenes and Resources use (active profile in, old balance version out)");
-        Check(items.Where(i => i.Location.Contains("RunProfiles/Run50_DengeV1.asset")).All(i => i.Category == "kullanilmiyor")
-              && items.Where(i => i.Location.Contains("RunProfiles/Run50_GecOyunV1.asset")).All(i => i.Category == "veri"),
-            "texts of unused data files are listed as 'kullanilmiyor' (not to be translated)");
+        // 29 Kasım 2026: eski denge profilleri silindi; "kullanılmayan dosya" kuralı artık eski bir profil örneği yerine genel olarak sınanır.
+        Check(shipped.Contains("Assets/ScriptableObjects/RunProfiles/Run50_GecOyunV1.asset"),
+            "shipped data = what the build scenes and Resources use (active profile in)");
+        Check(items.Where(i => i.Location.Contains("RunProfiles/Run50_GecOyunV1.asset")).All(i => i.Category == "veri")
+              && items.Where(i => i.Category == "kullanilmiyor").All(i => !shipped.Contains(i.Location)),
+            "texts of the active profile are 'veri'; every text listed as 'kullanilmiyor' comes from a file the game does not ship");
         notes.Add("INFO to translate (sahne+prefab+veri+kod): " + items.Count(i => i.Category is "sahne" or "prefab" or "veri" or "kod")
                   + ", distinct texts: " + items.Where(i => i.Category is "sahne" or "prefab" or "veri" or "kod").Select(i => i.Text).Distinct().Count());
     }

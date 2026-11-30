@@ -256,13 +256,22 @@ public sealed class StartSelectionPanelUI : MonoBehaviour
         if (state == StartOptionCardView.State.Locked)
         {
             QuestSO quest = option.unlockQuest;
-            int best = quest == null || preview ? 0 : MetaSave.BestProgress(quest);
             lockLine = quest != null
-                ? $"{GameText.Get("ui.start.locked_quest")}\n<size=72%>{quest.Description}\n<color=#F7C05D>" +
-                  $"{GameText.Format("ui.start.best_run", Mathf.Min(best, quest.target), quest.target)}</color></size>"
+                ? $"{GameText.Get("ui.start.locked_quest")}\n{quest.Description}{QuestProgressLine(quest, preview)}"
                 : GameText.Get("ui.start.locked");
         }
         card.Show(option, state, StartOptionText.CardText(option), lockLine, colors);
+    }
+
+    // Kilitli kartın ilerleme satırı (30 Kasım 2026): birikimli görevde "Toplam: 87 / 150", en iyi denemede "En iyi deneme: 22 / 35",
+    // tek vuruş görevinde "En iyi vuruş: 6 / 9". Hedefi 1 olan görevde (ör. bir denemeyi kazan) satır yok. Önizlemede (editör) kayıt okunmaz.
+    public static string QuestProgressLine(QuestSO quest, bool preview)
+    {
+        if (quest == null || quest.target <= 1) return "";
+        int value = preview ? 0 : MetaSave.BestProgress(quest);
+        string key = quest.Cumulative ? "ui.start.total_progress"
+            : quest.counter == QuestCounter.HarvestsInOneAttack ? "ui.start.best_attack" : "ui.start.best_run";
+        return $"\n<color=#F7C05D>{GameText.Format(key, GameText.Number(Mathf.Min(value, quest.target), "#,0"), GameText.Number(quest.target, "#,0"))}</color>";
     }
 
     // SEÇİMİN panelinin etki satırları: her etki = Exo 2 satır (yeşil kazanç / kırmızı bedel) + altında gövde fontunda açıklama.

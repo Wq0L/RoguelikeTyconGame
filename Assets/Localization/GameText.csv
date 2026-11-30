@@ -134,6 +134,8 @@ ui.start.click_to_select,"Start screen, footer of a card that is not chosen.",Cl
 ui.start.locked,"Start screen, banner on a locked card that has no quest.",LOCKED,KİLİTLİ
 ui.start.locked_quest,"Start screen, first line of a locked card's banner; the quest text follows on the next line.",LOCKED · QUEST,KİLİTLİ · GÖREV
 ui.start.best_run,"Start screen, locked card: quest progress of the player's best run. {0} = best value, {1} = target.",Best run: {0} / {1},En iyi deneme: {0} / {1}
+ui.start.total_progress,"Start screen, locked card: quest progress added up over all runs. {0} = current total, {1} = target.",Total: {0} / {1},Toplam: {0} / {1}
+ui.start.best_attack,"Start screen, locked card: the best single swing so far for a quest. {0} = best value, {1} = target.",Best swing: {0} / {1},En iyi vuruş: {0} / {1}
 ui.start.neutral,Start card effect text when the option has no bonus and no cost.,"No upside, no downside",Artısı da eksisi de yok
 ui.start.neutral.detail,"Start card, small line under the neutral text: this option is the baseline the others are measured against.",compare the others to this one,diğerlerini bununla kıyasla
 ui.start.effect.direct_damage,"Start card effect. {0} = multiplier (e.g. 1.40). Keep ×. Direct hit = the player's own click, not tile behaviors.",Direct hit damage ×{0},Doğrudan vuruş hasarı ×{0}
@@ -190,7 +192,16 @@ data.start.seri_orak.name,"Scythe name. Faster hits, weaker hit.",Quick Sickle,S
 data.start.seri_orak.style,"Scythe card, one-line playstyle.",You hit often and jump quickly from target to target.,"Sık vurur, hedeften hedefe hızla geçersin."
 data.start.seri_orak.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Attack interval ×0.80,"Saldırı aralığı ×0,80"
 data.start.seri_orak.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Direct hit damage ×0.80,"Doğrudan vuruş hasarı ×0,80"
-data.quest.legendary_5_run,"Unlock quest, shown on a locked start card. Legendary = the highest plant rarity.",Harvest 5 Legendary plants in a single run,Tek denemede 5 Efsanevi bitki hasat et
+data.quest.harvest_total_1000,"Unlock quest, shown on a locked start card. Progress counts across runs.","Harvest 1,000 plants in total",Toplam 1.000 bitki hasat et
+data.quest.direct_total_2000,"Unlock quest, shown on a locked start card. Progress counts across runs.","Harvest 2,000 plants with your scythe in total",Tırpanla toplam 2.000 bitki hasat et
+data.quest.legendary_total_150,"Unlock quest, shown on a locked start card. Progress counts across runs. Legendary = the highest plant rarity.",Harvest 150 Legendary plants in total,Toplam 150 Efsanevi bitki hasat et
+data.quest.electric_total_600,"Unlock quest, shown on a locked start card. Progress counts across runs.",Harvest 600 plants with electricity in total,Elektrikle toplam 600 bitki hasat et
+data.quest.levels_total_150,"Unlock quest, shown on a locked start card. Progress counts across runs.",Gain 150 levels in total,Toplam 150 seviye atla
+data.quest.small_planters_30,"Unlock quest, shown on a locked start card. Progress counts across runs.",Place 30 one- or two-cell planters in total,Toplam 30 tane 1 ya da 2 hücreli saksı yerleştir
+data.quest.attacks_total_2500,"Unlock quest, shown on a locked start card. Progress counts across runs.","Swing your scythe 2,500 times in total",Tırpanını toplam 2.500 kez savur
+data.quest.reach_round_35,"Unlock quest, shown on a locked start card. Counts within a single run (best run is kept).",Reach round 35 in a single run,Tek denemede 35. tura ulaş
+data.quest.nine_in_one,"Unlock quest, shown on a locked start card. Counts within a single run (best run is kept). One swing = one scythe attack.",Harvest 9 plants with a single swing,Tek vuruşta 9 bitki hasat et
+data.quest.win_run,"Unlock quest, shown on a locked start card. Progress counts across runs.",Win a run,Bir denemeyi kazan
 ui.summary.preparation,Round end card title before the first round (preparation phase).,PREPARATION,HAZIRLIK
 ui.summary.title,Round end card title. {0} = round number.,ROUND {0} SUMMARY,TUR {0} ÖZETİ
 ui.summary.harvest,Round end card row: plants harvested this round.,Harvest,Hasat
@@ -736,6 +747,9 @@ ui.runend.last_quota_label,Run end screen (won): heading above the final quota a
 ui.runend.quota_label,Run end screen: label of the quota bar (target vs your score). Short.,QUOTA,KOTA
 ui.runend.boss_label,Run end screen: label of the boss harvest bar (target vs your boss-round score). Short.,TRIAL HARVEST,SINAMA HASADI
 ui.runend.all_quotas_met,Run end screen (won): shown in the target card when there is no final target to show. Short.,ALL QUOTAS MET,TÜM KOTALAR TUTTU
+ui.runend.loadout_label,Run end screen: table row label; the farmer and scythe icons of this run follow it. Short.,LOADOUT,BAŞLANGIÇ
+ui.runend.new_farmer,Run end screen: tag on the card of a farmer unlocked for good this run. Short.,NEW FARMER!,YENİ ÇİFTÇİ!
+ui.runend.new_scythe,Run end screen: tag on the card of a scythe unlocked for good this run. Short.,NEW SCYTHE!,YENİ TIRPAN!
 ui.runend.last_quota,Run end detail part. {0} = last quota score / target.,last quota {0},son kota {0}
 ui.runend.rounds,Run end detail. {0} = rounds played.,{0:plural:{} round|{} rounds},{0} tur
 data.profile.run_tamamlandi_alpha_denge_v1.victory,Run end title of a balance profile (internal version name in it).,RUN COMPLETE,DENEME TAMAMLANDI

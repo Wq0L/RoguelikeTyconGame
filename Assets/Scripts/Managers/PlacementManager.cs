@@ -5,6 +5,8 @@ using UnityEngine.EventSystems;
 public class PlacementManager : MonoBehaviour
 {
     public static PlacementManager Instance { get; private set; }
+    // Saksı tarlaya yerleşti (oyuncu ya da Editor girişi). Kalıcı görev sayacı dinler (QuestTracker, 30 Kasım 2026).
+    public static event System.Action<PlanterSO> PlanterPlaced;
 
     [SerializeField] private LayerMask groundLayerMask;
     [SerializeField] private GridManager gridManager;
@@ -307,6 +309,7 @@ public class PlacementManager : MonoBehaviour
 
         PlanterFeel.PlayLanding(ghostObject, occupiedGrids);
         ghostObject = null;
+        PlanterPlaced?.Invoke(selectedPlanter);
         return true;
     }
 

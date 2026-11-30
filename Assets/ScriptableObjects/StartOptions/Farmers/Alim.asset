@@ -15,7 +15,7 @@ MonoBehaviour:
   id: alim
   displayName: "\xC2lim"
   playstyle: "Yava\u015F ba\u015Flars\u0131n, seviye atlad\u0131k\xE7a g\xFC\xE7lenirsin."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: c62d30c34b0da664fafe598ce473b988, type: 2}
   sortOrder: 103
   icon: {fileID: 21300000, guid: c15fb5fd48055dc43a0e03fb95112c17, type: 3}
   comingSoon: 1

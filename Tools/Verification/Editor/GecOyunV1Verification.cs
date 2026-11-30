@@ -520,7 +520,8 @@ public static class GecOyunV1Verification
         var profiles = AssetDatabase.FindAssets("t:RunProfileSO").Select(x => AssetDatabase.LoadAssetAtPath<RunProfileSO>(AssetDatabase.GUIDToAssetPath(x))).ToList();
         var pools = AssetDatabase.FindAssets("t:BossRewardPoolSO").Select(x => AssetDatabase.LoadAssetAtPath<BossRewardPoolSO>(AssetDatabase.GUIDToAssetPath(x))).ToList();
         var rewards = AssetDatabase.FindAssets("t:BossRewardSO").Select(x => AssetDatabase.LoadAssetAtPath<BossRewardSO>(AssetDatabase.GUIDToAssetPath(x))).ToList();
-        Require(profiles.Count == 17 && profiles.Where(p => p != G1).All(p => p.fieldEvents == null) &&
+        // 29 Kasım 2026: eski denge profilleri silindi; G1'in yanında yalnız demo sahnesinin kaynağı Run50_AlphaDengeV1 kaldı.
+        Require(profiles.Count == 2 && profiles.Any(p => p.name == "Run50_AlphaDengeV1") && profiles.Where(p => p != G1).All(p => p.fieldEvents == null) &&
                 pools.Where(p => p != Pool).All(p => !RewardOfferLab.All(p).Any(r => r.effect != null || r.requires != null)) &&
                 rewards.Count(r => r.effect != null) == 13 && rewards.Where(r => r.effect == null).All(r => r.requires == null),
             $"Older profiles ({profiles.Count - 1}) have no field event plan; older pools ({pools.Count - 1}) contain no effect or prerequisite reward; the {rewards.Count - 13} older reward assets carry neither");
@@ -730,7 +731,7 @@ public static class GecOyunV1Verification
     static double MultiCell()
     {
         BrainAt(4, 5).RemoveSelf(); BrainAt(4, 6).RemoveSelf();
-        wide = KirilmaErisimMeasurement.PlacePlanter(AssetDatabase.LoadAssetAtPath<PlanterSO>("Assets/ScriptableObjects/Planters/GrassPlanter 1x2.asset"), CellAt(4, 5), null, 0f);
+        wide = TestPlanters.Place(AssetDatabase.LoadAssetAtPath<PlanterSO>("Assets/ScriptableObjects/Planters/GrassPlanter 1x2.asset"), CellAt(4, 5), null, 0f);
         Must(wide.OccupiedGrids.Count == 2 && BrainAt(4, 5) == wide && BrainAt(4, 6) == wide && wide.GetComponentsInChildren<PlantSpawner>(true).Length == 2, "1 × 2 planter with two production points");
         TestMod(Mod(StatType.PlantSpawnRate, StatTarget.Planter, .5f, ModifierOperation.Set));
         foreach (var spawner in wide.GetComponentsInChildren<PlantSpawner>(true)) { spawner.RemoveSpawnedPlant(); spawner.enabled = true; }

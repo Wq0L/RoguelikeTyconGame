@@ -594,7 +594,7 @@ public static class SteamMediaCapture
         // S4 · Don Cephesi: tipi + mavi perde.
         list.Add(new Shot
         {
-            id = "s4", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DonCephesi.asset", warmup = 180, length = 61, stills = Every(15, 5),
+            id = "s4", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
             build = () => { Scenario s = Field("S4 don", 9, 12, 11, .6f, Calm); s.autoAttack = true; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.2f * Mathf.Sin(t * .8f), 5 + 1.8f * Mathf.Cos(t * .55f)); }
         });
@@ -602,7 +602,7 @@ public static class SteamMediaCapture
         // S5 · Sert Kabuk: kum fırtınası + kahverengi perde.
         list.Add(new Shot
         {
-            id = "s5", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/SertKabuk.asset", warmup = 180, length = 61, stills = Every(15, 5),
+            id = "s5", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/SertKabuk_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
             build = () => { Scenario s = Field("S5 kabuk", 9, 16, 31, .6f, Calm); s.autoAttack = true; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.0f * Mathf.Cos(t * .7f), 5 + 2.0f * Mathf.Sin(t * .5f)); }
         });
@@ -697,7 +697,7 @@ public static class SteamMediaCapture
         // C3 · Don Cephesi altında hasat (9 sn).
         list.Add(new Shot
         {
-            id = "c3", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.45f), boss = "Assets/ScriptableObjects/SegmentEvents/DonCephesi.asset", warmup = 180, length = 270,
+            id = "c3", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.45f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 270,
             build = () => { Scenario s = Field("C3 don", 9, 12, 13, .6f, Calm); s.autoAttack = true; s.plantHealth = 1; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.2f * Mathf.Sin(t * .7f), 5 + 1.8f * Mathf.Cos(t * .5f)); }
         });
@@ -780,7 +780,7 @@ public static class SteamMediaCapture
         });
         list.Add(new Shot
         {
-            id = "c3v", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DonCephesi.asset", warmup = 180, length = 330,
+            id = "c3v", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 330,
             build = () => { Scenario s = Field("C3V don", 9, 12, 13, .6f, Deco); Lively(s, 4f); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 1.3f * Mathf.Sin(t * .7f), 5 + 1.1f * Mathf.Cos(t * .5f)); }
         });
@@ -808,7 +808,7 @@ public static class SteamMediaCapture
         });
         list.Add(new Shot
         {
-            id = "c3w", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DonCephesi.asset", warmup = 180, length = 330,
+            id = "c3w", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 330,
             build = () => { Scenario s = Field("C3W don", 9, 12, 13, .6f, Deco); Busy(s, 3f); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 1.3f * Mathf.Sin(t * .7f), 5 + 1.1f * Mathf.Cos(t * .5f)); }
         });

@@ -15,6 +15,10 @@ public sealed class RunEndVignette : MonoBehaviour
     [Tooltip("Sırayla zıplayarak gelen parçalar (başlık plakası, istatistik kartları, ödül kartı, butonlar).")]
     [SerializeField] private RectTransform[] popIn = new RectTransform[0];
     [SerializeField] private float popStart = .45f, popStep = .07f;
+    [Tooltip("Ana sıra (başlık, kartlar, butonlar) bittikten sonra ayrı bir vuruşla gelen parçalar: kalıcı açılış kartları. Kapalı olan atlanır; " +
+             "tıklamayı kilitlemez (butonlar o an zaten kullanılabilir).")]
+    [SerializeField] private RectTransform[] lateIn = new RectTransform[0];
+    [SerializeField] private float lateGap = .3f, lateStep = .14f;
     [SerializeField] private float stampAngle = -9f;
     [Header("Kayıp / zafer (kullanıcı: \"kazanınca da aynı his veriyor\")")]
     [Tooltip("Kayıp: kırmızı-mürekkep tram kenarlardan kapanır, sahne kararır.")]
@@ -74,6 +78,11 @@ public sealed class RunEndVignette : MonoBehaviour
         if (content != null) content.alpha = 1f;
         for (int i = 0; i < popIn.Length; i++)
             if (popIn[i] != null) UIPop.For(popIn[i]).Play(popStart + i * popStep, i == 0 ? .38f : .3f, i == 0 ? stampAngle : 0f, lockInput: true);
+        // Kalıcı açılış: panel oturduktan sonra damga gibi düşer (ayrı vuruş). İçerik RunCompleteUI.OnEnable'da doldurulmuştur (bu ilk karede).
+        float late = popStart + popIn.Length * popStep + lateGap;
+        for (int i = 0, shown = 0; i < lateIn.Length; i++)
+            if (lateIn[i] != null && lateIn[i].gameObject.activeInHierarchy)
+                UIPop.For(lateIn[i]).Play(late + shown++ * lateStep, .36f, stampAngle * .6f);
     }
 
     private void Update()
@@ -94,11 +103,12 @@ public sealed class RunEndVignette : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    public void Setup(Image image, CanvasGroup group, RectTransform[] items)
+    public void Setup(Image image, CanvasGroup group, RectTransform[] items, RectTransform[] late = null)
     {
         vignette = image;
         content = group;
         popIn = items;
+        lateIn = late ?? new RectTransform[0];
     }
 #endif
 }

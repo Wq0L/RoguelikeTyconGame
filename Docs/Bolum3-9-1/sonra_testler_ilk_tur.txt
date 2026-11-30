@@ -1,0 +1,13 @@
+﻿=== PlanterScopeVerification [0.4 dk] exit 0 | PASS: 81 kontrol
+=== XPV1Verification [0.4 dk] exit 1 | FAIL: System.Exception: A rolled "XP kazancı" base card belongs to the summed group and keeps the old values (+2 / +3 / +4 / +5 %; this one +0.04 %)
+=== LocalizationVerification [0.4 dk] exit 0 | PASS no text table left in Resources (the game reads Unity tables; the CSV is the editing list)
+=== HarvestBehaviorVerification [0.4 dk] exit 0 | PASS: 114 checks
+=== SimpleResonanceVerification [0.3 dk] exit 1 | FAIL: System.Exception: Skill category icon visible before title
+=== StartLoadoutVerification [0.4 dk] exit 1 | FAIL: System.Exception: Effects: radius 0,75 · direct ×1,4 · harvest resources ×1,25 · score ×0,9
+=== FullGameFixVerification [0.5 dk] exit 1 | FAIL System.Exception: GameScene result gets readable layout and retains both buttons
+=== GecOyunV1Verification [0.4 dk] exit 1 | FAIL: System.Exception: Older profiles (1) have no field event plan; older pools (1) contain no effect or prerequisite reward; the 19 older reward assets carry neither
+=== DemoVerification [0.6 dk] exit 0 | EDITOR INFRASTRUCTURE (not gameplay): ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+=== StartSelectionVerification [0.7 dk] exit 0 | PASS 36 geçti, 0 düştü
+=== MechanicsTestLabVerification [0.4 dk] exit 1 | FAIL: System.Exception: CHECK FAILED: artçı, tek adımlarla tam gecikmesinde uygulandı: 18 adım × 33.3 ms = 0.6 sn (ödül verisi 0.2 sn)
+=== MechanicsNumericVerification [1.3 dk] exit 1 | FAIL: 6 catalog check(s) reported FAIL · Kontrol özeti: 61 PASS · 7 UYARI · 6 FAIL · 0 İNCELENMEDİ · 1 manuel inceleme gerekli · 5 sistem henüz yok (toplam 80 / katalog 80)
+=== ModifierAudit [0.4 dk] exit 1 | FAIL: 154 ok, 20 fail

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: dar_kesim
   displayName: Dar Kesim
   playstyle: "Dar ama a\u011F\u0131r vuru\u015F: de\u011Ferli ve sert bitkiyi hedefle."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: a2920bf18a041df45b2d02380d9b2033, type: 2}
   sortOrder: 1
   icon: {fileID: 21300000, guid: 13f3a730648184b4e867bbb641d5f658, type: 3}
   comingSoon: 0
@@ -24,6 +24,7 @@ MonoBehaviour:
     target: 1
     operation: 2
     value: -0.25
+    planters: 0
   directDamageMultiplier: 1.4
   harvestResourceMultiplier: 1
   harvestScoreMultiplier: 1

@@ -58,7 +58,7 @@ public static class StartSelectionVerification
             string save = MetaSave.FilePath;
             bool saveExisted = File.Exists(save);
             DateTime saveTime = saveExisted ? File.GetLastWriteTimeUtc(save) : default;
-            string first = StartSelectionInstaller.Install(false);
+            string first = TestQuestData.InstallFresh();   // izole kopyada görev verisi ilk kurulum gibi (TestQuestData)
             string snapA = Snapshot();
             string second = StartSelectionInstaller.Install(false);
             string snapB = Snapshot();
@@ -160,6 +160,10 @@ public static class StartSelectionVerification
                 {
                     MetaSave.UseMemoryOnly();
                     DialogueProgress.MarkIntroSeen();
+                    // 30 Kasım 2026: Tüccar görevle açılır. Seçim etkileşimi için ikinci açık çiftçi (Tüccar) bellekteki kayıtta görevi bitirilerek
+                    // açılır; Seçici ve Dar Kesim kilitli kalır (kilitli çiftçi ve kilitli tırpan kartı ölçülür).
+                    var tuccar = StartCatalogSO.Active.farmers.FirstOrDefault(f => f != null && f.id == "tuccar");
+                    if (tuccar != null && tuccar.unlockQuest != null) MetaSave.CompleteQuest(tuccar.unlockQuest, new StartOptionSO[] { tuccar });
                     GameText.Language = "tr";
                     cam = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).FirstOrDefault(c => c.name == MenuDioramaBuilder.CameraName)
                           ?? Camera.main ?? UnityEngine.Object.FindFirstObjectByType<Camera>();

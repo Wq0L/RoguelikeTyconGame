@@ -1,0 +1,14 @@
+﻿=== TakvimV1Verification [0.4 dk] exit 1 | FAIL: System.Exception: R1: summary notice does not name the boss round 3: Yaklaşan Sınama: AYAZ · Tur 3 / Mavi şerit: E–F sütunlarında üretim ×2,5 yavaş · Sınama hasadı hedefi 5 · 2 tur hazırlık
+=== OdulAsamalariV1Verification [0.6 dk] exit 1 | FAIL: System.Exception: R3: subtitle "Sınamayı geçtin. Birini seç. 4. turdan itibaren deneme sonuna kadar geçerli."
+=== BedelliOdullerV1Verification [1.1 dk] exit 1 | FAIL: System.Exception: Bereketli Öğrenim bottom text: "Bir kez alınır / Bunu alırsan Saksılara Güven bir daha sunulmaz"
+=== KirilmaErisimiV1Verification [0.4 dk] exit 1 | FAIL: System.Exception: Card effect text comes from data: "Artçı patlama: patlamanın dışına 3 hücre yayılır. Her adım 0,20 sn sürer, ilk patlamanın %100 hasarını verir" · "İkinci elektrik dalgası: ilk dalganın %100 hasar
+=== ZincirV1Verification [1 dk] exit 1 | FAIL: System.Exception: Zincir Hasat card (placed on the screen by the test): fits, and says what the chain does in player terms — Zincir Hasat | Zincir: davranış hasatları başka saksıların davranışlarını da tetikler. En
+=== XPV1Verification [0.5 dk] exit 0 | PASS: 39 checks
+=== AlanGeriBildirimiVerification [0.4 dk] exit 1 | FAIL: System.NullReferenceException: Object reference not set to an instance of an object
+=== AlphaDengeV1Verification [0.4 dk] exit 1 | FAIL: System.Exception: Run end screen shows the separate times: "Aktif oynanış 2:45 · seçimler 1:06 · dükkân ve hazırlık 1:12 · seviye atlama 0:06" (three rounds were played to the end here: 45 + 55 + 65 s)
+=== SayisalGuvenlikVerification [0.5 dk] exit 1 | FAIL: System.Exception: Artçı and the second wave with a first hit of int.MaxValue and ratio 2 (2^32 computed): 0 + 4 echo hits, all int.MaxValue — they saturate instead of wrapping
+=== Refactor3762Verification [0.4 dk] exit 1 | FAIL: System.Exception: GameScene: the five hidden old 'Sellect Grass planter…' buttons, the hidden 'Legacy Stats' text and the unused 'Sound Manager' are gone (0 left); the SoundManager class is removed
+=== FullGameFixVerification [0.5 dk] exit 1 | FAIL System.Exception: GameScene result gets readable layout and retains both buttons
+=== LocalizationVerification [0.4 dk] exit 0 | PASS no text table left in Resources (the game reads Unity tables; the CSV is the editing list)
+=== MechanicsVerification [0.5 dk] exit 1 | FAIL: System.Exception: Run complete shows the reason: 
+=== HarvestBehaviorVerification [0.5 dk] exit 0 | PASS: 114 checks

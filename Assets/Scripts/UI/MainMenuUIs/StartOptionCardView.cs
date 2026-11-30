@@ -20,6 +20,10 @@ public sealed class StartOptionCardView : MonoBehaviour
     public Graphic paper, header;
     public Image icon;
     public TextMeshProUGUI title, style, effects, footer, lockText;
+    [Tooltip("Kilit bandının ikinci yazısı (gövde fontu): görev ve ilerleme. Boşsa bütün satırlar lockText'e yazılır (eski prefab).")]
+    public TextMeshProUGUI lockDetail;
+    [Tooltip("Kilitliyken etki satırları gizlenir (tırpan plakası: 120 px'lik plakada etki, görev ve ilerleme birlikte okunur boyda sığmaz).")]
+    public bool hideEffectsWhenLocked;
     public GameObject lockCover, stamp, ring;
     [Tooltip("Türkçe büyük harf (i → İ) uygulanacak Bungee yazıları. Ayar serileşmez; kart kopyalanınca da burada yeniden uygulanır.")]
     public TMP_Text[] capsTexts = new TMP_Text[0];
@@ -58,8 +62,17 @@ public sealed class StartOptionCardView : MonoBehaviour
         option = data;
         Current = state;
         if (title != null) title.text = data != null ? data.DisplayName : "";
-        if (style != null) style.text = data != null ? data.Playstyle : "";
-        if (effects != null) effects.text = effectsText ?? "";
+        if (style != null)
+        {
+            style.text = data != null ? data.Playstyle : "";
+            // Kilitli kartta oyun tarzı cümlesi yerine görev bandı ve etkiler (30 Kasım 2026: görev metni okunur boyda kalsın).
+            style.gameObject.SetActive(state != State.Locked);
+        }
+        if (effects != null)
+        {
+            effects.text = effectsText ?? "";
+            effects.gameObject.SetActive(!(state == State.Locked && hideEffectsWhenLocked));
+        }
         if (icon != null)
         {
             icon.sprite = data != null ? data.icon : null;
@@ -76,7 +89,11 @@ public sealed class StartOptionCardView : MonoBehaviour
             e.anchoredPosition = area.anchoredPosition; e.sizeDelta = area.sizeDelta;
         }
         if (lockCover != null) lockCover.SetActive(state == State.Locked);
-        if (lockText != null) lockText.text = state == State.Locked ? lockLine ?? "" : "";
+        // Kilit satırı: ilk satır başlık (Bungee, "KİLİTLİ · GÖREV"), kalanı görev ve ilerleme (gövde fontu, ayrı yazı).
+        string line = state == State.Locked ? lockLine ?? "" : "";
+        int cut = lockDetail != null ? line.IndexOf('\n') : -1;
+        if (lockText != null) lockText.text = cut >= 0 ? line.Substring(0, cut) : line;
+        if (lockDetail != null) lockDetail.text = cut >= 0 ? line.Substring(cut + 1) : "";
         if (stamp != null) stamp.SetActive(state == State.ComingSoon);
         if (ring != null) ring.SetActive(state == State.Selected);
         if (paper != null)

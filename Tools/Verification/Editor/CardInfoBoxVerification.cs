@@ -314,7 +314,7 @@ public static class CardInfoBoxVerification
     }
 
     // Yükseltme ve Temel güç kartlarında kutu çıkmaz (kullanıcı, 24 Kasım: "onlarda üstteki şey çıkmasın"); yeni tile kartlarında
-    // geri gelir. Gerçek akış (tarla dolu → yükseltme, hepsi en üstte → Temel güç) XPV1Verification ve MechanicsVerification'da.
+    // geri gelir. Gerçek akış (tarla dolu → yükseltme, hepsi en üstte → Temel güç) XPV1Verification'da.
     static void HiddenForUpgradesCheck()
     {
         List<GroundCell> cells = ProgressionManager.Instance.GetUpgradeCandidates(1);

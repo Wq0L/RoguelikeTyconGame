@@ -14,7 +14,7 @@ public static class HarvestBehaviorVerification
     // Paket ortak veriyle yazıldı: denge seti olmayan profil (ortak ağaç, ortak bitki canı, davranış kilitleri kapalı başlar).
     // Projede hangi profil seçili olursa olsun bununla çalışır. Seçim dosyasına yazılmaz: oturum geçersiz kılması kullanılır
     // ve test bitince (başarısız da olsa) kaldırılır.
-    const string RequiredProfile = "Assets/ScriptableObjects/RunProfiles/UzunRun130.asset";
+    // 29 Kasım 2026: eski UzunRun130.asset silindi; aynı ortak veri profili bellekte kurulur (SharedDataTestProfile).
     const string SelectionPath = "Assets/Resources/RunProfileSelection.asset";
     static int stage;
     static double next;
@@ -33,11 +33,11 @@ public static class HarvestBehaviorVerification
         // Play'e girerken domain yeniden yüklenir; profil sahne uyanmadan önce yeniden kurulur.
         if (SessionState.GetString(Key, "") == "running") UseTestProfile();
     }
-    static RunProfileSO TestProfile => AssetDatabase.LoadAssetAtPath<RunProfileSO>(RequiredProfile);
+    static RunProfileSO TestProfile => SharedDataTestProfile.Get();
     static void UseTestProfile()
     {
         var profile = TestProfile;
-        if (profile == null) { Debug.LogError("Harvest behavior verification: test profile missing: " + RequiredProfile); return; }
+        if (profile == null) { Debug.LogError("Harvest behavior verification: shared-data test profile could not be created"); return; }
         RunProfileSelectionSO.OverrideForSession(profile);
     }
     static string FileHash(string path)

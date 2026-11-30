@@ -174,21 +174,82 @@ public static class RunEndScreenInstaller
         Inset(note.rectTransform, 60f, 70f, 120f, 150f);
         Loc(note, "ui.runend.all_quotas_met");
 
-        // Sağ: kısa tablo (krem şeritler; etiket solda, değer sağda).
+        // Sağ: kısa tablo (krem şeritler; etiket solda, değer sağda). 29 Kasım 2026: beşinci satır BAŞLANGIÇ (çiftçi + tırpan ikonu,
+        // kullanıcı: "küçük ikonlarla"); beş satır butonlara değmesin diye aralık 104 → 86, şerit 88 → 78.
         string[] statKeys = { "ui.runend.score_label", "ui.runend.round_label", "ui.runend.rewards_label", "ui.runend.time_label" };
+        const float rowTop = 196f, rowStep = 86f, rowHeight = 78f;
         var values = new TMP_Text[statKeys.Length];
         for (int i = 0; i < statKeys.Length; i++)
         {
-            var strip = Sliced("Stat " + i, window, Pack + "label_cream.png", new Vector2(282f, 190f - i * 104f), new Vector2(520f, 88f), 0f);
+            var strip = Sliced("Stat " + i, window, Pack + "label_cream.png", new Vector2(282f, rowTop - i * rowStep), new Vector2(520f, rowHeight), 0f);
             if (i % 2 == 1) strip.rectTransform.localScale = new Vector3(-1f, 1f, 1f);   // aynı kesik art arda tekrar etmesin
-            var row = Rect("Row " + i, window, new Vector2(282f, 190f - i * 104f), new Vector2(520f, 88f));
+            var row = Rect("Row " + i, window, new Vector2(282f, rowTop - i * rowStep), new Vector2(520f, rowHeight));
             var label = Label("Label", row, 22f, 11f, false, Ink, TextAlignmentOptions.MidlineLeft, true);
-            Inset(label.rectTransform, 34f, 264f, 14f, 8f);   // etiket 34–256, sayı 264–480: ayrık
+            Inset(label.rectTransform, 34f, 264f, 8f, 4f);    // etiket 34–256, sayı 264–480: ayrık (uzun dilde iki satır sığsın)
             Loc(label, statKeys[i]);
-            var value = Label("Value", row, 44f, 16f, false, Ink, TextAlignmentOptions.MidlineRight, false);
-            Inset(value.rectTransform, 264f, 40f, 12f, 6f);
+            var value = Label("Value", row, 42f, 16f, false, Ink, TextAlignmentOptions.MidlineRight, false);
+            Inset(value.rectTransform, 264f, 40f, 10f, 5f);
             value.text = "0";
             values[i] = value;
+        }
+        // BAŞLANGIÇ satırı: etiket + iki küçük kare (lacivert = bilgi zemini) içinde çiftçi portresi ve tırpan ikonu. Şerit de satırla
+        // birlikte gizlenir (seçim yoksa boş şerit kalmasın).
+        float loadoutY = rowTop - statKeys.Length * rowStep;
+        var loadoutRow = Rect("Loadout Row", window, new Vector2(282f, loadoutY), new Vector2(520f, rowHeight));
+        Sliced("Strip", loadoutRow, Pack + "label_cream.png", Vector2.zero, new Vector2(520f, rowHeight), 0f);
+        var loadoutLabel = Label("Label", loadoutRow, 22f, 11f, false, Ink, TextAlignmentOptions.MidlineLeft, true);
+        Inset(loadoutLabel.rectTransform, 34f, 200f, 8f, 4f);    // etiket 34–320, ikonlar 336–486: ayrık
+        Loc(loadoutLabel, "ui.runend.loadout_label");
+        Image LoadoutIcon(string name, float right)
+        {
+            var slot = Sliced(name, loadoutRow, Pack + "slot_navy.png", Vector2.zero, new Vector2(58f, 58f), 0f);
+            var slotRect = slot.rectTransform;
+            slotRect.anchorMin = slotRect.anchorMax = slotRect.pivot = new Vector2(1f, .5f);
+            slotRect.anchoredPosition = new Vector2(-right, -1f);
+            var icon = Rect("Icon", slotRect, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+            Inset(icon.rectTransform, 7f, 7f, 7f, 7f);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            return icon;
+        }
+        var scytheIcon = LoadoutIcon("Scythe Slot", 34f);
+        var farmerIcon = LoadoutIcon("Farmer Slot", 34f + 58f + 10f);
+
+        // Kalıcı açılış kartları (kullanıcı: "panele iliştirilmiş kart"): panelin alt kenarına iliştirili, krem içerik kartı; altın etiket
+        // (ödül), sol üstte altın kare yuvada portre, yanında ad (Docs/UI-Dili.md: "seçilen ödül / item kutusu"). Açılış yoksa gizli;
+        // iki açılışta yan yana (yatay dizilim ortalar; konum kodla verilmez). Ana sıradan sonra ayrı vuruşla gelir (RunEndVignette).
+        var unlocks = Rect("Unlocks", content, new Vector2(0f, -36f - panelHeight * .5f - 48f), new Vector2(panelWidth, 150f));   // kart üstü panele ~14 px biner, butona değmez
+        var unlockLayout = unlocks.gameObject.AddComponent<HorizontalLayoutGroup>();
+        unlockLayout.childAlignment = TextAnchor.MiddleCenter;
+        unlockLayout.spacing = 40f;
+        unlockLayout.childControlWidth = unlockLayout.childControlHeight = false;
+        unlockLayout.childForceExpandWidth = unlockLayout.childForceExpandHeight = false;
+        var unlockCards = new List<(GameObject root, TMP_Text header, TMP_Text name, Image icon)>();
+        var lates = new List<RectTransform>();
+        for (int i = 0; i < 2; i++)
+        {
+            var card = Sliced("Unlock Card " + i, unlocks, Pack + "panel_cream.png", Vector2.zero, new Vector2(520f, 124f), CardCorners);
+            card.rectTransform.localRotation = Quaternion.Euler(0f, 0f, i == 0 ? -1.5f : 1.5f);
+            var slot = Sliced("Slot", card.transform, Pack + "slot_gold.png", Vector2.zero, new Vector2(100f, 100f), 0f);
+            var slotRect = slot.rectTransform;
+            slotRect.anchorMin = slotRect.anchorMax = slotRect.pivot = new Vector2(0f, .5f);
+            slotRect.anchoredPosition = new Vector2(16f, 0f);
+            var icon = Rect("Icon", slotRect, Vector2.zero, Vector2.zero).gameObject.AddComponent<Image>();
+            Inset(icon.rectTransform, 12f, 12f, 12f, 12f);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            var tag = Sliced("Tag", card.transform, Hud + "hud_panel_yellow.png", Vector2.zero, new Vector2(300f, 52f), 0f);
+            var tagRect = tag.rectTransform;
+            tagRect.anchorMin = tagRect.anchorMax = tagRect.pivot = new Vector2(0f, 1f);
+            tagRect.anchoredPosition = new Vector2(128f, 24f);   // üst kenarın üstüne taşar: etiket gibi
+            tagRect.localRotation = Quaternion.Euler(0f, 0f, 2f);
+            var header = Label("Header", tag.transform, 28f, 12f, true, Color.white, TextAlignmentOptions.Center, false);
+            Inset(header.rectTransform, 20f, 22f, 8f, 6f);
+            var name = Label("Name", card.transform, 38f, 14f, false, Ink, TextAlignmentOptions.MidlineLeft, false);
+            Inset(name.rectTransform, 134f, 40f, 14f, 38f);
+            card.gameObject.SetActive(false);
+            unlockCards.Add((card.gameObject, header, name, icon));
+            lates.Add(card.rectTransform);
         }
 
         // Butonlar: panelin içinde, altta; TEKRAR mavi (ana akış), ANA MENÜ kırmızı (çık).
@@ -210,7 +271,7 @@ public static class RunEndScreenInstaller
 
         var vignette = panel.GetComponent<RunEndVignette>();
         if (vignette == null) vignette = panel.gameObject.AddComponent<RunEndVignette>();
-        vignette.Setup(dim, contentGroup, pops.ToArray());
+        vignette.Setup(dim, contentGroup, pops.ToArray(), lates.ToArray());
         EditorUtility.SetDirty(vignette);
 
         foreach (string unused in new[] { "reasonText", "detailText", "rewardsHeader", "rewardsText", "timesText", "rewardsScroll" })
@@ -228,6 +289,18 @@ public static class RunEndScreenInstaller
         Set(screenSo, "bossRow", bossBar.row.gameObject); Set(screenSo, "bossValue", bossBar.value);
         Set(screenSo, "bossFill", bossBar.fill); Set(screenSo, "bossFillImage", bossBar.fillImage);
         Set(screenSo, "allMetNote", note.gameObject);
+        Set(screenSo, "loadoutRow", loadoutRow.gameObject);
+        Set(screenSo, "loadoutFarmerIcon", farmerIcon); Set(screenSo, "loadoutScytheIcon", scytheIcon);
+        SerializedProperty cards = screenSo.FindProperty("unlockCards");
+        cards.arraySize = unlockCards.Count;
+        for (int i = 0; i < unlockCards.Count; i++)
+        {
+            SerializedProperty element = cards.GetArrayElementAtIndex(i);
+            element.FindPropertyRelative("root").objectReferenceValue = unlockCards[i].root;
+            element.FindPropertyRelative("header").objectReferenceValue = unlockCards[i].header;
+            element.FindPropertyRelative("name").objectReferenceValue = unlockCards[i].name;
+            element.FindPropertyRelative("icon").objectReferenceValue = unlockCards[i].icon;
+        }
         screenSo.ApplyModifiedPropertiesWithoutUndo();
         EditorUtility.SetDirty(screen);
         return null;

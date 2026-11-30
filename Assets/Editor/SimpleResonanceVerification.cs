@@ -15,7 +15,7 @@ public static class SimpleResonanceVerification
     const string Key = "SimpleResonanceVerification";
     // Paket ortak veriyle yazıldı (denge seti yok: sade nadirlik XP'si, ortak bitki canı). Projede hangi profil seçili olursa
     // olsun bununla çalışır; seçim dosyasına yazılmaz (oturum geçersiz kılması) ve test bitince, başarısız da olsa, kaldırılır.
-    const string RequiredProfile = "Assets/ScriptableObjects/RunProfiles/UzunRun130.asset";
+    // 29 Kasım 2026: eski UzunRun130.asset silindi; aynı ortak veri profili bellekte kurulur (SharedDataTestProfile).
     const string SelectionPath = "Assets/Resources/RunProfileSelection.asset";
     static readonly List<Object> temporary = new();
     static readonly List<string> notes = new();
@@ -29,11 +29,11 @@ public static class SimpleResonanceVerification
         // Play'e girerken domain yeniden yüklenir; profil ilk yönetici kurulmadan önce yeniden kurulur.
         if (SessionState.GetBool(Key, false)) UseTestProfile();
     }
-    static RunProfileSO TestProfile => AssetDatabase.LoadAssetAtPath<RunProfileSO>(RequiredProfile);
+    static RunProfileSO TestProfile => SharedDataTestProfile.Get();
     static void UseTestProfile()
     {
         var profile = TestProfile;
-        if (profile == null) { Debug.LogError("Simple resonance verification: test profile missing: " + RequiredProfile); return; }
+        if (profile == null) { Debug.LogError("Simple resonance verification: shared-data test profile could not be created"); return; }
         RunProfileSelectionSO.OverrideForSession(profile);
     }
     static string FileHash(string path)

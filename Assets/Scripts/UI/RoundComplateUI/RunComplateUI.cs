@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
@@ -33,6 +34,22 @@ public class RunCompleteUI : MonoBehaviour
     [SerializeField] private RectTransform bossFill;
     [SerializeField] private Image bossFillImage;
     [SerializeField] private GameObject allMetNote;   // zaferde gösterilecek hedef yoksa: "TÜM KOTALAR TUTTU"
+    [Header("Başlangıç ve kalıcı açılış (29 Kasım 2026)")]
+    [Tooltip("Tablonun son satırı: bu run'ın çiftçisi ve tırpanı, yalnız ikon (kullanıcı: \"küçük ikonlarla\").")]
+    [SerializeField] private GameObject loadoutRow;
+    [SerializeField] private Image loadoutFarmerIcon, loadoutScytheIcon;
+    [Tooltip("Bu run'da kalıcı açılan çiftçi / tırpan kartları: panelin alt kenarına iliştirili, açılış yoksa gizli. Sıra QuestTracker'ın " +
+             "sırasıdır; karttan fazla açılış olursa fazlası gösterilmez (bugün bir görev en çok bir seçenek açar).")]
+    [SerializeField] private UnlockCardView[] unlockCards = new UnlockCardView[0];
+
+    [System.Serializable]
+    public sealed class UnlockCardView
+    {
+        public GameObject root;
+        public TMP_Text header;
+        public TMP_Text name;
+        public Image icon;
+    }
 
     private static readonly Color Short = new Color32(222, 72, 58, 255), Met = new Color32(98, 176, 74, 255);
     private bool capsBound;
@@ -43,10 +60,17 @@ public class RunCompleteUI : MonoBehaviour
     private void OnEnable()
     {
         GameText.Changed += Refill;
+        // Zaferle tamamlanan görev (ör. "bir denemeyi kazan") run sonu olayında, bu ekran açıldıktan sonra yazılabilir: kayıt değişince
+        // kartlar yeniden dolar (ekran açıkken; olay seyrek).
+        MetaSave.Changed += Refill;
         Refill();
     }
 
-    private void OnDisable() => GameText.Changed -= Refill;
+    private void OnDisable()
+    {
+        GameText.Changed -= Refill;
+        MetaSave.Changed -= Refill;
+    }
 
     private void Refill()
     {
@@ -99,6 +123,43 @@ public class RunCompleteUI : MonoBehaviour
             bossName.text = boss.DisplayName;
             bossName.color = BossTheme.Bright(boss);   // boss'un kimlik rengi (koyu plakada açık tonu)
         }
+        FillLoadout();
+        FillUnlocks();
+    }
+
+    // Başlangıç satırı: bu run'ın çiftçi ve tırpan ikonları. Seçim yoksa (eski profil / test) satır gizlenir.
+    private void FillLoadout()
+    {
+        StartLoadoutManager loadout = StartLoadoutManager.Instance;
+        bool show = loadout != null && loadout.Farmer != null && loadout.Scythe != null;
+        if (loadoutRow != null) loadoutRow.SetActive(show);
+        if (!show) return;
+        SetIcon(loadoutFarmerIcon, loadout.Farmer.icon);
+        SetIcon(loadoutScytheIcon, loadout.Scythe.icon);
+    }
+
+    // Kalıcı açılış kartları: görevle bu run'da açılan çiftçi / tırpan. Yerleşim sahnede (yatay dizilim ortalar); burada yalnız içerik.
+    private void FillUnlocks()
+    {
+        IReadOnlyList<StartOptionSO> unlocked = QuestTracker.Instance != null ? QuestTracker.Instance.UnlockedThisRun : null;
+        for (int i = 0; i < unlockCards.Length; i++)
+        {
+            UnlockCardView card = unlockCards[i];
+            if (card == null || card.root == null) continue;
+            StartOptionSO option = unlocked != null && i < unlocked.Count ? unlocked[i] : null;
+            card.root.SetActive(option != null);
+            if (option == null) continue;
+            if (card.header != null) card.header.text = GameText.Get(option is ScytheSO ? "ui.runend.new_scythe" : "ui.runend.new_farmer");
+            if (card.name != null) card.name.text = option.DisplayName;
+            SetIcon(card.icon, option.icon);
+        }
+    }
+
+    private static void SetIcon(Image image, Sprite sprite)
+    {
+        if (image == null) return;
+        image.sprite = sprite;
+        image.enabled = sprite != null;
     }
 
     // "0 / 40" ve çubuk: dolu kısım değer / hedef; hedef tutmadıysa kırmızı, tuttuysa yeşil.

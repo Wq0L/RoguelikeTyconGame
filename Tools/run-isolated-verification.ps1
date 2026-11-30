@@ -1,7 +1,7 @@
 # İzole doğrulama: projeyi Library/VerificationProject kopyasına eşitler, Tools/Verification/Editor içindeki test
 # kaynaklarını oraya koyar ve Unity'yi batch modda çalıştırır. Açık editöre ve sahneye dokunmaz.
 # Örnek:
-#   Tools/run-isolated-verification.ps1 -Method RunPrototypeVerification.RunBatch -Full
+#   Tools/run-isolated-verification.ps1 -Method PlanterScopeVerification.RunBatch -Full
 #   Tools/run-isolated-verification.ps1 -Method RunSimulator.RunPrototypeBatch
 param(
     [Parameter(Mandatory = $true)][string]$Method,

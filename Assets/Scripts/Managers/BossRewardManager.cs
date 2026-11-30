@@ -535,9 +535,12 @@ public sealed class BossRewardManager : MonoBehaviour, IRoundChoice
             return false;
         }
         // Çalışma zamanı etkisi de önce doğrulanır: kurulamayacaksa (ön koşul etkisi yok, konum geçersiz) ödül hiç uygulanmaz.
+        // Konum istemeyen etkiye (ör. İletken Hat: ikinci anten kendiliğinden karşı kenara) açıkça bir konum verildiyse o konum da
+        // burada sınanır: geçersizse istek sessizce reddedilir (Anten'deki gibi). 29 Kasım 2026'ya kadar bu sınama kurulumun içinde
+        // kalıyordu; ret doğruydu ama "etki kurulamadı" iç hatası olarak kayda düşüyordu.
         RunEffects effects = RunEffects.Instance;
         if (reward.effect != null && (effects == null || !effects.CanTake(reward.effect) ||
-            (reward.effect.NeedsPlacement && !reward.effect.IsValidPlacement(effects, placement)))) return false;
+            ((reward.effect.NeedsPlacement || placement != RunEffectSO.NoPlacement) && !reward.effect.IsValidPlacement(effects, placement)))) return false;
         if (stats == null)
         {
             stats = StatManager.Instance;

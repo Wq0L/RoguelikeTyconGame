@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "G\xF6z\xFC Kara"
   playstyle: "Daha zor S\u0131namalara girer, daha \xE7ok \xF6d\xFCl aras\u0131ndan
     se\xE7ersin."
-  unlockQuest: {fileID: 0}
+  unlockQuest: {fileID: 11400000, guid: 734c8e06715549d4f8552feeb57c9125, type: 2}
   sortOrder: 104
   icon: {fileID: 21300000, guid: 63a2b4d5e97b691449ccc8ebbfc9a492, type: 3}
   comingSoon: 1
