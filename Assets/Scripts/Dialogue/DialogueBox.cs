@@ -98,6 +98,7 @@ public sealed class DialogueBox : MonoBehaviour
     private float reveal, pauseLeft, idle, enterTime, exitTime;
     private bool exiting, posed;
     private CanvasGroup cornerDots;
+    private Func<string> argument;
     private Canvas canvas;
     private CanvasGroup group;
     private RectTransform panel, portraitRect, indicator, namePlate, skipRect;
@@ -353,8 +354,10 @@ public sealed class DialogueBox : MonoBehaviour
     }
 
     // ---- açma / ilerletme / kapatma ----
-    public void Show(DialogueEntry shown)
+    // argument: satır yazısındaki {0} (ör. açılış duyurusunda seçeneğin adı). Her yazımda yeniden okunur: dil değişince ad da çevrilir.
+    public void Show(DialogueEntry shown, Func<string> argument = null)
     {
+        this.argument = argument;
         entry = shown;
         lineIndex = 0;
         IsOpen = true;
@@ -403,7 +406,7 @@ public sealed class DialogueBox : MonoBehaviour
         RefreshLabels();
         if (entry == null || lineIndex >= entry.lines.Length || string.IsNullOrEmpty(shownKey)) return;
         if (choicePending) FillChoices();
-        text.text = GameText.Get(shownKey);
+        text.text = LineText(shownKey);
         text.ForceMeshUpdate();
         total = text.textInfo.characterCount;
         visible = Mathf.Min(visible, total);
@@ -533,10 +536,12 @@ public sealed class DialogueBox : MonoBehaviour
         BeginText(line.textKey);
     }
 
+    private string LineText(string key) => argument != null ? GameText.Format(key, argument()) : GameText.Get(key);
+
     private void BeginText(string key)
     {
         shownKey = key;
-        text.text = GameText.Get(key);
+        text.text = LineText(key);
         text.maxVisibleCharacters = 0;
         text.ForceMeshUpdate();
         total = text.textInfo.characterCount;

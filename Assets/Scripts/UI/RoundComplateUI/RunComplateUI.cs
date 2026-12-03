@@ -39,8 +39,11 @@ public class RunCompleteUI : MonoBehaviour
     [SerializeField] private GameObject loadoutRow;
     [SerializeField] private Image loadoutFarmerIcon, loadoutScytheIcon;
     [Tooltip("Bu run'da kalıcı açılan çiftçi / tırpan kartları: panelin alt kenarına iliştirili, açılış yoksa gizli. Sıra QuestTracker'ın " +
-             "sırasıdır; karttan fazla açılış olursa fazlası gösterilmez (bugün bir görev en çok bir seçenek açar).")]
+             "sırasıdır. 30 Kasım 2026: 4 kart yeri (bir run artık birden çok açılış getirebilir); karttan fazla açılış olursa fazlası " +
+             "gösterilmez (oyun içinde Eri hepsini tek tek söyler).")]
     [SerializeField] private UnlockCardView[] unlockCards = new UnlockCardView[0];
+    [Tooltip("Kartların yatay dizilimi. Açık kartlar satırın genişliğine sığmazsa satır orantılı küçülür (kart tasarımı aynı kalır).")]
+    [SerializeField] private RectTransform unlockRow;
 
     [System.Serializable]
     public sealed class UnlockCardView
@@ -153,7 +156,30 @@ public class RunCompleteUI : MonoBehaviour
             if (card.name != null) card.name.text = option.DisplayName;
             SetIcon(card.icon, option.icon);
         }
+        FitUnlockRow();
     }
+
+    // Açık kartların toplam genişliği (sahnedeki kart boyu + dizilimin aralığı) satıra sığmazsa satır orantılı küçülür: 2 kart tam boy,
+    // 3–4 kart küçülerek yan yana. Kart ölçüleri sahneden okunur (Tools > Comic UI > Run Sonu Ekranı); burada sabit ölçü yok.
+    private void FitUnlockRow()
+    {
+        if (unlockRow == null) return;
+        float total = 0f;
+        int shown = 0;
+        foreach (UnlockCardView card in unlockCards)
+        {
+            if (card == null || card.root == null || !card.root.activeSelf) continue;
+            total += ((RectTransform)card.root.transform).rect.width;
+            shown++;
+        }
+        var layout = unlockRow.GetComponent<HorizontalLayoutGroup>();
+        if (layout != null && shown > 1) total += layout.spacing * (shown - 1);
+        float room = unlockRow.rect.width;
+        float fit = total > room && total > 0f && room > 0f ? room / total : 1f;
+        unlockRow.localScale = new Vector3(fit, fit, 1f);
+    }
+
+    public float UnlockRowScale => unlockRow != null ? unlockRow.localScale.x : 1f;
 
     private static void SetIcon(Image image, Sprite sprite)
     {

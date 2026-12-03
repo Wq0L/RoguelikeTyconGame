@@ -19,6 +19,12 @@ public sealed class RunEndVignette : MonoBehaviour
              "tıklamayı kilitlemez (butonlar o an zaten kullanılabilir).")]
     [SerializeField] private RectTransform[] lateIn = new RectTransform[0];
     [SerializeField] private float lateGap = .3f, lateStep = .14f;
+    // 30 Kasım 2026 (kullanıcı: "diyalog varken problem çıkmamalı, bekletiriz"): Eri'nin büyük konuşması (run sonu konuşması, zafer
+    // hikâyesi) açıkken açılış kartları perdenin arkasında zıplamaz. Gizli bekler, konuşma kapandıktan lateGap sonra sırayla gelir.
+    // Konuşma yoksa zamanlama eskisiyle aynı.
+    private const float HoldDelay = 3600f;
+    private bool latePending;
+    private float lateAt, lateClock, lateClear;
     [SerializeField] private float stampAngle = -9f;
     [Header("Kayıp / zafer (kullanıcı: \"kazanınca da aynı his veriyor\")")]
     [Tooltip("Kayıp: kırmızı-mürekkep tram kenarlardan kapanır, sahne kararır.")]
@@ -79,15 +85,34 @@ public sealed class RunEndVignette : MonoBehaviour
         for (int i = 0; i < popIn.Length; i++)
             if (popIn[i] != null) UIPop.For(popIn[i]).Play(popStart + i * popStep, i == 0 ? .38f : .3f, i == 0 ? stampAngle : 0f, lockInput: true);
         // Kalıcı açılış: panel oturduktan sonra damga gibi düşer (ayrı vuruş). İçerik RunCompleteUI.OnEnable'da doldurulmuştur (bu ilk karede).
-        float late = popStart + popIn.Length * popStep + lateGap;
+        // Önce gizlenir (UIPop dinlenme boyunu bu ilk çağrıda yakalar); zıplama StepLate'te, konuşma yoksa.
+        latePending = false;
+        for (int i = 0; i < lateIn.Length; i++)
+            if (lateIn[i] != null && lateIn[i].gameObject.activeInHierarchy) { UIPop.For(lateIn[i]).Play(HoldDelay); latePending = true; }
+        lateAt = popStart + popIn.Length * popStep + lateGap;
+        lateClock = lateClear = 0f;
+    }
+
+    public bool LatePending => latePending;
+    private static bool DialogueHolds => DialogueDirector.Instance != null && DialogueDirector.Instance.BigBox != null && DialogueDirector.Instance.BigBox.IsOpen;
+
+    // Test / araç: saati elle ilerletir (Update ile aynı yol).
+    public void StepLate(float delta)
+    {
+        if (!latePending) return;
+        lateClock += delta;
+        lateClear = DialogueHolds ? 0f : lateClear + delta;
+        if (lateClock < lateAt || lateClear < lateGap) return;
+        latePending = false;
         for (int i = 0, shown = 0; i < lateIn.Length; i++)
             if (lateIn[i] != null && lateIn[i].gameObject.activeInHierarchy)
-                UIPop.For(lateIn[i]).Play(late + shown++ * lateStep, .36f, stampAngle * .6f);
+                UIPop.For(lateIn[i]).Play(shown++ * lateStep, .36f, stampAngle * .6f);
     }
 
     private void Update()
     {
         if (popsPending) StartPops();
+        if (latePending) StepLate(Time.unscaledDeltaTime);
         if (!playing) return;
         age += Time.unscaledDeltaTime;
         float t = Mathf.Clamp01(age / Mathf.Max(.01f, closeSeconds));

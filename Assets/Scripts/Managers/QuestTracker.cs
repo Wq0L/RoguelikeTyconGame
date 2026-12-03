@@ -21,6 +21,13 @@ public sealed class QuestTracker : MonoBehaviour
 {
     public static QuestTracker Instance { get; private set; }
 
+    // Bir seçenek bu an kalıcı olarak açıldı (30 Kasım 2026, kullanıcı: "görev açılınca Eri söyler"). Kayda yazıldıktan sonra, açılan
+    // seçenek başına bir kez. Dinleyen: DialogueDirector (oyun içi duyuru). Oynanış buna bağlı değildir.
+    public static event System.Action<StartOptionSO> OptionUnlocked;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetEvents() => OptionUnlocked = null;
+
     // En iyi deneme: bu run'ın değeri. Birikimli: bu oturumda kayda henüz yazılmamış artış.
     private readonly Dictionary<QuestSO, int> counts = new();
     private readonly List<QuestSO> active = new();
@@ -213,8 +220,10 @@ public sealed class QuestTracker : MonoBehaviour
         StartCatalogSO catalog = StartCatalogSO.Active;
         if (catalog == null || MetaSave.IsQuestDone(quest)) return;
         // Önce bu run'ın listesine, sonra kayda: kayıt "değişti" olayında run sonu ekranı (açıksa) listeyi okur (zaferle biten görev).
+        int first = unlockedThisRun.Count;
         foreach (StartOptionSO option in catalog.UnlockedBy(quest))
             if (option != null && !option.comingSoon && !unlockedThisRun.Contains(option)) unlockedThisRun.Add(option);
         MetaSave.CompleteQuest(quest, catalog.UnlockedBy(quest));
+        for (int i = first; i < unlockedThisRun.Count; i++) OptionUnlocked?.Invoke(unlockedThisRun[i]);
     }
 }

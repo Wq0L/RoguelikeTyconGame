@@ -19,8 +19,13 @@ MonoBehaviour:
   unlockQuest: {fileID: 11400000, guid: 734c8e06715549d4f8552feeb57c9125, type: 2}
   sortOrder: 104
   icon: {fileID: 21300000, guid: 63a2b4d5e97b691449ccc8ebbfc9a492, type: 3}
-  comingSoon: 1
+  comingSoon: 0
   modifiers: []
   directDamageMultiplier: 1
   harvestResourceMultiplier: 1
   harvestScoreMultiplier: 1
+  startingGoldDelta: 0
+  startingUnlocks: 
+  planterPrices: []
+  trialChoiceBonus: 1
+  trialTargetMultiplier: 1.2

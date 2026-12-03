@@ -148,14 +148,28 @@ public sealed class RunBalanceSO : ScriptableObject
         return false;
     }
 
-    // Saksının bu run'daki fiyatı: denge setinde varsa oradan, yoksa asset'ten.
+    // Saksının bu run'daki fiyatı: denge setinde varsa oradan, yoksa asset'ten. Run başı seçimin saksı fiyatı çarpanı (Bölüm 3.9.3:
+    // Kâşif, Fidelerin Ustası) en son uygulanır ve yukarı yuvarlanır; dükkân, geri satış ve fiyat gösterimi aynı fiyatı okur.
+    // Seçim yokken (menü, araçlar, botlar) çarpan 1'dir.
     public static void PriceOf(PlanterSO planter, out ResourceType costType, out int cost)
     {
         costType = planter != null ? planter.costType : ResourceType.Gold;
         cost = planter != null ? planter.cost : 0;
         RunBalanceSO balance = Active;
-        if (balance == null || planter == null || balance.planterPrices == null) return;
-        foreach (PlanterPrice price in balance.planterPrices)
-            if (price.planter == planter) { costType = price.costType; cost = price.cost; return; }
+        if (balance != null && planter != null && balance.planterPrices != null)
+            foreach (PlanterPrice price in balance.planterPrices)
+                if (price.planter == planter) { costType = price.costType; cost = price.cost; break; }
+        cost = StartPrice(cost, StartLoadoutManager.PriceMultiplier(planter));
     }
+
+    // 80 × 1,2 = 96. Çarpan önce on binde bire yuvarlanıp ondalık (decimal) hesaplanır: kayan noktada 1,2f biraz büyüktür ve büyük
+    // sayılarda yukarı yuvarlama bir fazla verir (13.000 × 1,2 = 15.601).
+    public static int StartPrice(int cost, float multiplier)
+    {
+        if (cost <= 0 || multiplier <= 0f || Mathf.Approximately(multiplier, 1f)) return cost;
+        decimal value = System.Math.Ceiling(cost * ExactFactor(multiplier));
+        return value >= int.MaxValue ? int.MaxValue : (int)value;
+    }
+
+    public static decimal ExactFactor(float multiplier) => (decimal)System.Math.Round((double)multiplier, 4);
 }

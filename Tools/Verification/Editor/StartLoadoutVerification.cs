@@ -223,8 +223,10 @@ public static class StartLoadoutVerification
         MetaSave.UseDirectory(SaveDir);
 
         var catalog = StartCatalogSO.Active;
-        Require(catalog != null && catalog.farmers.Count == 3 && catalog.scythes.Count == 2 && catalog.quests.Count == StartSelectionInstaller.Quests.Length,
-            $"Catalog: 3 farmers, 2 scythes, {StartSelectionInstaller.Quests.Length} unlock quests (Geniş Orak and the rest are not listed as playable)");
+        // 30 Kasım 2026 (Bölüm 3.9.3): eski yedi "henüz yok" seçenek etkileriyle oyunda, görevle kilitli.
+        Require(catalog != null && catalog.farmers.Count == 8 && catalog.scythes.Count == 4 && catalog.comingSoonFarmers.Count == 0 && catalog.comingSoonScythes.Count == 0 &&
+                catalog.quests.Count == StartSelectionInstaller.Quests.Length,
+            $"Catalog: 8 farmers, 4 scythes, nothing coming soon, {StartSelectionInstaller.Quests.Length} unlock quests");
         var ids = catalog.farmers.Select(f => f.id).Concat(catalog.scythes.Select(s => s.id)).ToList();
         Require(ids.All(id => !string.IsNullOrEmpty(id)) && ids.Distinct().Count() == ids.Count, "Stable unique ids: " + string.Join(", ", ids));
         Require(catalog.defaultFarmer == Bahcivan && catalog.defaultScythe == Standart && Bahcivan.IsNeutral && Standart.IsNeutral && Bahcivan.OpenAtStart && Standart.OpenAtStart,
@@ -326,18 +328,18 @@ public static class StartLoadoutVerification
         // 29 Kasım 2026: kalıcı seçim ekranı (prefab). Oynanabilir içerik önce; ardından katalog açıksa "henüz yok" kartları (seçilemez).
         Require(farmers.Take(3).Select(c => c.option).SequenceEqual(new StartOptionSO[] { Bahcivan, Tuccar, Secici }) && scythes.Take(2).Select(c => c.option).SequenceEqual(new StartOptionSO[] { Standart, DarKesim }),
             "Cards: Bahçıvan, Tüccar, Seçici Yetiştirici | Standart, Dar Kesim (playable first)");
-        var startCatalog = StartCatalogSO.Active;
-        var soonFarmers = farmers.Skip(3).ToList(); var soonScythes = scythes.Skip(2).ToList();
-        var expectedSoonFarmers = startCatalog.showComingSoon ? startCatalog.comingSoonFarmers.Where(o => o != null).OrderBy(o => o.sortOrder).Cast<StartOptionSO>().ToList() : new List<StartOptionSO>();
-        var expectedSoonScythes = startCatalog.showComingSoon ? startCatalog.comingSoonScythes.Where(o => o != null).OrderBy(o => o.sortOrder).Cast<StartOptionSO>().ToList() : new List<StartOptionSO>();
-        Require(soonFarmers.Select(c => c.option).SequenceEqual(expectedSoonFarmers) && soonScythes.Select(c => c.option).SequenceEqual(expectedSoonScythes) &&
-                soonFarmers.Concat(soonScythes).All(c => c.option.comingSoon && !c.button.interactable && c.stamp.activeSelf && !c.cover.activeSelf),
-            $"Coming-soon cards follow ({soonFarmers.Count} farmers, {soonScythes.Count} scythes): stamped, not clickable");
-        foreach (var soon in soonFarmers.Concat(soonScythes))
+        // 30 Kasım 2026 (Bölüm 3.9.3): "henüz yok" damgası kalktı; yeni yedi seçenek görev bandıyla kilitli gelir.
+        var later = farmers.Skip(3).Concat(scythes.Skip(2)).ToList();
+        Require(farmers.Count == 8 && scythes.Count == 4 &&
+                later.All(c => !c.option.comingSoon && c.option.unlockQuest != null && !c.button.interactable && !c.stamp.activeSelf && c.cover.activeSelf &&
+                               Strip(c.lockText).StartsWith("KİLİTLİ · GÖREV/")),
+            $"New options follow ({farmers.Count - 3} farmers, {scythes.Count - 2} scythes): quest lock band, no coming-soon stamp, not clickable");
+        foreach (var card in later)
         {
-            soon.button.onClick.Invoke();
-            Require(!panel.Select(soon.option) && panel.SelectedFarmer == Tuccar && panel.SelectedScythe == DarKesim, "Coming-soon card cannot be selected: " + soon.option.id);
+            card.button.onClick.Invoke();
+            Require(!panel.Select(card.option) && panel.SelectedFarmer == Tuccar && panel.SelectedScythe == DarKesim, "Locked new option cannot be selected: " + card.option.id);
         }
+        Note("Kâşif: " + Strip(later.First(c => c.option.id == "kasif").lockText) + " · " + Strip(later.First(c => c.option.id == "kasif").effects));
         var sec = farmers[2];
         Require(!sec.button.interactable && sec.cover.activeSelf && Strip(sec.lockText).StartsWith("KİLİTLİ · GÖREV/Toplam 150 Efsanevi bitki hasat et") && Strip(sec.lockText).Contains("Toplam: 0 / 150"),
             "Locked card shows the quest and progress: " + Strip(sec.lockText));
@@ -537,12 +539,16 @@ public static class StartLoadoutVerification
         Attack(Pos(1, -1));
         long raw = SpecializationManager.Instance.HarvestResources.Raw(ResourceType.Gold) - raw0;
         Require(raw == 60 && Res(ResourceType.Gold) - gold0 >= 74, $"Duplicate: reward doubled (raw {raw} Gold, paid {Res(ResourceType.Gold) - gold0} with ×1,25)");
-        Require(tracker.Progress(Quest) >= 150 && MetaSave.IsUnlocked(Secici) && MetaSave.IsQuestDone(Quest) && tracker.UnlockedThisRun.Count == 1 && tracker.UnlockedThisRun[0] == Secici,
+        // 30 Kasım 2026 (Bölüm 3.9.3): yeni seçeneklerin görevleri de sayılıyor; testin önceki R50 adımı Kâşif'i ("tek denemede 35. tur")
+        // de açar. Seçici bu run'ın listesinde bir kez olmalı.
+        int unlocksAfter = tracker.UnlockedThisRun.Count;
+        Require(tracker.Progress(Quest) >= 150 && MetaSave.IsUnlocked(Secici) && MetaSave.IsQuestDone(Quest) && tracker.UnlockedThisRun.Count(o => o == Secici) == 1,
             "150th Legendary (with double reward) counted once → quest done, Seçici Yetiştirici unlocked");
+        Note("bu run'da açılanlar: " + string.Join(", ", tracker.UnlockedThisRun.Select(o => o.id)));
         string saved = File.ReadAllText(MetaSave.FilePath);
         Require(saved.Contains("secici_yetistirici") && saved.Contains("\"done\": true"), "Unlock saved to disk immediately");
         Respawn(); Attack(Pos(-1, -1)); Attack(Pos(1, -1));
-        Require(harvests.Count(h => h.rarity == PlantRarity.Legendary) == 8 && tracker.UnlockedThisRun.Count == 1 && File.ReadAllText(MetaSave.FilePath) == saved,
+        Require(harvests.Count(h => h.rarity == PlantRarity.Legendary) == 8 && tracker.UnlockedThisRun.Count == unlocksAfter && File.ReadAllText(MetaSave.FilePath) == saved,
             "More Legendary harvests: no second completion, save unchanged");
         Note($"hasatlar: {harvests.Count(h => h.by == DamageType.Direct)} doğrudan, {harvests.Count(h => h.by == DamageType.Electric)} elektrik");
         // Run ortasında seçim değişirse aktif build değişmez.
@@ -579,7 +585,9 @@ public static class StartLoadoutVerification
             Sprite farmerIcon = loadoutRow?.Find("Farmer Slot/Icon")?.GetComponent<Image>()?.sprite, scytheIcon = loadoutRow?.Find("Scythe Slot/Icon")?.GetComponent<Image>()?.sprite;
             Require(loadoutRow != null && loadoutRow.gameObject.activeInHierarchy && farmerIcon == Tuccar.icon && scytheIcon == DarKesim.icon && farmerIcon != null,
                 "Run end screen shows the loadout icons (Tüccar + Dar Kesim)");
-            var card = complete.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Unlock Card 0");
+            // Run'da birden çok açılış olabilir (Kâşif de açıldı): Seçici'nin kartı aranır.
+            var card = complete.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Unlock Card ") && t.gameObject.activeInHierarchy)
+                .FirstOrDefault(t => t.Find("Name")?.GetComponent<TMP_Text>()?.text == Secici.DisplayName);
             Require(card != null && card.gameObject.activeInHierarchy && card.Find("Name")?.GetComponent<TMP_Text>()?.text == Secici.DisplayName &&
                     card.Find("Slot/Icon")?.GetComponent<Image>()?.sprite == Secici.icon &&
                     card.Find("Tag/Header")?.GetComponent<TMP_Text>()?.text == GameText.Get("ui.runend.new_farmer"),

@@ -112,8 +112,17 @@ public class RoundManager : MonoBehaviour
     // Boss hasadı (Bölüm 3.4): boss round'unda, yalnız o round'da kazanılan Harvest Score. Segment kotasından ayrı ikinci koşuldur;
     // hedef profil tablosundan gelir (oyuncunun gücüne göre ölçeklenmez). Hedef tutunca round erken bitmez.
     public bool IsBossRound(int round) => Calendar.IsBossRound(round);
-    public long BossTargetFor(int segment) => Calendar.BossTarget(segment);
+    // Run başı seçimin Sınama hedefi çarpanı (Bölüm 3.9.3, Gözü Kara) burada uygulanır: HUD, olay yazısı, run sonu ve başarı kontrolü
+    // hep bu hedefi okur. Profil tablosu (RunProfileSO.BossTargetFor) çarpansızdır.
+    public long BossTargetFor(int segment) => ScaleTarget(Calendar.BossTarget(segment), StartLoadoutManager.TrialTargetMultiplier);
     public long BossTarget => BossTargetFor(QuotaSegment);
+
+    public static long ScaleTarget(long target, float multiplier)
+    {
+        if (target <= 0 || multiplier <= 0f || Mathf.Approximately(multiplier, 1f)) return target;
+        decimal value = System.Math.Ceiling(target * RunBalanceSO.ExactFactor(multiplier));   // 13.000 × 1,2 = 15.600 (kayan noktada 15.601)
+        return value >= long.MaxValue ? long.MaxValue : (long)value;
+    }
     public long BossProgress => IsBossRound(CurrentRound) ? System.Math.Max(0L, CurrentScore - roundStartScore) : 0L;
     public bool EndedByBoss { get; private set; }
     public int LastBossRound { get; private set; }

@@ -93,7 +93,8 @@ public static class RunEndScreenVerification
                     foreach (BossRewardSO reward in pool) { if (granted >= 9) break; if (TestRewards.GrantWithPrerequisites(reward).Ok) granted++; }
                     lines.Add($"INFO {granted} boss ödülü kuruldu, kip {mode}");
                     // Kalıcı açılış kartı görünsün (29 Kasım 2026): kayıpta bir çiftçi, zaferde çiftçi + tırpan (görevin kendi listesine).
-                    if (mode != "capture") InjectUnlocks(mode == "victory" ? 2 : 1);
+                    // 30 Kasım 2026: zaferde 3 açılış (4 kart yeri; 3–4 kartta satır küçülür, panele iliştirili kalır).
+                    if (mode != "capture") InjectUnlocks(mode == "victory" ? 3 : 1);
                     if (mode == "victory")
                     {
                         RM.EditorJumpToRound(RM.MaxRounds);
@@ -219,7 +220,8 @@ public static class RunEndScreenVerification
 
     // ---------------------------------------------------------------- başlangıç satırı ve kalıcı açılış (29 Kasım 2026)
     static readonly string[] UnlockPaths =
-        { "Assets/ScriptableObjects/StartOptions/Farmers/SeciciYetistirici.asset", "Assets/ScriptableObjects/StartOptions/Scythes/DarKesim.asset" };
+        { "Assets/ScriptableObjects/StartOptions/Farmers/SeciciYetistirici.asset", "Assets/ScriptableObjects/StartOptions/Scythes/DarKesim.asset",
+          "Assets/ScriptableObjects/StartOptions/Farmers/Kasif.asset" };
     static readonly List<StartOptionSO> injected = new();
 
     static void InjectUnlocks(int count)
@@ -241,7 +243,7 @@ public static class RunEndScreenVerification
     {
         Transform root = Screen.transform;
         Transform unlocks = root.Find("Result Content/Unlocks");
-        var cards = Enumerable.Range(0, 2).Select(i => unlocks?.Find("Unlock Card " + i)).ToList();
+        var cards = Enumerable.Range(0, 4).Select(i => unlocks?.Find("Unlock Card " + i)).ToList();
         var shown = cards.Where(c => c != null && c.gameObject.activeInHierarchy).ToList();
         var detail = new List<string>();
         bool content = unlocks != null && shown.Count == injected.Count;
@@ -256,6 +258,9 @@ public static class RunEndScreenVerification
             detail.Add($"{header} · {name} · {(icon != null ? icon.name : "ikon yok")} · ölçek {card?.localScale.x:0.##}");
         }
         Check(content, $"kalıcı açılış: {injected.Count} kart, etiket / ad / portre doğru, zıplama bitti", string.Join(" | ", detail));
+        float rowScale = unlocks != null ? unlocks.localScale.x : 0f;
+        Check(cards.All(c => c != null) && (injected.Count <= 2 ? Mathf.Approximately(rowScale, 1f) : rowScale < .999f && rowScale > .5f),
+            $"4 kart yeri; {injected.Count} kartta satır ölçeği {rowScale:0.00} (2'ye kadar tam boy, fazlasında panele sığacak kadar küçük)");
 
         // Kartlar ekranın içinde, panelin alt kenarına iliştirili (en çok 40 px biner) ve butonlarla çakışmıyor.
         var screenBox = Box((RectTransform)root, root);

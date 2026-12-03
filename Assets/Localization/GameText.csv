@@ -24,6 +24,8 @@ end.victory.0,"Run won (first time). Big box. Content, with an unsettling second
 end.victory.1,"Same conversation, line 2.",But it won't last long.,Ama bu tokluk çok sürmez.
 react.setup.0,"Speech bubble of Eri on the planet, preparation screen (repeats). Very short.","Hmm…","Hmm…"
 react.period.0,"Speech bubble of Eri on the planet when an Offering period is met (repeats). Very short.","Mmm…","Mmm…"
+unlock.farmer.0,"Eri, small box during a round, the moment a farmer is unlocked for good (a quest was done). {0} = farmer name. A card with the farmer's portrait pops up next to the box. Sweet, pleased tone; she tells the player they can pick it from now on.","Mmm, {0} is with you now! You can pick them in your next runs.","Mmm, {0} artık seninle! Yeni denemelerinde onu seçebilirsin."
+unlock.scythe.0,Same as unlock.farmer.0 for a scythe. {0} = scythe name.,"Mmm, {0} is yours now! You can use it in your next runs.","Mmm, {0} artık senin! Yeni denemelerinde onu kullanabilirsin."
 ui.card.comparison,Card choice: caption of the before/after comparison line. Keep the arrow and the dot.,BASE → WITH CARD  ·  EXAMPLE,TEMEL → KARTLA  ·  ÖRNEK
 ui.card.tile_effect,Card choice: caption above the card's effect on a field tile.,PLOT EFFECT,PARSEL ETKİSİ
 ui.game.main_menu,Run end screen button: back to the main menu.,Main Menu,Ana Menü
@@ -154,6 +156,18 @@ ui.start.effect.spawn_interval,Start card effect. {0} = multiplier of the time b
 ui.start.effect.spawn_interval.slower,"Start card, small line: plants appear less often.",plants appear less often,bitkiler daha seyrek çıkar
 ui.start.effect.spawn_interval.faster,"Start card, small line: plants appear more often.",plants appear more often,bitkiler daha sık çıkar
 ui.start.effect.attack_interval,Start card effect. {0} = multiplier of the time between planter attacks (higher = slower).,Attack interval ×{0},Saldırı aralığı ×{0}
+ui.start.effect.starting_gold,"Start card effect. {0} = starting Gold with this pick, {1} = normal starting Gold. Gold is a resource name.",Starting Gold {0} (instead of {1}),Başlangıç altını {0} ({1} yerine)
+ui.start.effect.unlock.tilebehavior_electric,"Start card effect: electric cards can be offered from the start, without buying their skill tree node first.",Electric cards unlocked from the start,Elektrik kartları baştan açık
+ui.start.effect.planter_price_all,Start card effect. {0} = signed percent change of every planter price (e.g. +20%). Use your language's percent order.,Planter prices {0},Saksı fiyatları {0}
+ui.start.effect.planter_price,"Start card effect. {0} = planter sizes (e.g. 2×3), {1} = signed percent change of their price (e.g. +50%).",{0} planter price {1},{0} saksı fiyatı {1}
+ui.start.effect.scoped,"Start card effect that works only on some planter sizes. {0} = the effect (e.g. Spawn interval ×0.80), {1} = planter sizes (e.g. 1×1, 1×2).",{0} (on {1} planters),{0} ({1} saksılarda)
+ui.start.effect.trial_choices,"Start card effect, shown after a green '+ '. {0} = extra cards offered after a Trial (boss round). Trial = game term.",{0} extra choice on Trial rewards,Sınama ödülünde +{0} seçenek
+ui.start.effect.trial_choices.detail,"Start card, small line under the extra Trial reward choice: the player still picks only one reward.",you still take only one,yine yalnız birini alırsın
+ui.start.effect.trial_target,Start card effect. {0} = multiplier of the Trial round's own harvest target (not the quota). Keep ×.,Trial harvest target ×{0},Sınama hasadı hedefi ×{0}
+ui.start.effect.trial_target.detail,"Start card, small line under the Trial harvest target effect: the quota does not change.",the quota stays the same,kota aynı kalır
+ui.start.effect.field_size,Start card effect. {0} = side of the open field in cells (5 means a 5×5 field). Keep ×.,Starts with a {0}×{0} field,{0}×{0} tarla ile başlar
+ui.start.effect.starting_node,Start card effect: a skill tree node starts already bought (free). {0} = node name.,Starts bought in the tree: {0},Ağaçta baştan alınmış: {0}
+ui.start.effect.starting_node.detail,"Start card, small line under an effect that comes from a skill tree node bought at the start (free). {0} = node name.",already bought in the tree: {0},ağaçta alınmış gelir: {0}
 data.start.bahcivan.name,"Farmer name (start screen, run end screen). The neutral, reference farmer.",Gardener,Bahçıvan
 data.start.bahcivan.style,"Farmer card, one-line playstyle.",A good start for your first run.,İlk deneme için iyi bir başlangıç.
 data.start.tuccar.name,"Farmer name (start screen, run end screen). An economy-focused farmer.",Merchant,Tüccar
@@ -166,32 +180,18 @@ data.start.dar_kesim.name,"Scythe name (start screen, run end screen). Small rad
 data.start.dar_kesim.style,"Scythe card, one-line playstyle.","A narrow area but a heavy hit. Aim for valuable, tough plants.",Alanı dar ama ağır vurur. Değerli ve sert bitkileri hedefle.
 data.start.elektrikci.name,Farmer name. Starts with electric cards unlocked.,Electrician,Elektrikçi
 data.start.elektrikci.style,"Farmer card, one-line playstyle.",Electric cards make you strong early on.,Elektrik kartlarıyla erkenden güçlenirsin.
-data.start.elektrikci.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Electric cards unlocked from the start,Elektrik kartları baştan açık
-data.start.elektrikci.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Starting Gold 60 (instead of 80),Başlangıç altını 60 (80 yerine)
 data.start.fidelerin_ustasi.name,Farmer name. Favors small planters (seedlings). Formerly Fidanlıkçı.,Master of Seedlings,Fidelerin Ustası
 data.start.fidelerin_ustasi.style,"Farmer card, one-line playstyle. Resonance = bonus for several planters of the same kind.",Small planters let you build many resonances.,Küçük saksılarla çok sayıda rezonans kurarsın.
-data.start.fidelerin_ustasi.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Spawn interval ×0.80 on 1–2 cell planters,"1–2 hücreli saksılarda üretim aralığı ×0,80"
-data.start.fidelerin_ustasi.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",2×3 planter price +50%,2×3 saksı fiyatı +%50
 data.start.kasif.name,Farmer name. Starts with a bigger field.,Explorer,Kâşif
 data.start.kasif.style,"Farmer card, one-line playstyle.",You start with a bigger field.,Daha geniş bir tarlayla başlarsın.
-data.start.kasif.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Starts with a 5×5 field,5×5 tarla ile başlar
-data.start.kasif.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Planter prices +20%,Saksı fiyatları +%20
 data.start.alim.name,Farmer name. Gains more XP and grows strong late.,Scholar,Âlim
 data.start.alim.style,"Farmer card, one-line playstyle.",You start slow and grow stronger as you level up.,"Yavaş başlarsın, seviye atladıkça güçlenirsin."
-data.start.alim.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",XP gain ×1.30,"TP kazancı ×1,30"
-data.start.alim.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Harvest resources ×0.85,"Hasat kaynağı ×0,85"
 data.start.gozu_kara.name,"Farmer name. Risk taker: harder Trials, more reward choices.",Daredevil,Gözü Kara
 data.start.gozu_kara.style,"Farmer card, one-line playstyle. Trial = boss round.",You face harder Trials and pick from more rewards.,"Daha zor Sınamalara girer, daha çok ödül arasından seçersin."
-data.start.gozu_kara.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",+1 choice on Trial rewards,Sınama ödülünde +1 seçenek
-data.start.gozu_kara.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Trial quotas ×1.20,"Sınama kotaları ×1,20"
 data.start.genis_orak.name,"Scythe name. Wide radius, weaker hit.",Broad Sickle,Geniş Orak
 data.start.genis_orak.style,"Scythe card, one-line playstyle.",You hit a wide area and cut soft plants down in bunches.,"Geniş bir alana vurur, yumuşak bitkileri topluca biçersin."
-data.start.genis_orak.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Hit radius ×1.20,"Vuruş yarıçapı ×1,20"
-data.start.genis_orak.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Direct hit damage ×0.80,"Doğrudan vuruş hasarı ×0,80"
 data.start.seri_orak.name,"Scythe name. Faster hits, weaker hit.",Quick Sickle,Seri Orak
 data.start.seri_orak.style,"Scythe card, one-line playstyle.",You hit often and jump quickly from target to target.,"Sık vurur, hedeften hedefe hızla geçersin."
-data.start.seri_orak.preview_plus,"Start screen, card of a farmer/scythe that is NOT in the game yet (stamped ""not yet""): planned advantage, shown after a green '+ '. Keep ×, %, numbers.",Attack interval ×0.80,"Saldırı aralığı ×0,80"
-data.start.seri_orak.preview_minus,"Start screen, card of a farmer/scythe that is NOT in the game yet: planned cost, shown after a red '− '. Keep ×, %, numbers.",Direct hit damage ×0.80,"Doğrudan vuruş hasarı ×0,80"
 data.quest.harvest_total_1000,"Unlock quest, shown on a locked start card. Progress counts across runs.","Harvest 1,000 plants in total",Toplam 1.000 bitki hasat et
 data.quest.direct_total_2000,"Unlock quest, shown on a locked start card. Progress counts across runs.","Harvest 2,000 plants with your scythe in total",Tırpanla toplam 2.000 bitki hasat et
 data.quest.legendary_total_150,"Unlock quest, shown on a locked start card. Progress counts across runs. Legendary = the highest plant rarity.",Harvest 150 Legendary plants in total,Toplam 150 Efsanevi bitki hasat et

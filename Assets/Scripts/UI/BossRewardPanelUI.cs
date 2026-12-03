@@ -16,7 +16,7 @@ using UnityEngine.UI;
 // ölçüleri, puntoları ve düğmeye mesafeleri aynı. Ödül mantığı (BossRewardManager) değişmedi. Kit varsa comic kağıt görünümü.
 public sealed class BossRewardPanelUI : MonoBehaviour
 {
-    private const float CardWidth = 440f, CardHeight = 466f, Gap = 36f;
+    private const float CardWidth = 440f, CardHeight = 466f, Gap = 36f, RowMargin = 16f;
     // Başlık satırı: 20 px pay + item yuvası. Eski 76 px'lik başlığa göre yazılar ImageShift kadar aşağıda başlar.
     private const float HeaderHeight = 116f, ImageShift = 36f, ItemSize = 96f, HeaderPad = 20f;
     private static readonly Color Ink = new Color32(54, 39, 54, 255);
@@ -139,6 +139,11 @@ public sealed class BossRewardPanelUI : MonoBehaviour
             : GameText.Format(last ? "ui.reward.panel.passed_last" : "ui.reward.panel.passed", GameText.Format(tail + ".lower", next));
         ShownCards = count;
         float total = count * CardWidth + Mathf.Max(0, count - 1) * Gap;
+        // 4 kart (Gözü Kara'nın ek seçeneği) dar ekranda taşmasın: satır, tuvalin genişliğine (kenarlarda 16 px pay) sığacak kadar küçülür.
+        // Pay küçük tutuldu: 3 kart 4:3 ekranda da eskisi gibi tam boy kalır.
+        float room = ((RectTransform)transform).rect.width - 2f * RowMargin;
+        float fit = room > 0f && total > room ? room / total : 1f;
+        row.localScale = new Vector3(fit, fit, 1f);
         for (int i = 0; i < count; i++)
         {
             if (i == cards.Count) cards.Add(CreateCard(i));

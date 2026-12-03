@@ -58,7 +58,8 @@ public class GridUnlockManager : MonoBehaviour
         return NormalizeSize(value);
     }
 
-    private static int NormalizeSize(float value) => Mathf.Clamp(Mathf.RoundToInt(value) / 2 * 2 + 1, 3, 11);
+    // Tarla kenarı: tek sayı, 3 … 11 (seçim kartı yazısı da bunu kullanır).
+    public static int NormalizeSize(float value) => Mathf.Clamp(Mathf.RoundToInt(value) / 2 * 2 + 1, 3, 11);
 
     public void UnlockNextTier(int newSize)
     {

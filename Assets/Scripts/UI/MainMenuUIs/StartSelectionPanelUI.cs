@@ -307,6 +307,8 @@ public sealed class StartSelectionPanelUI : MonoBehaviour
 // Yüzde bonusu "×", yüzde puanı "puan" diye yazılır. Yazılar çeviri tablosundan (ui.start.effect.*); ondalık ayırıcı etkin dile göre
 // (tr "1,25", en "1.25"). Renk ve boyut etiketleri kodda kalır: çevirmen yalnız cümleyi görür.
 // Henüz oyunda olmayan içerik (comingSoon): satırlar data.start.<id>.preview_plus / preview_minus anahtarlarından.
+// Bölüm 3.9.3: run başı ve kural etkileri (başlangıç altını, başlangıç kilidi, saksı fiyatı, Sınama ödülü ve hedefi) ve saksı kapsamlı
+// modifier'lar da veriden yazılır; sayılar asset'ten, taban değerler (başlangıç altını, tarla boyu) etkin profilden okunur.
 public static class StartOptionText
 {
     private const string Plus = "#2E7D32", Minus = "#B42318", Muted = "#6E606E";
@@ -343,8 +345,10 @@ public static class StartOptionText
         foreach (StatModifier m in option.modifiers)
         {
             (string head, string detailKey, bool better) = Describe(m);
+            if (m.planters != PlanterScope.All) head = GameText.Format("ui.start.effect.scoped", head, ScopeLabel(m.planters));
             (better ? gains : costs).Add(new Line(head, detailKey != null ? GameText.Get(detailKey) : null, better, false));
         }
+        AddRules(option, gains, costs);
         result.AddRange(gains);
         result.AddRange(costs);
         return result;
@@ -371,6 +375,82 @@ public static class StartOptionText
         return string.Join("\n", text);
     }
 
+    // Run başı ve kural etkileri (Bölüm 3.9.3). Sıra: altın, kilit, saksı fiyatı, Sınama ödülü, Sınama hedefi.
+    private static void AddRules(StartOptionSO option, List<Line> gains, List<Line> costs)
+    {
+        if (option.startingGoldDelta != 0)
+        {
+            int normal = BaseStartingGold, gold = Mathf.Max(0, normal + option.startingGoldDelta);
+            bool more = option.startingGoldDelta > 0;
+            (more ? gains : costs).Add(new Line(GameText.Format("ui.start.effect.starting_gold", gold, normal), null, more, false));
+        }
+        if (option.startingUnlocks != null)
+            foreach (UnlockType unlock in option.startingUnlocks)
+                if (unlock != UnlockType.None) gains.Add(new Line(GameText.Get(UnlockKey(unlock)), null, true, false));
+        if (option.planterPrices != null)
+            foreach (StartOptionSO.PlanterPriceRule rule in option.planterPrices)
+            {
+                if (rule.multiplier <= 0f || Mathf.Approximately(rule.multiplier, 1f)) continue;
+                bool cheaper = rule.multiplier < 1f;
+                string change = SignedPercent(rule.multiplier - 1f);
+                string head = rule.planters == PlanterScope.All ? GameText.Format("ui.start.effect.planter_price_all", change)
+                    : GameText.Format("ui.start.effect.planter_price", ScopeLabel(rule.planters), change);
+                (cheaper ? gains : costs).Add(new Line(head, null, cheaper, false));
+            }
+        if (option.startingNodes != null)
+            foreach (StartOptionSO.SkillNodeLevel granted in option.startingNodes)
+            {
+                SkillNodeSO node = ActiveNode(granted.node);
+                if (node == null || node.tiers == null || node.tiers.Count == 0) continue;
+                int level = Mathf.Clamp(granted.level, 1, node.tiers.Count);
+                string name = node.DisplayName, detail = GameText.Format("ui.start.effect.starting_node.detail", name);
+                // Tarla kademesi: "5×5 tarla ile başlar"; başka düğüm: adıyla.
+                float size = 0f;
+                foreach (StatModifier effect in node.tiers[level - 1].effects)
+                    if (effect.statType == StatType.GridUnlockSize && effect.operation == ModifierOperation.Set) size = effect.value;
+                gains.Add(size > 0f
+                    ? new Line(GameText.Format("ui.start.effect.field_size", GridUnlockManager.NormalizeSize(size)), detail, true, false)
+                    : new Line(GameText.Format("ui.start.effect.starting_node", name), null, true, false));
+            }
+        if (option.trialChoiceBonus > 0)
+            gains.Add(new Line(GameText.Format("ui.start.effect.trial_choices", option.trialChoiceBonus),
+                GameText.Get("ui.start.effect.trial_choices.detail"), true, false));
+        Add(option.trialTargetMultiplier, false, "ui.start.effect.trial_target", gains, costs);
+    }
+
+    // Ortak ağaç düğümü → etkin denge setinin o yuvadaki düğümü (yoksa kendisi): kartta oyundaki kademe yazılır.
+    private static SkillNodeSO ActiveNode(SkillNodeSO node)
+    {
+        if (node == null) return null;
+        RunBalanceSO balance = RunBalanceSO.Active;
+        SkillNodeSO mapped = balance != null && balance.skillTree != null ? balance.skillTree.NodeFor(node) : null;
+        return mapped != null ? mapped : node;
+    }
+
+    // Kilidin kart yazısı: ui.start.effect.unlock.<tür> (ör. ui.start.effect.unlock.tilebehavior_electric).
+    public static string UnlockKey(UnlockType unlock) => "ui.start.effect.unlock." + unlock.ToString().ToLowerInvariant();
+
+    // "1x1, 1x2" → "1×1, 1×2" (oyundaki saksı boyu yazımı).
+    public static string ScopeLabel(PlanterScope scope) => PlanterScopes.Label(scope).Replace('x', '×');
+
+    // "+%20" (tr) / "+20%" (en).
+    private static string SignedPercent(float change) => (change >= 0f ? "+" : "−") +
+        GameText.Format("ui.format.percent", Mathf.Abs(change * 100f).ToString("0.#", GameText.Culture));
+
+    // Normal başlangıç altını: etkin run profilinden (ResourceManager aynı değeri verir); profil yoksa sahnenin varsayılanı.
+    public static int BaseStartingGold
+    {
+        get { RunProfileSO profile = RunProfileSelectionSO.Active; return profile != null ? profile.startingGold : 80; }
+    }
+
+    // Taban stat: oyunda StatManager'dan, menüde / editörde etkin denge setinden.
+    private static float BaseStat(StatType stat)
+    {
+        if (StatManager.Instance != null) return StatManager.Instance.GetBaseStat(stat);
+        RunBalanceSO balance = RunBalanceSO.Active;
+        return balance != null && balance.coreStats != null ? balance.coreStats.GetBaseStat(stat) : StatDefaults.GetDefaultBase(stat);
+    }
+
     // key: "… ×{0}" (çarpan); key + ".detail": küçük açıklama.
     private static void Add(float multiplier, bool higherIsBetter, string key, List<Line> gains, List<Line> costs)
     {
@@ -394,6 +474,9 @@ public static class StartOptionText
                     m.value > 0 ? "ui.start.effect.spawn_interval.slower" : "ui.start.effect.spawn_interval.faster", m.value < 0f);
             case StatType.AttackSpeed when m.operation == ModifierOperation.MorePercent:
                 return (GameText.Format("ui.start.effect.attack_interval", Number(1f + m.value)), null, m.value < 0f);
+            case StatType.GridUnlockSize when m.operation == ModifierOperation.Flat:
+                return (GameText.Format("ui.start.effect.field_size", GridUnlockManager.NormalizeSize(BaseStat(StatType.GridUnlockSize) + m.value)),
+                    null, m.value > 0f);
             default:
                 string value = m.operation switch
                 {

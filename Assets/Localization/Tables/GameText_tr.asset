@@ -3382,63 +3382,6 @@ MonoBehaviour:
     m_Localized: "S\u0131k vurur, hedeften hedefe h\u0131zla ge\xE7ersin."
     m_Metadata:
       m_Items: []
-  - m_Id: 8865537376145408
-    m_Localized: "Elektrik kartlar\u0131 ba\u015Ftan a\xE7\u0131k"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534016
-    m_Localized: "Ba\u015Flang\u0131\xE7 alt\u0131n\u0131 60 (80 yerine)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534017
-    m_Localized: "1\u20132 h\xFCcreli saks\u0131larda \xFCretim aral\u0131\u011F\u0131
-      \xD70,80"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534018
-    m_Localized: "2\xD73 saks\u0131 fiyat\u0131 +%50"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534019
-    m_Localized: "5\xD75 tarla ile ba\u015Flar"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534020
-    m_Localized: "Saks\u0131 fiyatlar\u0131 +%20"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534021
-    m_Localized: "TP kazanc\u0131 \xD71,30"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534022
-    m_Localized: "Hasat kayna\u011F\u0131 \xD70,85"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534023
-    m_Localized: "S\u0131nama \xF6d\xFCl\xFCnde +1 se\xE7enek"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534024
-    m_Localized: "S\u0131nama kotalar\u0131 \xD71,20"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534025
-    m_Localized: "Vuru\u015F yar\u0131\xE7ap\u0131 \xD71,20"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534026
-    m_Localized: "Do\u011Frudan vuru\u015F hasar\u0131 \xD70,80"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534027
-    m_Localized: "Sald\u0131r\u0131 aral\u0131\u011F\u0131 \xD70,80"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8865537384534028
-    m_Localized: "Do\u011Frudan vuru\u015F hasar\u0131 \xD70,80"
-    m_Metadata:
-      m_Items: []
   - m_Id: 9011623352881152
     m_Localized: "BA\u015ELANGI\xC7"
     m_Metadata:
@@ -3497,6 +3440,62 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9225042299473930
     m_Localized: Bir denemeyi kazan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919211438080
+    m_Localized: "Ba\u015Flang\u0131\xE7 alt\u0131n\u0131 {0} ({1} yerine)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215296
+    m_Localized: "Elektrik kartlar\u0131 ba\u015Ftan a\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215297
+    m_Localized: "Saks\u0131 fiyatlar\u0131 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215298
+    m_Localized: "{0} saks\u0131 fiyat\u0131 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215299
+    m_Localized: "{0} ({1} saks\u0131larda)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215300
+    m_Localized: "S\u0131nama \xF6d\xFCl\xFCnde +{0} se\xE7enek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215301
+    m_Localized: "yine yaln\u0131z birini al\u0131rs\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215302
+    m_Localized: "S\u0131nama hasad\u0131 hedefi \xD7{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215303
+    m_Localized: "kota ayn\u0131 kal\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9230919228215304
+    m_Localized: "{0}\xD7{0} tarla ile ba\u015Flar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9383121943023616
+    m_Localized: "Mmm, {0} art\u0131k seninle! Yeni denemelerinde onu se\xE7ebilirsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9383121972383744
+    m_Localized: "Mmm, {0} art\u0131k senin! Yeni denemelerinde onu kullanabilirsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9387393032146944
+    m_Localized: "A\u011Fa\xE7ta ba\u015Ftan al\u0131nm\u0131\u015F: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9387393061507072
+    m_Localized: "a\u011Fa\xE7ta al\u0131nm\u0131\u015F gelir: {0}"
     m_Metadata:
       m_Items: []
   references:

@@ -14,8 +14,8 @@ using Object = UnityEngine.Object;
 //   Tools > Comic UI > Seçim Ekranı: Önizlemeyi Yenile      yalnız kartları katalogdan yeniden doldurur
 //   Tools > Comic UI > Seçim Ekranı: Prefab'ları Sıfırdan Kur  (onay ister) prefab'ları bu dosyadaki ilk tasarımla yeniden yazar
 // Kurduğu / yönettiği öğeler:
-//   - Veri: başlangıç ikonları (Assets/Art/StartIcons, Sprite olarak) her içeriğin icon alanına (boşsa); henüz oyunda olmayan 5 çiftçi
-//     ve 2 tırpan (comingSoon) asset'leri ve katalogdaki ayrı listeleri.
+//   - Veri: başlangıç ikonları (Assets/Art/StartIcons, Sprite olarak) her içeriğin icon alanına (boşsa); eskiden "henüz yok" olan 5 çiftçi
+//     ve 2 tırpanın asset'leri, etkileri (Bölüm 3.9.3, OptionEffects) ve katalogdaki oynanabilir listeye taşınmaları.
 //   - Assets/Materials/UI/StartVignette.mat (kenarlardan lacivert tram, HalftoneVignette).
 //   - Assets/Resources/UI/StartSelection/: StartFarmerCard, StartScytheCard, StartSelectionPanel prefab'ları.
 //   - Panel prefab'ında kartlar katalogdan önizlenmiş (iç içe kart prefab'ları; oyun aynı kartları kullanır ve doldurur).
@@ -118,6 +118,7 @@ public static class StartSelectionInstaller
         created += Placeholders<FarmerSO>(SoonFarmers, "Farmers", catalog.comingSoonFarmers, 100, ref listed);
         created += Placeholders<ScytheSO>(SoonScythes, "Scythes", catalog.comingSoonScythes, 100, ref listed);
         if (firstPlaceholders && listed > 0) catalog.showComingSoon = true;   // kullanıcı kararı: görünsün (sonra Inspector'dan)
+        string effects = EnsureOptionEffects(catalog);
         EditorUtility.SetDirty(catalog);
         foreach (StartOptionSO option in catalog.farmers.Cast<StartOptionSO>().Concat(catalog.scythes).Concat(catalog.comingSoonFarmers).Concat(catalog.comingSoonScythes))
         {
@@ -130,7 +131,7 @@ public static class StartSelectionInstaller
         }
         string quests = EnsureQuests(catalog);
         AssetDatabase.SaveAssets();
-        return $"veri: {icons} ikon bağlandı, {created} yer tutucu oluşturuldu, {listed} kataloğa eklendi (henüz yok listesi görünür: {catalog.showComingSoon})\n{quests}";
+        return $"veri: {icons} ikon bağlandı, {created} yer tutucu oluşturuldu, {listed} kataloğa eklendi (henüz yok listesi görünür: {catalog.showComingSoon})\n{effects}\n{quests}";
     }
 
     // ------------------------------------------------------------------ açılma koşulları
@@ -157,6 +158,8 @@ public static class StartSelectionInstaller
     static string EnsureQuests(StartCatalogSO catalog)
     {
         int created = 0, linked = 0, listed = 0;
+        // Silinmiş görev asset'i katalogda boş referans bırakır (oyun boş görevi atlar ama liste kirlenir): temizlenir.
+        int missing = catalog.quests.RemoveAll(q => q == null);
         var options = catalog.farmers.Cast<StartOptionSO>().Concat(catalog.scythes).Concat(catalog.comingSoonFarmers).Concat(catalog.comingSoonScythes)
             .Where(o => o != null).ToList();
         var existing = AssetDatabase.FindAssets("t:QuestSO", new[] { QuestFolder }).Select(g => AssetDatabase.LoadAssetAtPath<QuestSO>(AssetDatabase.GUIDToAssetPath(g)))
@@ -192,7 +195,8 @@ public static class StartSelectionInstaller
             old = $"eski görev ({LegacyQuestId}) {(unlisted ? "listeden çıktı" : "listede değildi")}, {(used ? "hâlâ bağlı: silinmedi" : "silindi")}";
         }
         EditorUtility.SetDirty(catalog);
-        return $"görevler: {created} oluşturuldu, {linked} seçeneğe bağlandı, {listed} göreve liste yeri açıldı, {old}";
+        return $"görevler: {created} oluşturuldu, {linked} seçeneğe bağlandı, {listed} göreve liste yeri açıldı, {old}" +
+               (missing > 0 ? $", {missing} boş görev referansı listeden çıktı" : "");
     }
 
     static int Placeholders<T>((string asset, string id, string name, string style)[] items, string sub, List<T> list, int order, ref int listed) where T : StartOptionSO
@@ -211,9 +215,106 @@ public static class StartSelectionInstaller
                 AssetDatabase.CreateAsset(so, path);
                 created++;
             }
-            if (!list.Contains(so)) { list.Add(so); listed++; }
+            if (so.comingSoon && !list.Contains(so)) { list.Add(so); listed++; }
         }
         return created;
+    }
+
+    // ------------------------------------------------------------------ etkiler (Bölüm 3.9.3)
+    // 30 Kasım 2026, kullanıcı: "henüz yok" kalkacak, yedisi de görevli kilitle gelecek. Değerler Bölüm 3.1 planındaki önizleme
+    // satırlarından (kullanıcının gördüğü kart yazıları); dengelenmiş değil, Play testinden sonra ayarlanır.
+    // Araç bir seçeneğe veriyi yalnız o seçenek hâlâ "henüz yok" iken bir kez yazar, sonra kutuyu kapatır: Inspector'da yapılan sonraki
+    // değişiklikler ezilmez. Kutusu kapalı seçenek her çalışmada oynanabilir listeye alınır ve henüz yok listesinden çıkar.
+    static StatModifier Mod(StatType stat, StatTarget target, ModifierOperation operation, float value, PlanterScope planters = PlanterScope.All) =>
+        new StatModifier { statType = stat, target = target, operation = operation, value = value, planters = planters };
+
+    static void OptionEffects(StartOptionSO o)
+    {
+        switch (o.id)
+        {
+            case "elektrikci":
+                o.startingUnlocks = new List<UnlockType> { UnlockType.TileBehavior_Electric };
+                o.startingGoldDelta = -20;
+                break;
+            case "fidelerin_ustasi":
+                o.modifiers = new List<StatModifier> { Mod(StatType.PlantSpawnRate, StatTarget.Planter, ModifierOperation.MorePercent, -.20f, PlanterScope.Size1x1 | PlanterScope.Size1x2) };
+                o.planterPrices = new List<StartOptionSO.PlanterPriceRule> { new() { planters = PlanterScope.Size2x3, multiplier = 1.5f } };
+                break;
+            case "kasif":
+                // 30 Kasım 2026 (kullanıcı): +2 tarla yerine ağaçtaki ilk tarla kademesi alınmış gelir ("bir level satın alınmış gibi").
+                o.startingNodes = KasifNodes();
+                o.planterPrices = new List<StartOptionSO.PlanterPriceRule> { new() { planters = PlanterScope.All, multiplier = 1.2f } };
+                break;
+            case "alim":
+                o.modifiers = new List<StatModifier> { Mod(StatType.XPGainMultiplier, StatTarget.Planter, ModifierOperation.MorePercent, .30f) };
+                o.harvestResourceMultiplier = .85f;
+                break;
+            case "gozu_kara":
+                o.trialChoiceBonus = 1;
+                o.trialTargetMultiplier = 1.2f;
+                break;
+            case "genis_orak":
+                o.modifiers = new List<StatModifier> { Mod(StatType.AreaRadius, StatTarget.Player, ModifierOperation.MorePercent, .20f) };
+                o.directDamageMultiplier = .8f;
+                break;
+            case "seri_orak":
+                o.modifiers = new List<StatModifier> { Mod(StatType.AttackSpeed, StatTarget.Player, ModifierOperation.MorePercent, -.20f) };
+                o.directDamageMultiplier = .8f;
+                break;
+        }
+    }
+
+    const string GridNodePath = "Assets/ScriptableObjects/Skill Tree Upgrades/FinalSkillTree/Grid Genişleme I.asset";
+
+    static List<StartOptionSO.SkillNodeLevel> KasifNodes()
+    {
+        var node = AssetDatabase.LoadAssetAtPath<SkillNodeSO>(GridNodePath);
+        if (node == null) throw new Exception("tarla düğümü yok: " + GridNodePath);
+        return new List<StartOptionSO.SkillNodeLevel> { new() { node = node, level = 1 } };
+    }
+
+    static string EnsureOptionEffects(StartCatalogSO catalog)
+    {
+        int written = 0, moved = 0;
+        written += Convert(SoonFarmers, "Farmers", catalog.farmers, catalog.comingSoonFarmers, ref moved);
+        written += Convert(SoonScythes, "Scythes", catalog.scythes, catalog.comingSoonScythes, ref moved);
+        return $"etkiler: {written} seçeneğe etki yazıldı (henüz yok kapandı), {moved} seçenek oynanabilir listeye taşındı" + MigrateKasif();
+    }
+
+    // Göç (30 Kasım 2026): ilk sürümde Kâşif'e "+2 tarla" modifier'ı yazılmıştı; tam o değer duruyorsa ağaç kademesine çevrilir.
+    // Elle değiştirilmiş veri (başka değer, ya da kademe zaten varsa) olduğu gibi kalır.
+    static string MigrateKasif()
+    {
+        var kasif = AssetDatabase.LoadAssetAtPath<FarmerSO>("Assets/ScriptableObjects/StartOptions/Farmers/Kasif.asset");
+        if (kasif == null || kasif.comingSoon || (kasif.startingNodes != null && kasif.startingNodes.Count > 0)) return "";
+        int old = kasif.modifiers.FindIndex(m => m.statType == StatType.GridUnlockSize && m.target == StatTarget.Grid &&
+                                                 m.operation == ModifierOperation.Flat && Mathf.Approximately(m.value, 2f));
+        if (old < 0) return "";
+        kasif.modifiers.RemoveAt(old);
+        kasif.startingNodes = KasifNodes();
+        EditorUtility.SetDirty(kasif);
+        return ", Kâşif +2 tarla yerine Tarla Genişlemesi I kademesine geçti";
+    }
+
+    static int Convert<T>((string asset, string id, string name, string style)[] items, string sub, List<T> playable, List<T> soon, ref int moved) where T : StartOptionSO
+    {
+        int written = 0;
+        foreach (var item in items)
+        {
+            var so = AssetDatabase.LoadAssetAtPath<T>($"Assets/ScriptableObjects/StartOptions/{sub}/{item.asset}.asset");
+            if (so == null) continue;
+            if (so.comingSoon)
+            {
+                OptionEffects(so);
+                so.comingSoon = false;
+                EditorUtility.SetDirty(so);
+                written++;
+            }
+            bool changed = soon.Remove(so);
+            if (!playable.Contains(so)) { playable.Add(so); changed = true; }
+            if (changed) moved++;
+        }
+        return written;
     }
 
     static string EnsureVignette()

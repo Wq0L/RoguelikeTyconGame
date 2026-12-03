@@ -18,8 +18,18 @@ MonoBehaviour:
   unlockQuest: {fileID: 11400000, guid: 340393030ccbc034ba0e01c0ca06ec0f, type: 2}
   sortOrder: 102
   icon: {fileID: 21300000, guid: 5912c7b53d9a32e4bb3c5d5c43022aa6, type: 3}
-  comingSoon: 1
+  comingSoon: 0
   modifiers: []
   directDamageMultiplier: 1
   harvestResourceMultiplier: 1
   harvestScoreMultiplier: 1
+  startingGoldDelta: 0
+  startingUnlocks: 
+  planterPrices:
+  - planters: 0
+    multiplier: 1.2
+  trialChoiceBonus: 0
+  trialTargetMultiplier: 1
+  startingNodes:
+  - node: {fileID: 11400000, guid: fbdd8846befc8adc2b0c929b0cfdf9c5, type: 2}
+    level: 1

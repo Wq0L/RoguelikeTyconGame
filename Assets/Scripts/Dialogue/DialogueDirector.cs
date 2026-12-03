@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,6 +18,8 @@ using UnityEngine.SceneManagement;
 // - Olay tabanlı: her karede kontrol yok; kutular kapalıyken güncelleme çalışmaz.
 // - Faz 2 tetikleri: round başında Sınama round'u ve "Adak dönemin son round'unda hâlâ dolmadı"; round sonu ekranında "Adak tuttu".
 //   Sınama öğretimi tarla önizlemesine (Tab) bağlı değildir; Sınama bilgisi soldaki Adak panelinde hep görünür.
+// - Açılış duyurusu (30 Kasım 2026): bir çiftçi / tırpan kalıcı olarak açılınca Eri küçük kutuda söyler, kutunun üstünde açılış kartı
+//   belirir (UnlockToastUI); kurallar aşağıda "açılış duyurusu" bölümünde.
 [DefaultExecutionOrder(1200)]
 public sealed class DialogueDirector : MonoBehaviour
 {
@@ -79,6 +82,11 @@ public sealed class DialogueDirector : MonoBehaviour
         SmallBox = DialogueBox.Create(transform, false, 59);
         BigBox.Finished += OnFinished;
         SmallBox.Finished += OnFinished;
+        farmerEntry = UnlockEntry("unlock.farmer", UnlockFarmerKey);
+        scytheEntry = UnlockEntry("unlock.scythe", UnlockScytheKey);
+        announceName = () => announcing != null ? announcing.DisplayName : "";
+        QuestTracker.OptionUnlocked += AnnounceUnlock;
+        EnsureToast();   // açılış kartı baştan bir kez kurulur: ilk açılış anında (round ortasında) nesne oluşmaz
         SceneManager.sceneLoaded += OnSceneLoaded;
         StartSelectionPanelUI.Opened += OnSelectionOpened;
         RoundPreviewUI.Opened += OnPreviewOpened;
@@ -93,6 +101,7 @@ public sealed class DialogueDirector : MonoBehaviour
         StartSelectionPanelUI.Opened -= OnSelectionOpened;
         RoundPreviewUI.Opened -= OnPreviewOpened;
         FieldEventDirector.Cued -= OnFieldCue;
+        QuestTracker.OptionUnlocked -= AnnounceUnlock;
         Unbind();
         GreenhouseMascot.Talking = false;
         Instance = null;
@@ -134,6 +143,7 @@ public sealed class DialogueDirector : MonoBehaviour
     private void OnRunStarted()
     {
         periodClosedRound = 0;
+        ClearAnnouncements();
         if (Suspended) return;
         DialogueProgress.RunStarted();
         setupPending = true;
@@ -157,8 +167,12 @@ public sealed class DialogueDirector : MonoBehaviour
     {
         GameStates previous = state;
         state = next;
-        // Kendi durumuna ait olmayan kutu kapanır (görüldü sayılır).
-        if (SmallBox.IsOpen && next != GameStates.Round) SmallBox.Close();
+        // Kendi durumuna ait olmayan kutu kapanır (görüldü sayılır). Açılış duyurusu daha okunmadan kesildiyse sonraki round'da yinelenir.
+        if (SmallBox.IsOpen && next != GameStates.Round)
+        {
+            if (announcing != null && (SmallBox.Typing || SmallBox.IdleSeconds < UnlockMinRead)) announceInterrupted = true;
+            SmallBox.Close();
+        }
         if (BigBox.IsOpen && next != bigState) BigBox.Close();
         if (Suspended) return;
         switch (next)
@@ -168,7 +182,9 @@ public sealed class DialogueDirector : MonoBehaviour
             case GameStates.Round: if (previous != GameStates.Round) RoundBegan(); break;
             case GameStates.RoundEnd: PeriodEnded(); break;
             case GameStates.CardSelection: Raise(DialogueTrigger.LevelUp); break;
+            case GameStates.MainMenu: ClearAnnouncements(); break;
             case GameStates.RunComplete:
+                ClearAnnouncements();   // run sonu ekranı bu run'ın açılışlarını kartla gösterir
                 outcome = RoundManager.Instance != null ? RoundManager.Instance.Outcome : RunOutcome.None;
                 DialogueProgress.RunFinished();
                 Raise(DialogueTrigger.RunEnded);
@@ -245,6 +261,7 @@ public sealed class DialogueDirector : MonoBehaviour
         if (rounds == null || !rounds.QuotaEnabled) return;
         if (rounds.IsBossRound(rounds.CurrentRound)) Raise(DialogueTrigger.BossRound);
         if (QuotaBehind(rounds)) Raise(DialogueTrigger.PeriodLastRound);
+        TryAnnounce();   // round dışında açılan seçenekler (kutu doluysa o bitince)
     }
 
     // Dönemin son round'u başlarken Adak'ın dolmamış olması (tek round'luk dönemde de geçerlidir).
@@ -310,6 +327,17 @@ public sealed class DialogueDirector : MonoBehaviour
             return;
         }
         if (!BigBox.IsOpen && !SmallBox.IsOpen) { Show(e); return; }
+        // Açılış duyurusu öğretime / hikâyeye / adlandırmaya yol verir (30 Kasım 2026, kullanıcı: "diyalog varken problem çıkmamalı"):
+        // o konuşmanın anı kaçmasın diye duyuru kapanır, konuşma hemen açılır; duyuru okunmadıysa sıranın başına döner ve konuşma
+        // bitince yeniden gelir. Round içi tepkiler (Reaction) duyuruyu kesmez, arkasında bekler.
+        if (announcing != null && SmallBox.IsOpen && queued == null && e.size == DialogueSize.Small && e.category != DialogueCategory.Reaction)
+        {
+            if (SmallBox.Typing || SmallBox.IdleSeconds < UnlockMinRead) announceInterrupted = true;
+            queued = e;
+            queuedTrigger = trigger;
+            SmallBox.Close();   // OnFinished: duyuru sıraya döner, bekleyen konuşma açılır
+            return;
+        }
         if (queued == null || Rank(e) > Rank(queued))
         {
             if (queued != null && queued.category == DialogueCategory.Story) DialogueProgress.DeferStory(queued.id);
@@ -337,6 +365,7 @@ public sealed class DialogueDirector : MonoBehaviour
 
     private void OnFinished()
     {
+        if (announcing != null) FinishAnnouncement();
         current = null;
         GreenhouseMascot.Talking = false;
 #if UNITY_EDITOR
@@ -352,8 +381,96 @@ public sealed class DialogueDirector : MonoBehaviour
             if (next.category == DialogueCategory.Story) DialogueProgress.DeferStory(next.id);
         }
         if (Suspended) return;
-        if (state == GameStates.Round) Raise(DialogueTrigger.RoundIdle);
+        if (state == GameStates.Round)
+        {
+            TryAnnounce();
+            if (announcing == null) Raise(DialogueTrigger.RoundIdle);
+        }
         else if (Calm(state)) { TryStory(); TryDeferredStory(); }
+    }
+
+    // ---- açılış duyurusu (30 Kasım 2026) ----
+    // Kullanıcı: "Oyun içinde görev açılınca Eri söyler: artık bunu yeni denemelerinde kullanabilirsin. Kartlar sıra sıra gelir; run
+    // sonunda da gösteririz." Kurallar:
+    // - Kaynak: QuestTracker.OptionUnlocked (seçenek kayda yazıldıktan sonra, seçenek başına bir kez).
+    // - Round içindeysek ve kutular boşsa hemen: küçük kutuda Eri'nin satırı (unlock.farmer.0 / unlock.scythe.0, {0} = seçeneğin adı)
+    //   ve kutunun üstünde açılış kartı. Kart konuşma bitince çıkar; sıradaki açılış ondan sonra kendi satırı ve kartıyla gelir.
+    // - Kutu doluysa (öğretim, hikâye, tepki) o bitince; bekleyen öğretim satırı duyurudan önce gelir, round içi tepkiler sonra.
+    // - Duyuru sürerken öğretim / hikâye / adlandırma gelirse duyuru ona yol verir (Offer): konuşma hemen açılır, okunmamış duyuru
+    //   konuşmadan sonra yinelenir. Tepkiler duyuruyu kesmez.
+    // - Büyük kutu (round dışı konuşmalar) ile çakışmaz: duyuru yalnız round içinde; kart round dışına çıkınca kapanır.
+    // - Round dışında açılan (yerleştirme, kart seçimi, dükkân, round sonu) bir sonraki round başında söylenir. Bir ekran duyuruyu
+    //   okunmadan keserse (kart seçimi açıldı) duyuru sıranın başına döner. Run bitince ve ana menüde sıra boşalır: run sonu ekranı bu
+    //   run'ın açılışlarını kartla gösterir. Yeni run başında da boşalır.
+    // - Diyalog kataloğuna ve "görüldü" kaydına bağlı değildir (her açılış bir kez olur). Lab oturumunda ve testlerde diyalog susarsa
+    //   duyuru da susar.
+    public const string UnlockFarmerKey = "unlock.farmer.0", UnlockScytheKey = "unlock.scythe.0";
+    // Bu kadar saniye okunmadan kesilen duyuru yinelenir.
+    public const float UnlockMinRead = 1.5f;
+    private readonly List<StartOptionSO> unlockQueue = new();
+    private StartOptionSO announcing;
+    private bool announceInterrupted;
+    private DialogueEntry farmerEntry, scytheEntry;
+    private Func<string> announceName;
+    private UnlockToastUI toast;
+
+    public StartOptionSO Announcing => announcing;
+    public IReadOnlyList<StartOptionSO> UnlockQueue => unlockQueue;
+    public UnlockToastUI Toast => toast;
+
+    private static DialogueEntry UnlockEntry(string id, string key) => new DialogueEntry
+    {
+        id = id, category = DialogueCategory.Reaction, trigger = DialogueTrigger.None, size = DialogueSize.Small,
+        frequency = DialogueFrequency.Repeat, lines = new[] { new DialogueLine { textKey = key } },
+    };
+
+    public void AnnounceUnlock(StartOptionSO option)
+    {
+        if (option == null || Suspended || option == announcing || unlockQueue.Contains(option)) return;
+        unlockQueue.Add(option);
+        TryAnnounce();
+    }
+
+    private void TryAnnounce()
+    {
+        if (announcing != null || unlockQueue.Count == 0 || Suspended || state != GameStates.Round || SmallBox.IsOpen || BigBox.IsOpen) return;
+        RoundManager rounds = RoundManager.Instance;
+        if (rounds == null || !rounds.IsRoundActive) return;
+        announcing = unlockQueue[0];
+        unlockQueue.RemoveAt(0);
+        announceInterrupted = false;
+        current = announcing is ScytheSO ? scytheEntry : farmerEntry;
+        GreenhouseMascot.Talking = true;
+        SmallBox.Show(current, announceName);
+        UnlockToastUI card = EnsureToast();
+        if (card != null) card.Show(announcing);
+    }
+
+    private void FinishAnnouncement()
+    {
+        if (toast != null) toast.Hide();
+        if (announceInterrupted) unlockQueue.Insert(0, announcing);
+        announcing = null;
+        announceInterrupted = false;
+    }
+
+    private void ClearAnnouncements()
+    {
+        unlockQueue.Clear();
+        announceInterrupted = false;
+        if (announcing == null && toast != null && (toast.IsShowing || toast.Exiting)) toast.HideNow();
+    }
+
+    // Kart prefab'ı (Tools > Comic UI > Açılış Kartı ile kurulur). Yoksa Eri yine söyler, kart çıkmaz. Awake'te bir kez kurulur.
+    private UnlockToastUI EnsureToast()
+    {
+        if (toast != null) return toast;
+        var prefab = Resources.Load<UnlockToastUI>(UnlockToastUI.ResourcePath);
+        if (prefab == null) return null;
+        toast = Instantiate(prefab, transform, false);
+        toast.name = prefab.name;
+        toast.HideNow();
+        return toast;
     }
 
     // Bekleyen konuşma hâlâ yerinde mi: tetiğin anı geçtiyse gösterilmez ("şimdi şu köke vur" olay bitince denmez).

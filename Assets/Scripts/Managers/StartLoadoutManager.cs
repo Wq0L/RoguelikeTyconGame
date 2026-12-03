@@ -9,6 +9,9 @@ using UnityEngine;
 // - Katsayılar tek noktada, bir kez: doğrudan vuruş (PlayerController), hasat kaynağı (SpecializationManager.ScaleHarvestResource
 //   uzmanlaşmayla tek oran), hasat skoru (HarvestScoreManager). Kaynak ve skorda kesirli kalan taşınır.
 // - Temizlik yolu tek: yeni run başı, ana menü, yok edilme (yeniden başlatma ve sahne değişimi).
+// - Run başı ve kurallar (30 Kasım 2026): başlangıç altını farkı (bir kez; aynı sahnede yeni run'da önceki fark geri alınır), başlangıç
+//   kilitleri, saksı fiyatı çarpanı (kapsamlı), Sınama ödülüne ek seçenek, Sınama hedefi çarpanı. Okuyanlar statik giriş üstünden okur;
+//   seçim yokken (menü, araçlar) hepsi nötrdür.
 [DisallowMultipleComponent]
 public sealed class StartLoadoutManager : MonoBehaviour
 {
@@ -28,12 +31,38 @@ public sealed class StartLoadoutManager : MonoBehaviour
     // Yalnız hasat skoru (HarvestScoreManager.AddScore) çağırır.
     public static int ScaleScore(int award) => Instance != null ? Instance.score.Apply(award, Instance.scoreMultiplier) : award;
 
+    public static int TrialChoiceBonus => Instance != null ? Instance.trialChoices : 0;
+    public static float TrialTargetMultiplier => Instance != null ? Instance.trialTarget : 1f;
+    public static bool GrantsUnlock(UnlockType type) => Instance != null && type != UnlockType.None && Instance.unlocks.Contains(type);
+
+    // Saksının fiyat çarpanı: seçimin kapsamı eşleşen bütün kuralları çarpılır (eşleşen yoksa 1). Dükkân sık okur: bellek ayırmaz.
+    public static float PriceMultiplier(PlanterSO planter)
+    {
+        if (Instance == null || planter == null) return 1f;
+        PlanterScope subject = PlanterScopes.Of(planter);
+        return Rules(Instance.Farmer, subject) * Rules(Instance.Scythe, subject);
+    }
+
+    private static float Rules(StartOptionSO option, PlanterScope subject)
+    {
+        if (option == null || option.planterPrices == null) return 1f;
+        float result = 1f;
+        for (int i = 0; i < option.planterPrices.Count; i++)
+        {
+            StartOptionSO.PlanterPriceRule rule = option.planterPrices[i];
+            if (rule.multiplier > 0f && PlanterScopes.Applies(rule.planters, subject)) result *= rule.multiplier;
+        }
+        return result;
+    }
+
     private RoundManager rounds;
     private GameManager game;
     private StatManager stats;
     private readonly List<StatModifier> owned = new();
     private readonly FractionalScale score = new();
-    private float direct = 1f, resource = 1f, scoreMultiplier = 1f;
+    private float direct = 1f, resource = 1f, scoreMultiplier = 1f, trialTarget = 1f;
+    private int trialChoices, goldApplied;
+    private readonly List<UnlockType> unlocks = new();
 
     private void Awake()
     {
@@ -105,8 +134,39 @@ public sealed class StartLoadoutManager : MonoBehaviour
             direct *= option.directDamageMultiplier;
             resource *= option.harvestResourceMultiplier;
             scoreMultiplier *= option.harvestScoreMultiplier;
+            trialTarget *= option.trialTargetMultiplier > 0f ? option.trialTargetMultiplier : 1f;
+            trialChoices += Mathf.Max(0, option.trialChoiceBonus);
+            goldApplied += option.startingGoldDelta;
+            if (option.startingUnlocks != null)
+                foreach (UnlockType unlock in option.startingUnlocks)
+                    if (unlock != UnlockType.None && !unlocks.Contains(unlock)) unlocks.Add(unlock);
         }
+        // Kilitler: RoundManager kilitleri sıfırlayıp denge setininkileri açtıktan sonra (OnRunStarted) açılır.
+        if (UnlockManager.Instance != null) foreach (UnlockType unlock in unlocks) UnlockManager.Instance.Unlock(unlock);
+        // Baştan alınmış ağaç kademeleri: RoundManager ağacı sıfırladıktan sonra (yeni run'da ResetTree ile kalkar).
+        SkillTreeManager tree = SkillTreeManager.Instance;
+        if (tree != null)
+            foreach (StartOptionSO option in new StartOptionSO[] { Farmer, Scythe })
+                if (option != null && option.startingNodes != null)
+                    foreach (StartOptionSO.SkillNodeLevel granted in option.startingNodes)
+                        tree.GrantLevel(granted.node, granted.level);
+        ApplyGold(goldApplied);
         Version++;
+    }
+
+    // Başlangıç altını farkı: eksi fark harcanır (eldeki altından fazlası değil), artı fark eklenir. Uygulanan miktar tutulur: aynı sahnede
+    // yeni run başlarsa (Clear) geri alınır, fark bir kez kalır.
+    private void ApplyGold(int delta)
+    {
+        ResourceManager bank = ResourceManager.Instance;
+        if (bank == null || delta == 0) { goldApplied = 0; return; }
+        if (delta > 0) bank.AddResource(ResourceType.Gold, delta);
+        else
+        {
+            int take = Mathf.Min(-delta, bank.GetResourceAmount(ResourceType.Gold));
+            if (take > 0) bank.SpendResource(ResourceType.Gold, take);
+            goldApplied = -take;
+        }
     }
 
     public void Clear()
@@ -118,7 +178,17 @@ public sealed class StartLoadoutManager : MonoBehaviour
                 if (Contains(stats.GlobalModifiers, modifier)) stats.RemoveGlobalModifier(modifier);
         owned.Clear();
         Unwatch();
-        direct = resource = scoreMultiplier = 1f;
+        direct = resource = scoreMultiplier = trialTarget = 1f;
+        trialChoices = 0;
+        // Bu sahnede uygulanmış altın farkı geri alınır (ana menüye dönüşte sahne zaten yenilenir).
+        ResourceManager bank = ResourceManager.Instance;
+        if (bank != null && goldApplied != 0)
+        {
+            if (goldApplied < 0) bank.AddResource(ResourceType.Gold, -goldApplied);
+            else bank.SpendResource(ResourceType.Gold, Mathf.Min(goldApplied, bank.GetResourceAmount(ResourceType.Gold)));
+        }
+        goldApplied = 0;
+        unlocks.Clear();
         score.Clear();
         Farmer = null;
         Scythe = null;

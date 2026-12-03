@@ -217,8 +217,12 @@ public static class RunEndScreenInstaller
 
         // Kalıcı açılış kartları (kullanıcı: "panele iliştirilmiş kart"): panelin alt kenarına iliştirili, krem içerik kartı; altın etiket
         // (ödül), sol üstte altın kare yuvada portre, yanında ad (Docs/UI-Dili.md: "seçilen ödül / item kutusu"). Açılış yoksa gizli;
-        // iki açılışta yan yana (yatay dizilim ortalar; konum kodla verilmez). Ana sıradan sonra ayrı vuruşla gelir (RunEndVignette).
+        // yan yana (yatay dizilim ortalar; konum kodla verilmez). Ana sıradan sonra ayrı vuruşla, sırayla gelir (RunEndVignette).
+        // 30 Kasım 2026: 4 kart yeri (bir run birden çok açılış getirebilir); 3–4 kartta satır panele sığacak kadar küçülür (RunCompleteUI).
         var unlocks = Rect("Unlocks", content, new Vector2(0f, -36f - panelHeight * .5f - 48f), new Vector2(panelWidth, 150f));   // kart üstü panele ~14 px biner, butona değmez
+        // Dayanak üst kenarda: 3–4 kartta satır küçülünce kartlar panelin alt kenarına iliştirili kalır.
+        unlocks.pivot = new Vector2(.5f, 1f);
+        unlocks.anchoredPosition += new Vector2(0f, 75f);
         var unlockLayout = unlocks.gameObject.AddComponent<HorizontalLayoutGroup>();
         unlockLayout.childAlignment = TextAnchor.MiddleCenter;
         unlockLayout.spacing = 40f;
@@ -226,10 +230,10 @@ public static class RunEndScreenInstaller
         unlockLayout.childForceExpandWidth = unlockLayout.childForceExpandHeight = false;
         var unlockCards = new List<(GameObject root, TMP_Text header, TMP_Text name, Image icon)>();
         var lates = new List<RectTransform>();
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 4; i++)
         {
             var card = Sliced("Unlock Card " + i, unlocks, Pack + "panel_cream.png", Vector2.zero, new Vector2(520f, 124f), CardCorners);
-            card.rectTransform.localRotation = Quaternion.Euler(0f, 0f, i == 0 ? -1.5f : 1.5f);
+            card.rectTransform.localRotation = Quaternion.Euler(0f, 0f, i % 2 == 0 ? -1.5f : 1.5f);
             var slot = Sliced("Slot", card.transform, Pack + "slot_gold.png", Vector2.zero, new Vector2(100f, 100f), 0f);
             var slotRect = slot.rectTransform;
             slotRect.anchorMin = slotRect.anchorMax = slotRect.pivot = new Vector2(0f, .5f);
@@ -291,6 +295,7 @@ public static class RunEndScreenInstaller
         Set(screenSo, "allMetNote", note.gameObject);
         Set(screenSo, "loadoutRow", loadoutRow.gameObject);
         Set(screenSo, "loadoutFarmerIcon", farmerIcon); Set(screenSo, "loadoutScytheIcon", scytheIcon);
+        Set(screenSo, "unlockRow", unlocks);
         SerializedProperty cards = screenSo.FindProperty("unlockCards");
         cards.arraySize = unlockCards.Count;
         for (int i = 0; i < unlockCards.Count; i++)

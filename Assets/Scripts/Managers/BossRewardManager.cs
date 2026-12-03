@@ -237,7 +237,7 @@ public sealed class BossRewardManager : MonoBehaviour, IRoundChoice
         SegmentEventDirector events = SegmentEventDirector.Instance;
         int seed = events != null ? events.RunSeed : 0;
         var rng = new System.Random(SegmentEventDirector.Mix(seed, segment, 0x52574452)); // 'RWDR'
-        int slots = Mathf.Max(1, pool.choices);
+        int slots = OfferSlots(pool);
         BossRewardSO featured = null;
         if (breakthroughs.Count > 0)
         {
@@ -256,6 +256,13 @@ public sealed class BossRewardManager : MonoBehaviour, IRoundChoice
         if (featured != null) offer.Insert(rng.Next(offer.Count + 1), featured);
     }
 
+    // Teklifteki kart sayısı: havuzun seçenek sayısı + run başı seçimin ek seçeneği (Bölüm 3.9.3, Gözü Kara). En çok MaxOfferCards
+    // (panel 4 kartı ekrana sığdırır). Ek seçenek teklif dizisinin sonuna bir çekiliş ekler: normal teklifin kartları aynı tohumla yine
+    // teklifte olur (öne çıkan kartın yeri değişebilir).
+    public const int MaxOfferCards = 4;
+    public static int OfferSlots(BossRewardPoolSO pool) =>
+        Mathf.Min(MaxOfferCards, Mathf.Max(1, pool != null ? pool.choices : 1) + StartLoadoutManager.TrialChoiceBonus);
+
     // Aşamalı teklif (Bölüm 3.7.3). Adaylar: boss round'unun aşaması ve daha önce açılmış aşamalardaki uygun ödüller (tekrarsız).
     // 1) Mevcut aşamada uygun aday varsa biri ödülün kendi ağırlığıyla seçilir ve bir slot ona ayrılır.
     // 2) Kalan slotlar, kalan bütün adaylardan ağırlık × aşama uzaklığı çarpanı ile dolar (mevcut ×1, bir önceki, iki önceki …).
@@ -272,7 +279,7 @@ public sealed class BossRewardManager : MonoBehaviour, IRoundChoice
         SegmentEventDirector events = SegmentEventDirector.Instance;
         int seed = events != null ? events.RunSeed : 0;
         var rng = new System.Random(SegmentEventDirector.Mix(seed, segment, 0x52574452)); // 'RWDR'
-        int slots = Mathf.Max(1, pool.choices);
+        int slots = OfferSlots(pool);
         var weights = new List<double>();
         BossRewardSO featured = null;
         if (pool.reserveCurrentStageSlot)

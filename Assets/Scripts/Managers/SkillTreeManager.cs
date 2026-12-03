@@ -103,8 +103,10 @@ public class SkillTreeManager : MonoBehaviour
 
     // Düğümün açtığı kilidi profil run başında açık veriyor: erişim satın almayla gelmedi. Düğümün seviyesi artmaz, kayıt oluşmaz.
     // Stat veren kademeleri varsa onlar yine normal satılır; arayüz erişimi ayrıca "Başlangıçtan açık" diye gösterir.
+    // Bölüm 3.9.3: run başı seçimin açtığı kilit (Elektrikçi: elektrik kartları) da aynı kurala girer.
     public static bool HasStartingAccess(SkillNodeSO node) =>
-        node != null && node.unlockType != UnlockType.None && RunBalanceSO.IsStartingUnlock(node.unlockType);
+        node != null && node.unlockType != UnlockType.None &&
+        (RunBalanceSO.IsStartingUnlock(node.unlockType) || StartLoadoutManager.GrantsUnlock(node.unlockType));
 
     // Kilidi profil başlangıçta açık verdiği için satılmayan düğüm (stat etkisi olmayan, yalnız kilit açan düğüm).
     public static bool IsGrantedByProfile(SkillNodeSO node)
@@ -166,6 +168,30 @@ public class SkillTreeManager : MonoBehaviour
         StatManager.Instance.AddGlobalModifiers(node.tiers[newLevel - 1].effects);
         if (node.unlockType != UnlockType.None && newLevel == node.tiers.Count)
             UnlockManager.Instance.Unlock(node.unlockType);
+    }
+
+    // Run başı seçimin verdiği kademe (30 Kasım 2026, Kâşif: Tarla Genişlemesi I, kullanıcı: "bir level satın alınmış gibi"). Satın alma
+    // ile aynı yol (ApplyLevel): etkiler uygulanır, düğümün yeri açılır, komşuları görünür; bedel ödenmez. Ağaçta o seviyede görünür,
+    // sonraki kademe normal satılır. Yalnız yukarı çıkarır; yeni run'da ResetTree ile kalkar. Düğüm bu run'ın ağacında yoksa verilmez.
+    public bool GrantLevel(SkillNodeSO node, int level)
+    {
+        node = InTree(node);
+        if (node == null || node.tiers == null || node.tiers.Count == 0 || level <= 0 || StatManager.Instance == null) return false;
+        level = Mathf.Min(level, node.tiers.Count);
+        if (GetCurrentLevel(node) >= level || DemoSceneSettings.Blocks(node)) return false;
+        ApplyLevel(node, level);
+        OnTreeChanged?.Invoke();
+        return true;
+    }
+
+    // Ortak ağaçtaki düğüm → bu run'ın ağacındaki düğüm (denge seti aynı yuvaya kendi kopyasını koyar). Ağaçta yoksa null.
+    public SkillNodeSO InTree(SkillNodeSO node)
+    {
+        if (node == null || allNodes == null) return null;
+        if (allNodes.Contains(node)) return node;
+        RunBalanceSO balance = RunBalanceSO.Active;
+        SkillNodeSO mapped = balance != null && balance.skillTree != null ? balance.skillTree.NodeFor(node) : null;
+        return mapped != null && allNodes.Contains(mapped) ? mapped : null;
     }
 
     public bool IsPositionUnlocked(Vector2Int position) => unlockedPositions.Contains(position);

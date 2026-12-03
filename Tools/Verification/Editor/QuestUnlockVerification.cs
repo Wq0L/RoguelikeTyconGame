@@ -120,19 +120,23 @@ public static class QuestUnlockVerification
         catch (Exception e) { Check(false, "adım " + phase + " hata verdi", e.ToString()); Finish(); }
     }
 
-    // HENÜZ YOK seçeneklerin görevleri sayılmaz; oynanabilir üç seçeneğin görevi sayılır.
+    // 30 Kasım 2026 (Bölüm 3.9.3): yedi yeni seçenek de oyunda, bütün görevler sayılır. Kural (HENÜZ YOK seçeneğin görevi sayılmaz)
+    // bir seçenek bu oturumda (bellekte) geçici olarak HENÜZ YOK işaretlenerek sınanır; sonda geri alınır.
     static void Exclusion()
     {
         Check(Tracker != null && MetaSave.EditorSessionMemoryOnly, "oturum: QuestTracker var, kayıt yalnız bellekte");
         ResetRun();
-        var active = Active.Select(q => q.id).OrderBy(x => x).ToList();
-        Check(active.SequenceEqual(new[] { "direct_total_2000", "harvest_total_1000", "legendary_total_150" }),
-            "sayılan görevler yalnız oynanabilir seçeneklerin (Tüccar, Dar Kesim, Seçici); HENÜZ YOK olanlarınki sayılmaz", string.Join(", ", active));
-        // Sayaç sınaması için HENÜZ YOK seçenekleri bu oturumda (bellekte) oynanabilir sayılır; sonda geri alınır.
-        foreach (FarmerSO f in Catalog.comingSoonFarmers.ToList()) { moved.Add((f, f.comingSoon)); f.comingSoon = false; Catalog.farmers.Add(f); }
-        foreach (ScytheSO s in Catalog.comingSoonScythes.ToList()) { moved.Add((s, s.comingSoon)); s.comingSoon = false; Catalog.scythes.Add(s); }
+        Check(Active.Count == StartSelectionInstaller.Quests.Length && Catalog.comingSoonFarmers.Count == 0 && Catalog.comingSoonScythes.Count == 0,
+            $"yedi yeni seçenek de oyunda: bütün görevler sayılır ({Active.Count})", string.Join(", ", Active.Select(q => q.id)));
+        var elektrikci = Catalog.farmers.First(o => o.id == "elektrikci");
+        moved.Add((elektrikci, elektrikci.comingSoon));
+        elektrikci.comingSoon = true;
         ResetRun();
-        Check(Active.Count == StartSelectionInstaller.Quests.Length, $"seçenekler oyuna girince görevleri de sayılır ({Active.Count})");
+        var skipped = Active.Select(q => q.id).ToList();
+        elektrikci.comingSoon = false;
+        ResetRun();
+        Check(!skipped.Contains("electric_total_600") && skipped.Count == StartSelectionInstaller.Quests.Length - 1 && Active.Count == StartSelectionInstaller.Quests.Length,
+            "HENÜZ YOK işaretli seçeneğin görevi sayılmaz (Elektrikçi geçici işaretlendi); işaret kalkınca yine sayılır", $"{skipped.Count} → {Active.Count}");
     }
 
     static PlantSO Plant(PlantRarity rarity) => AssetDatabase.FindAssets("t:PlantSO").Select(g => AssetDatabase.LoadAssetAtPath<PlantSO>(AssetDatabase.GUIDToAssetPath(g)))
@@ -278,12 +282,7 @@ public static class QuestUnlockVerification
 
     static void Restore()
     {
-        foreach (var (option, soon) in moved)
-        {
-            option.comingSoon = soon;
-            if (option is FarmerSO f) Catalog.farmers.Remove(f);
-            if (option is ScytheSO s) Catalog.scythes.Remove(s);
-        }
+        foreach (var (option, soon) in moved) option.comingSoon = soon;
         moved.Clear();
     }
 
