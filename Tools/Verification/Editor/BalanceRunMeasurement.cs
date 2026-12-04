@@ -58,6 +58,10 @@ public static class BalanceRunMeasurement
         // Bölüm 3.7.8 ikinci nişan politikası (RunConfig.Aim = "davranis"): bitkinin nişan değeri, saksısının davranış şansıyla büyür
         // (değer × (1 + 2 × min(1, patlama + elektrik + kasırga + bumerang şansı))). Bot politikasıdır; insan davranışı değildir.
         public bool BehaviorAim;
+        // Erken Tempo V1 imleç politikaları (RunConfig.Aim): null = eski nişan (her vuruşta en iyi noktaya ışınlanır);
+        // "sabit" = round başında en çok üretim noktasını kapsayan yere konur ve kıpırdamaz; "gezen" = sınırlı hızla en yakın canlı
+        // bitkiye gider. İkisinde de vuruş imlecin o anki yerinde ve zamanlayıcıyla atılır (oyundaki gibi boş savuruş da sayılır).
+        public string AimMode;
         public bool Early(int round) => EarlyOnlyUntil <= 0 || round <= EarlyOnlyUntil;
         public float Bias_(Cat c, int round) => Early(round) && Bias.TryGetValue(c, out float b) ? b : 0f;
     }
@@ -222,6 +226,14 @@ public static class BalanceRunMeasurement
         public float[] ChainChance, ChainDamage;   // zincir çarpanı adayı (ek nesil 1, 2). Yalnız bu run; havuz ve ödül kopyalanır
         // Zincir laboratuvarı: B kolları (ad, şans, hasar). Boş: tek B kolu, ödül asset'inin kendi değerleri.
         public (string name, float[] chance, float[] damage)[] LabChain;
+        // Erken Tempo V1 (Aralık 2026). Variant: "B" = kol 1 + 2 (ilk level ve bereket anı güncel profildeki gibi, ritim kapalı),
+        // "C" = B + kol 3 + 5 (ritim kapalı), "D" = C + kol 4 (ritim açık). null: profil olduğu gibi. Yalnız profil kopyasında.
+        public string Variant;
+        // Aday denemesi (yalnız bu run; asset'ler değişmez): round başına (üretim hızı, hasat değeri) — 0. eleman R1. Boş: profilin verisi.
+        public (float spawn, float value)[] Support;
+        public float[] Durations;      // round süresi tablosu adayı (fromRound, saniye, fromRound, saniye, …)
+        public int StartGold = -1;     // ≥0: başlangıç altını adayı
+        public int Bounty = -1;        // ≥0: bereket anı round'u adayı (0: kapalı)
     }
     // Bölüm 3.7.8 zincir laboratuvarının B kolları (izinli aralığın uçları ve ayrı ayrı şans / hasar).
     static readonly (string, float[], float[])[] ChainArms =
@@ -270,7 +282,8 @@ public static class BalanceRunMeasurement
                  bool noBreak = false, int choices = 0, int[] lab = null, string labReward = null, int synergy = 0, bool decline = false, string declineId = null, int firstSeed = 100,
                  double wallLimit = 0, string xp = null, float tail = -1f, int additive = -1,
                  string aim = null, bool noTargets = false, float[] hp = null, long[] quota = null, long[] bossTargets = null,
-                 float[] chainChance = null, float[] chainDamage = null, (string, float[], float[])[] labChain = null)
+                 float[] chainChance = null, float[] chainDamage = null, (string, float[], float[])[] labChain = null,
+                 string variant = null, (float, float)[] support = null, float[] durations = null, int startGold = -1, int bounty = -1)
         {
             for (int s = 0; s < seeds; s++)
                 list.Add(new RunConfig { Profile = profile, Farmer = farmer, Scythe = scythe, PolicyName = policy, Seed = firstSeed + s, MaxRound = maxRound, Label = label, FirstBuys = first, NoPurchases = none,
@@ -278,7 +291,8 @@ public static class BalanceRunMeasurement
                                          NoBreakthroughs = noBreak, ChoicesPerLevel = choices, LabRounds = lab, LabReward = labReward, LabSynergyRound = synergy, DeclineBreakthroughs = decline, DeclineId = declineId,
                                          WallLimitSec = wallLimit, XpArm = xp, TailGrowth = tail, AdditiveXp = additive,
                                          Aim = aim, NoTargets = noTargets, Hp = hp, Quota = quota, Boss = bossTargets,
-                                         ChainChance = chainChance, ChainDamage = chainDamage, LabChain = labChain });
+                                         ChainChance = chainChance, ChainDamage = chainDamage, LabChain = labChain,
+                                         Variant = variant, Support = support, Durations = durations, StartGold = startGold, Bounty = bounty });
         }
         const string A8 = "Run50_AlphaDengeV1";
         switch (set)
@@ -399,10 +413,100 @@ public static class BalanceRunMeasurement
                 Add("Elektrik yolu", "secici_yetistirici", "dar_kesim", 2, 30, "Run50_GecOyunV1", "stat A/B", declineId: "zincir_hasat", noTargets: true, wallLimit: 900);
                 Add("Davranış yönü", "bahcivan", "dar_kesim", 2, 30, "Run50_GecOyunV1", "stat A/B", xp: "vadesinde", noTargets: true, wallLimit: 900);
                 break;
+            // ---------------- Erken Tempo V1 (Aralık 2026) ----------------
+            // Araç denemesi: yeni imleç politikaları ve erken tempo verisi (kısa).
+            case "erkenSmoke":
+                Add("Hasar-alan", "bahcivan", "standart", 1, 3, G1, "smoke A", xp: "vadesinde");
+                Add("Hasar-alan", "bahcivan", "standart", 1, 3, G1, "smoke A sabit", xp: "vadesinde", aim: "sabit");
+                Add("Hasar-alan", "bahcivan", "standart", 1, 3, G1, "smoke A gezen", xp: "vadesinde", aim: "gezen");
+                Add("Hasar-alan", "bahcivan", "standart", 1, 3, G1, "smoke aday", xp: "vadesinde", durations: EarlyDurations, support: Candidate(2.2f, 1f), hp: HpEarly, bounty: 2);
+                break;
+            // Bugünkü profilde imleç: her vuruşta en iyi noktaya ışınlanan bot (üst sınır), round boyunca sabit imleç, gezen imleç.
+            case "erkenImlecA":
+                Four(G1, "A · kalabalik", 10);
+                Four(G1, "A · sabit", 10, aim: "sabit");
+                Four(G1, "A · gezen", 10, aim: "gezen");
+                break;
+            // Kol 1 yol seçimi (R1–R8; hasat değeri ×1: yalnız hasat sayısı ve hızı karşılaştırılır). İlk üç satır bugünkü profilde imleç.
+            case "erkenKesif":
+                Four(G1, "A · kalabalik", 8);
+                Four(G1, "A · sabit", 8, aim: "sabit");
+                Four(G1, "A · gezen", 8, aim: "gezen");
+                Four(G1, "K0 süre", 8, durations: EarlyDurations);
+                Four(G1, "K1 üretim x2.5", 8, durations: EarlyDurations, support: Candidate(2.5f, 1f));
+                Four(G1, "K2 üretim x3", 8, durations: EarlyDurations, support: Candidate(3f, 1f));
+                Four(G1, "K3 üretim x1.6 + can", 8, durations: EarlyDurations, support: Candidate(1.6f, 1f), hp: HpEarly);
+                Four(G1, "K4 üretim x2.2 + can", 8, durations: EarlyDurations, support: Candidate(2.2f, 1f), hp: HpEarly);
+                Four(G1, "K5 üretim x3 + can", 8, durations: EarlyDurations, support: Candidate(3f, 1f), hp: HpEarly);
+                break;
+            // Hasat değeri kalibrasyonu: taban ve B (kol 1 + 2), aynı sekiz run, R10.
+            case "erkenKalibre":
+                Eight(G1, "A", 10);
+                Eight(E1, "B", 10, variant: "B");
+                break;
+            // Nötrlük: k39taban'ın ilk iki run'ı (aynı etiket ve koşul), R12. 30 Kasım çıktısıyla compare.py ile karşılaştırılır.
+            case "erkenNotr":
+                Add("Hasar-alan", "bahcivan", "standart", 2, 12, G1, "stat A/B", xp: "vadesinde", noTargets: true, wallLimit: 900);
+                break;
+            // Varyantlar, erken oyun (R1–R15), aynı sekiz run, gerçek hedeflerle.
+            case "erkenKisa":
+                Eight(G1, "A", 15);
+                Eight(E1, "B", 15, variant: "B");
+                Eight(E1, "C", 15, variant: "C");
+                Eight(E1, "D", 15, variant: "D");
+                break;
+            // İmleç: en iyi varyantta (C) sabit ve gezen imleç (ışınlanan bot erkenKisa'da).
+            case "erkenImlec":
+                Eight(E1, "C · sabit", 10, variant: "C", aim: "sabit");
+                Eight(E1, "C · gezen", 10, variant: "C", aim: "gezen");
+                Eight(G1, "A · sabit", 10, aim: "sabit");
+                Eight(G1, "A · gezen", 10, aim: "gezen");
+                break;
+            // Tam run (R50, gerçek hedefler): R25 / R50 hasat hızı ve kazanma oranı.
+            case "erkenUzunA": Eight(G1, "A", 50, wall: 3600); break;
+            case "erkenUzunC": Eight(E1, "C", 50, variant: "C", wall: 3600); break;
+            case "erkenUzunD": Eight(E1, "D", 50, variant: "D", wall: 3600); break;
             default: throw new Exception("unknown run set " + set);
         }
         return list;
+
+        // Dört yön × iki seed (100, 101): her varyant aynı sekiz run.
+        void Eight(string profile, string label, int maxRound, string variant = null, string aim = null, (float, float)[] support = null, float[] hp = null,
+                   float[] durations = null, int startGold = -1, int bounty = -1, bool noTargets = false, double wall = 1800)
+        {
+            Add("Hasar-alan", "bahcivan", "standart", 2, maxRound, profile, label, xp: "vadesinde", wallLimit: wall, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+            Add("Davranış yönü", "bahcivan", "standart", 2, maxRound, profile, label, xp: "vadesinde", wallLimit: wall, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+            Add("Patlama yolu", "bahcivan", "standart", 2, maxRound, profile, label, declineId: "zincir_hasat", wallLimit: wall, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+            Add("Elektrik yolu", "bahcivan", "standart", 2, maxRound, profile, label, declineId: "zincir_hasat", wallLimit: wall, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+        }
+
+        // Dört yön × iki seed (bahçıvan + standart tırpan), gerçek hedeflerle.
+        void Four(string profile, string label, int maxRound, string variant = null, string aim = null, (float, float)[] support = null, float[] hp = null,
+                  float[] durations = null, int startGold = -1, int bounty = -1, bool noTargets = false)
+        {
+            Add("Hasar-alan", "bahcivan", "standart", 1, maxRound, profile, label, xp: "vadesinde", wallLimit: 1800, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+            Add("Davranış yönü", "bahcivan", "standart", 1, maxRound, profile, label, xp: "vadesinde", wallLimit: 1800, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty, firstSeed: 101);
+            Add("Patlama yolu", "bahcivan", "standart", 1, maxRound, profile, label, declineId: "zincir_hasat", wallLimit: 1800, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty);
+            Add("Elektrik yolu", "bahcivan", "standart", 1, maxRound, profile, label, declineId: "zincir_hasat", wallLimit: 1800, noTargets: noTargets, aim: aim, hp: hp,
+                variant: variant, support: support, durations: durations, startGold: startGold, bounty: bounty, firstSeed: 101);
+        }
     }
+
+    // Erken Tempo V1 aday verileri (yalnız ölçüm; profil verisi Tools/Balance/ErkenTempoV1'de).
+    const string G1 = "Run50_GecOyunV1", E1 = "Run50_ErkenTempoV1";
+    static readonly float[] EarlyDurations = { 1, 30, 2, 35, 3, 40, 4, 45, 6, 55, 11, 65 };
+    // Erken can eğrisi adayı: R1–R10 çapaları (R1–R3'te bitki çoğunlukla tek vuruşta ölür), R10'dan sonrası güncel profille aynı.
+    static readonly float[] HpEarly = { 1, 9, 2, 10, 3, 12, 4, 14, 5, 17, 6, 20, 7, 23, 8, 26, 9, 28, 10, 31, 15, 44, 20, 67, 25, 99, 30, 146, 35, 212, 40, 306, 45, 440, 50, 627 };
+    // R1'de 'peak' kat hızlı üretim, R10'da ×1'e doğrusal azalır; hasat değeri sabit.
+    static (float, float)[] Candidate(float peak, float value) =>
+        Enumerable.Range(0, 10).Select(i => (1f + (peak - 1f) * (9 - i) / 9f, value)).ToArray();
 
     // ---------------------------------------------------------------- batch girişleri
     public static void RunK378Smoke() => Begin("k378smoke");
@@ -418,6 +522,17 @@ public static class BalanceRunMeasurement
     public static void RunK378SonAcilis() => Begin("k378sonAcilis");
     public static void RunK378Stres() => Begin("k378stres");
     public static void RunK39Taban() => Begin("k39taban");
+    // Erken Tempo V1
+    public static void RunErkenSmoke() => Begin("erkenSmoke");
+    public static void RunErkenImlecA() => Begin("erkenImlecA");
+    public static void RunErkenKesif() => Begin("erkenKesif");
+    public static void RunErkenKalibre() => Begin("erkenKalibre");
+    public static void RunErkenNotr() => Begin("erkenNotr");
+    public static void RunErkenKisa() => Begin("erkenKisa");
+    public static void RunErkenImlec() => Begin("erkenImlec");
+    public static void RunErkenUzunA() => Begin("erkenUzunA");
+    public static void RunErkenUzunC() => Begin("erkenUzunC");
+    public static void RunErkenUzunD() => Begin("erkenUzunD");
 
     static BalanceRunMeasurement() { EditorApplication.update += Tick; }
 
@@ -826,6 +941,7 @@ public static class BalanceRunMeasurement
         if (config.RewardOrder != null) { policy.RewardOrder = config.RewardOrder.Concat(policy.RewardOrder.Where(r => !config.RewardOrder.Contains(r))).ToArray(); policy.FixedRewardOrder = true; }
         ApplyXpArm(policy, config);
         if (config.Aim == "davranis") policy.BehaviorAim = true;
+        else if (config.Aim == "sabit" || config.Aim == "gezen") policy.AimMode = config.Aim;
         else if (config.Aim != null) throw new Exception("unknown aim policy " + config.Aim);
         var source = AssetDatabase.LoadAssetAtPath<RunProfileSO>(ProfileFolder + config.Profile + ".asset");
         if (source == null) throw new Exception("profile not found: " + config.Profile);
@@ -919,6 +1035,43 @@ public static class BalanceRunMeasurement
                 }
             if (!done) throw new Exception("chain override: no chain reward in the pool of " + c.Profile);
         }
+        // Erken Tempo V1: varyant ve aday denemeleri (yalnız bu run; profil, denge seti ve erken tempo verisi kopyalanır).
+        if (c.Variant != null || c.Support != null || c.Bounty >= 0)
+        {
+            if (profile.balance == null) throw new Exception("early tempo override needs a profile balance set: " + c.Profile);
+            profile.balance = Object.Instantiate(profile.balance);
+            if (profile.balance.earlyTempo == null)
+            {
+                if (c.Variant != null) throw new Exception("variant " + c.Variant + " needs a profile with early tempo data: " + c.Profile);
+                profile.balance.earlyTempo = ScriptableObject.CreateInstance<EarlyTempoSO>();
+            }
+            else profile.balance.earlyTempo = Object.Instantiate(profile.balance.earlyTempo);
+            var tempo = profile.balance.earlyTempo;
+            switch (c.Variant)
+            {
+                case null: break;
+                case "B":
+                    // Kol 3 ve 5 yok: ilk level maliyeti ve bereket anı güncel profildeki gibi; ritim kapalı.
+                    profile.balance.progression = AssetDatabase.LoadAssetAtPath<RunProfileSO>(ProfileFolder + "Run50_GecOyunV1.asset").balance.progression;
+                    tempo.bountyRound = 0; tempo.rhythm = false; break;
+                case "C": tempo.rhythm = false; break;
+                case "D": tempo.rhythm = true; break;
+                default: throw new Exception("unknown early tempo variant " + c.Variant);
+            }
+            if (c.Support != null)
+                tempo.rounds = c.Support.Select((x, i) => new EarlyTempoSO.RoundSupport { round = i + 1, spawnSpeed = x.spawn, harvestValue = x.value }).ToList();
+            if (c.Bounty >= 0) tempo.bountyRound = c.Bounty;
+            string error = tempo.Validate();
+            if (error != null) throw new Exception("early tempo override invalid: " + error);
+        }
+        if (c.Durations != null)
+        {
+            if (c.Durations.Length < 2 || c.Durations.Length % 2 != 0) throw new Exception("durations override needs (fromRound, seconds) pairs");
+            profile.roundDurations = Enumerable.Range(0, c.Durations.Length / 2).Select(i => new RoundDurationBand { fromRound = Mathf.RoundToInt(c.Durations[2 * i]), seconds = c.Durations[2 * i + 1] }).ToList();
+            string error = RoundDurations.Validate(profile);
+            if (error != null) throw new Exception("durations override invalid: " + error);
+        }
+        if (c.StartGold >= 0) profile.startingGold = c.StartGold;
     }
 
     static void PrepareScene()
@@ -999,6 +1152,7 @@ public static class BalanceRunMeasurement
 
     static void DoShop()
     {
+        if (ShopRound >= 1 && bot.FirstAffordSec < 0 && AnythingAffordable()) bot.FirstAffordSec = RunBot.ActiveSeconds;
         if (policy.NoPurchases) return;
         if (State != GameStates.Shop) GameManager.Instance.OpenShop();
         bool planterOnly = policy.FirstBuys != null && policy.FirstBuys.Length == 1 && policy.FirstBuys[0] == "-";
@@ -1019,12 +1173,29 @@ public static class BalanceRunMeasurement
         if (State != GameStates.Shop) throw new Exception("shop left in state " + State);
     }
 
+    // Dükkânda kaynağın yettiği bir saksı (yeri olsun olmasın) ya da ağaç kademesi var mı (Erken Tempo V1: ilk alım ne zaman mümkün).
+    static bool AnythingAffordable()
+    {
+        foreach (var planter in Planters)
+            if (planter.IsUnlocked && planter.prefab != null && Bank.CanAfford(planter.PriceType, planter.Price)) return true;
+        var tree = SkillTreeManager.Instance;
+        foreach (var n in tree.AllNodes)
+        {
+            if (n == null || tree.IsMaxLevel(n) || tree.IsDisabledByProfile(n)) continue;
+            int lv = tree.GetCurrentLevel(n);
+            if (lv == 0 && !tree.MeetsPrerequisites(n)) continue;
+            if (Bank.CanAfford(n.tiers[lv].costType, n.tiers[lv].cost)) return true;
+        }
+        return false;
+    }
+
     static void Buy(SkillNodeSO node)
     {
         int level = SkillTreeManager.Instance.GetCurrentLevel(node);
         var tier = node.tiers[level];
         if (!SkillTreeManager.Instance.TryUpgrade(node)) throw new Exception("upgrade failed: " + node.name);
         bot.TiersBought++;
+        if (ShopRound >= 1) bot.NoteBuy(false);
         nodeCsv.AppendLine($"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{ShopRound},{node.name},{level + 1},{tier.cost},{tier.costType},{Category(node)}");
         if (Category(node) == Cat.Xp) bot.XpSpent += tier.cost;
     }
@@ -1166,6 +1337,7 @@ public static class BalanceRunMeasurement
                 foreach (var brain in spot.Sell) brain.RemoveSelf();
                 Place(planter, spot);
                 budget[type] -= price; bought = true; bot.PlantersBought++;
+                if (ShopRound >= 1) bot.NoteBuy(true);
                 break;
             }
             if (!bought) break;
@@ -1247,6 +1419,7 @@ public static class BalanceRunMeasurement
             if (policy.WantBehavior == type && bot.FirstOwn == 0) bot.FirstOwn = RM.CurrentRound;
         }
         bot.NoteCardScreen(cardUI);
+        bot.NoteCard();
         Call(cardUI, "OnCardSelected", pick);
     }
 
@@ -1309,15 +1482,44 @@ public static class BalanceRunMeasurement
             "activeGame,activeReal,plantWait,waitDirect,waitBehavior,waitChain1,waitChain2,waitEcho," +
             "behaviorHits,chainHits,chainHitsNew,chainKills1,chainKills2,chainKillHp,behaviorKillHp," +
             "chAttempts1,chAttempts2,chTriggers1,chTriggers2,chFired1,chFired2,chRejRepeat,chRejGeneration,chRejBudget,chRejInvalid,chRejRoundEnd,chRejExcluded," +
-            "chPoolWaitJobs,chPoolWaitFrames,chDelayFrames,ghostKills,ghostResolved,ghostReached,ghostLethal,frameMsAvg,frameMsP95,frameMsMax,botMsAvg,gc0,aim";
+            "chPoolWaitJobs,chPoolWaitFrames,chDelayFrames,ghostKills,ghostResolved,ghostReached,ghostLethal,frameMsAvg,frameMsP95,frameMsMax,botMsAvg,gc0,aim," +
+            // Erken Tempo V1 (sona eklendi). cursorTravel: imlecin bu round'da yürüdüğü yol (hücre; yalnız "gezen"). bountySprouts: bereket
+            // anında filizlenen bitki. spawnSpeed / harvestValue: bu round'un erken tempo desteği (yoksa 1). statInterval: saldırı aralığı
+            // stat'ı (interval sütunu ritim eğrisinden sonraki gerçek aralıktır).
+            "cursorTravel,bountySprouts,spawnSpeed,harvestValue,statInterval";
         public const string FinalHeader = "run,profile,policy,farmer,scythe,seed,label,outcome,round,score,level,levels,choices,cardsTaken,cardTiles,cardUpgrades,cardBase,cardXpBase,cardWater," +
             "firstBehavior,firstEffective,firstTrigger,firstUpgrade,firstBase,xpSpent,xpGlobal,xpCardGroup,levelCost,storedXp,levelHalted,saturated,invalidNumbers," +
             "maxRoundChoices,maxRoundChoicesRound,maxWaitFrames,totalWaitFrames,remainingShownOk,tailGrowth," +
             // Bölüm 3.7.8: run süre sayaçları (RunClock). clockActive*: tekrarlanabilir. Diğerleri botun menüde geçirdiği kare
             // sayısına bağlıdır (insan süresi DEĞİLDİR, makineye göre değişir): yalnız sayaçların ayrıldığını gösterir.
-            "clockActiveGame,clockActiveReal,roundsTimed,clockLevelWork,clockCards,clockRoundChoice,clockShop,clockPrep,clockOther,clockPaused,chainMaxPending,aim";
+            "clockActiveGame,clockActiveReal,roundsTimed,clockLevelWork,clockCards,clockRoundChoice,clockShop,clockPrep,clockOther,clockPaused,chainMaxPending,aim," +
+            // Erken Tempo V1 (sona eklendi): ilk olayların aktif saniyesi (RunClock aktif oyun süresi; -1 = olmadı). Level: round içinde
+            // level atlandığı an. Kart: ilk kart ekranı (round sonu). Alınabilir: ilk dükkânda (hazırlık hariç) bir saksı ya da ağaç
+            // kademesine kaynak yetiyor. Alım / saksı / ağaç: botun ilk gerçek alımı (hazırlık hariç). cards5min / buys5min: ilk 300
+            // aktif saniyedeki kart seçimi ve alım sayısı.
+            "firstLevelSec,firstCardSec,firstAffordSec,firstBuySec,firstPlanterSec,firstTreeSec,cards5min,buys5min,wallSec";
 
         public int TiersBought, PlantersBought, CardScreens;
+        // Erken Tempo V1: ilk olayların aktif saniyesi (-1 = olmadı) ve ilk 5 dakikadaki seçimler.
+        public double FirstLevelSec = -1, FirstCardSec = -1, FirstAffordSec = -1, FirstBuySec = -1, FirstPlanterSec = -1, FirstTreeSec = -1;
+        public int Cards5, Buys5;
+        public double WallStart;   // run'ın duvar saati başlangıcı (yalnız süre tahmini için; Init'te kurulur)
+        public static double ActiveSeconds => RunClock.Instance != null ? RunClock.Instance.ActiveGameSeconds : 0;
+        public void NoteCard() { double t = ActiveSeconds; if (FirstCardSec < 0) FirstCardSec = t; if (t <= 300.0001) Cards5++; }
+        public void NoteBuy(bool planter)
+        {
+            double t = ActiveSeconds;
+            if (FirstBuySec < 0) FirstBuySec = t;
+            if (planter && FirstPlanterSec < 0) FirstPlanterSec = t;
+            if (!planter && FirstTreeSec < 0) FirstTreeSec = t;
+            if (t <= 300.0001) Buys5++;
+        }
+        void OnLevel(int level) { if (FirstLevelSec < 0) FirstLevelSec = ActiveSeconds; }
+        // İmleç ("sabit" / "gezen"): konum, round'un sabit nişanı, yürünen yol; hücre → o hücreyi kapsayan nişanlar.
+        Vector3 cursor; bool cursorSet; int fixedAim = -1; double cursorTravel; int bountyAtRoundStart;
+        readonly List<GridObject> cursorCells = new();
+        readonly Dictionary<GridObject, List<int>> cellAims = new(); List<List<GridObject>> cellAimsFor;
+        const float CursorCellsPerSecond = 5f;   // insan elinin imleci taşıma hızı (varsayım; hücre / sn)
         // run boyunca: alınan kartlar (tile / yükseltme / temel güç), ilk davranış kartı, ilk gerçek tetik, kırılma ödülleri
         public int CardTiles, CardUpgrades, CardBase, FirstBehavior, FirstOwn, FirstTrigger;
         // Bölüm 3.7.7
@@ -1393,7 +1595,7 @@ public static class BalanceRunMeasurement
 
         public void Init(Policy p, RunConfig c, int runIndex, StringBuilder output)
         {
-            policy = p; config = c; run = runIndex; csv = output;
+            policy = p; config = c; run = runIndex; csv = output; WallStart = EditorApplication.timeSinceStartup;
             player = FindFirstObjectByType<PlayerController>(FindObjectsInactive.Include);
             attack = typeof(PlayerController).GetMethod("AttackInRadius", BindingFlags.NonPublic | BindingFlags.Instance);
             PlantHealth.AnyHarvested += OnHarvest;
@@ -1401,6 +1603,7 @@ public static class BalanceRunMeasurement
             ResourceManager.Instance.OnHarvestResourceAdded += OnIncome;
             RoundManager.Instance.OnRoundChanged += OnRoundStart;
             RoundManager.Instance.OnRoundEnded += OnRoundEnd;
+            ProgressionManager.Instance.OnLevelUp += OnLevel;
             triggers0 = Triggers();   // sayaç statiktir (sahne değişiminde sıfırlanmaz): run başındaki değer taban alınır
             saturatedRun0 = NumericSafety.TotalSaturated; invalidRun0 = NumericSafety.TotalInvalid;
         }
@@ -1440,13 +1643,17 @@ public static class BalanceRunMeasurement
                    $"{FirstBehavior},{FirstEffective},{FirstTrigger},{FirstUpgrade},{FirstBase},{XpSpent},{N(stats.GetFinalStat(StatType.XPGainMultiplier, StatTarget.Planter), "0.####")}," +
                    $"{N(stats.SummedGroupTotal(StatType.XPGainMultiplier, StatTarget.Planter), "0.####")},{N(progress.XPToNextLevel, "0")},{N(progress.StoredXP, "0")},{(progress.LevelProcessingHalted ? 1 : 0)}," +
                    $"{NumericSafety.TotalSaturated - saturatedRun0},{NumericSafety.TotalInvalid - invalidRun0},{maxRoundChoices},{maxRoundChoicesRound},{maxWaitFrames},{totalWaitFrames},{(remainingOk ? 1 : 0)}," +
-                   $"{N(progress.Data != null ? progress.Data.tailGrowth : 0, "0.####")}," + ClockColumns();
+                   $"{N(progress.Data != null ? progress.Data.tailGrowth : 0, "0.####")}," + ClockColumns() +
+                   $",{N(FirstLevelSec, "0.#")},{N(FirstCardSec, "0.#")},{N(FirstAffordSec, "0.#")},{N(FirstBuySec, "0.#")},{N(FirstPlanterSec, "0.#")},{N(FirstTreeSec, "0.#")},{Cards5},{Buys5}," +
+                   N(EditorApplication.timeSinceStartup - WallStart, "0");
         }
+
+        string AimName => policy.AimMode ?? (policy.BehaviorAim ? "davranis" : policy.Naive ? "rastgele" : policy.ValueAim ? "deger" : "kalabalik");
 
         string ClockColumns()
         {
             var c = RunClock.Instance;
-            string aim = policy.BehaviorAim ? "davranis" : policy.Naive ? "rastgele" : policy.ValueAim ? "deger" : "kalabalik";
+            string aim = AimName;
             int pending = HarvestChain.Instance != null ? HarvestChain.Instance.MaxPending : 0;
             if (c == null) return $",,,,,,,,,,{pending},{aim}";
             return $"{N(c.ActiveGameSeconds, "0.###")},{N(c.ActiveRealSeconds, "0.###")},{c.RoundsTimed},{N(c.LevelWorkSeconds, "0.#")},{N(c.CardSelectionSeconds, "0.#")},{N(c.RoundChoiceSeconds, "0.#")}," +
@@ -1483,6 +1690,7 @@ public static class BalanceRunMeasurement
             PlantHealth.AnyDamaged -= OnDamaged;
             if (ResourceManager.Instance != null) ResourceManager.Instance.OnHarvestResourceAdded -= OnIncome;
             if (RoundManager.Instance != null) { RoundManager.Instance.OnRoundChanged -= OnRoundStart; RoundManager.Instance.OnRoundEnded -= OnRoundEnd; }
+            if (ProgressionManager.Instance != null) ProgressionManager.Instance.OnLevelUp -= OnLevel;
         }
 
         void OnIncome(ResourceType type, int amount, Vector3 _) { income.TryGetValue(type, out long v); income[type] = v + amount; }
@@ -1500,6 +1708,7 @@ public static class BalanceRunMeasurement
             if (RoundManager.Instance.Calendar.IsPeriodStart(round)) segScore0 = score0;   // dönem başı: ortak run takvimi
             xp0 = ProgressionManager.Instance.TotalXPEarned;
             lastRound = round; roundOpen = true; aims = null;
+            fixedAim = -1; cursorTravel = 0; bountyAtRoundStart = EarlyTempo.BountyFiredRound;
             var now = EchoNow(); for (int i = 0; i < 4; i++) echo0[i] = now[i];
             echoKillsRound = chainKillsRound = normalKillsRound = 0; lastFill = 0;
             charges0 = RunPower.Rhythm.Charges; strong0 = RunPower.Rhythm.EmpoweredAttacks;
@@ -1582,7 +1791,7 @@ public static class BalanceRunMeasurement
             var rm = RoundManager.Instance; var stats = StatManager.Instance; var boss = BossRewardManager.Instance;
             long score = HarvestScoreManager.Instance.TotalScore;
             float radius = stats.GetFinalStat(StatType.AreaRadius, StatTarget.Player);
-            float interval = Mathf.Max(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player), .1f) / rm.TempoMultiplier;
+            float interval = AttackInterval(stats, rm);
             var planters = FindObjectsByType<PlanterBrain>(FindObjectsSortMode.None).Where(p => p.OccupiedGrids.Count > 0).ToList();
             int points = spawners.Count;
             double spawnAvg = planters.Count > 0 ? planters.Average(p => Mathf.Max(StatCalculator.MinimumSpawnInterval, p.GetFinalStat(StatType.PlantSpawnRate)) / rm.TempoMultiplier) : 0;
@@ -1629,7 +1838,10 @@ public static class BalanceRunMeasurement
             frameMs.Sort();
             sb.Append($"{ghostKills},{ghostResolved},{ghostReached},{ghostLethal},{N(frameMs.Count > 0 ? frameMs.Average() : double.NaN, "0.###")},{N(frameMs.Count > 0 ? frameMs[(int)((frameMs.Count - 1) * .95)] : double.NaN, "0.###")}," +
                       $"{N(frameMs.Count > 0 ? frameMs[frameMs.Count - 1] : double.NaN, "0.###")},{N(frameMs.Count > 0 ? botMsSum / frameMs.Count : double.NaN, "0.###")},{GC.CollectionCount(0) - gcStart}," +
-                      (policy.BehaviorAim ? "davranis" : policy.Naive ? "rastgele" : policy.ValueAim ? "deger" : "kalabalik"));
+                      AimName);
+            int bounty = EarlyTempo.BountyFiredRound == lastRound && bountyAtRoundStart != lastRound ? EarlyTempo.LastBountySprouts : 0;
+            var support = EarlyTempo.Active != null ? EarlyTempo.Active.For(lastRound) : new EarlyTempoSO.RoundSupport { spawnSpeed = 1f, harvestValue = 1f };
+            sb.Append($",{N(cursorTravel, "0.#")},{bounty},{N(support.spawnSpeed, "0.###")},{N(support.harvestValue, "0.####")},{N(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player), "0.###")}");
             csv.AppendLine(sb.ToString());
             LabLine = $"hasat {total} (doğrudan {kills[0]} · patlama {kills[1]} · elektrik {kills[4]} · kasırga {kills[2]} · bumerang {kills[3]}; yankı hasadı {echoKillsRound}) | skor {score - score0} | " +
                       $"vuruş {attacks} · vuruş başına hedef {N(attacks > 0 ? hitTargets / (double)attacks : 0)} | doluluk {N(fillSamples > 0 ? fillSum / fillSamples : 0, "0.###")} (round sonu {N(lastFill, "0.###")}) | " +
@@ -1717,7 +1929,15 @@ public static class BalanceRunMeasurement
             fillSum += fill; fillSamples++; minFill = Math.Min(minFill, fill); if (fill < .15) emptySamples++;
             lastFill = fill;
 
-            float interval = Mathf.Max(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player), .1f) / rm.TempoMultiplier;
+            float interval = AttackInterval(stats, rm);
+            if (policy.AimMode != null)
+            {
+                // İmleç politikası: imleç her karede kendi kuralıyla yer alır; vuruş zamanlayıcıyla, imlecin o anki yerinde atılır.
+                MoveCursor(grid, radius);
+                if (!PlayerController.AdvanceAttackTimer(ref timer, Time.deltaTime, interval)) return;
+                AttackAtCursor(grid, radius);
+                return;
+            }
             if (!PlayerController.AdvanceAttackTimer(ref timer, Time.deltaTime, interval)) return;
 
             int bestAim = -1; double bestScore = 0;
@@ -1750,7 +1970,7 @@ public static class BalanceRunMeasurement
             if (ghosts.Count > 0 && ghostAim >= 0)
             {
                 float baseDamage = stats.GetFinalStat(StatType.HarvestDamage, StatTarget.Player);
-                float boost = RunPower.Rhythm.Next().DamageMultiplier;
+                float boost = RunPower.Rhythm.Next().DamageMultiplier * EarlyTempo.RhythmDamageScale(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player));
                 foreach (var pair in ghosts)
                 {
                     if (pair.Key.HasPlantObject()) continue;
@@ -1788,6 +2008,100 @@ public static class BalanceRunMeasurement
         }
 
         readonly List<(PlantHealth h, uint life, int rarity, bool full)> pendingFresh = new();
+
+        // Oyunun saldırı aralığı (PlayerController.AttackInterval ile aynı): stat → ritim eğrisi → alt sınır → tempo.
+        static float AttackInterval(StatManager stats, RoundManager rm) =>
+            Mathf.Max(EarlyTempo.RhythmInterval(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player)), PlayerController.MinAttackInterval) / rm.TempoMultiplier;
+
+        static bool Alive(GridObject g) => g != null && g.GetPlantObject() is GameObject p && p.TryGetComponent(out PlantHealth h) && !h.IsDead;
+
+        // Nişan noktalarının kapsadığı hücreler (gezen imlecin hedef seçimi için): hücre → o hücreye değen nişanlar.
+        void BuildCellAims()
+        {
+            cellAims.Clear();
+            for (int a = 0; a < aimCells.Count; a++)
+                foreach (var g in aimCells[a])
+                {
+                    if (!cellAims.TryGetValue(g, out var list)) cellAims[g] = list = new List<int>();
+                    list.Add(a);
+                }
+        }
+
+        void MoveCursor(GridSystem grid, float radius)
+        {
+            if (!cursorSet)
+            {
+                // Run başı: alanın ortası.
+                Vector3 sum = Vector3.zero; foreach (var a in aims) sum += a; cursor = sum / Math.Max(1, aims.Count); cursorSet = true;
+            }
+            if (policy.AimMode == "sabit")
+            {
+                if (fixedAim >= 0) return;
+                // Round başı: en çok üretim noktasını kapsayan nişan (eşitlikte üretim noktalarının ortasına en yakın). Round boyunca kalır.
+                var points = new HashSet<GridObject>(spawners.Where(sp => sp != null).Select(sp => sp.GridObject));
+                Vector3 mid = Vector3.zero; foreach (var g in points) mid += g.GetGroundCellCached().transform.position; mid /= Math.Max(1, points.Count);
+                int best = -1; int bestCount = -1; float bestDist = float.MaxValue;
+                for (int a = 0; a < aims.Count; a++)
+                {
+                    int count = aimCells[a].Count(points.Contains);
+                    float dist = (aims[a] - mid).sqrMagnitude;
+                    if (count > bestCount || (count == bestCount && dist < bestDist)) { best = a; bestCount = count; bestDist = dist; }
+                }
+                fixedAim = best;
+                if (best >= 0) { cursorTravel += Vector3.Distance(cursor, aims[best]) / CellSize(grid); cursor = aims[best]; }
+                return;
+            }
+            // "gezen": en yakın canlı bitkiye; onu kapsayan nişanlardan en çok canlı bitkiye değene (eşitlikte imlece en yakın) yürür.
+            if (!ReferenceEquals(cellAimsFor, aimCells)) { BuildCellAims(); cellAimsFor = aimCells; }
+            GridObject target = null; float near = float.MaxValue;
+            foreach (var sp in spawners)
+            {
+                if (sp == null || !Alive(sp.GridObject)) continue;
+                float d = (sp.GridObject.GetGroundCellCached().transform.position - cursor).sqrMagnitude;
+                if (d < near) { near = d; target = sp.GridObject; }
+            }
+            if (target == null || !cellAims.TryGetValue(target, out var options)) return;
+            int pick = -1; int pickLive = -1; float pickDist = float.MaxValue;
+            foreach (int a in options)
+            {
+                int live = Living(aimCells[a]);
+                float dist = (aims[a] - cursor).sqrMagnitude;
+                if (live > pickLive || (live == pickLive && dist < pickDist)) { pick = a; pickLive = live; pickDist = dist; }
+            }
+            if (pick < 0) return;
+            float step = CursorCellsPerSecond * CellSize(grid) * Time.deltaTime;
+            Vector3 next = Vector3.MoveTowards(cursor, aims[pick], step);
+            cursorTravel += Vector3.Distance(cursor, next) / CellSize(grid);
+            cursor = next;
+        }
+
+        static float CellSize(GridSystem grid) => Mathf.Max(0.01f, grid.GetWorldPosition(1, 0).x - grid.GetWorldPosition(0, 0).x);
+
+        void AttackAtCursor(GridSystem grid, float radius)
+        {
+            grid.GetGridObjectsInRadius(cursor, radius, cursorCells);
+            int now = Time.frameCount;
+            foreach (var g in cursorCells)
+            {
+                var p = g.GetPlantObject();
+                if (p == null || !p.TryGetComponent(out PlantHealth h) || h.IsDead || h.Data == null) continue;
+                hitTargets++;
+                if (!hitLog.TryGetValue(h, out var log) || log.life != h.LifetimeVersion)
+                {
+                    bool full = h.CurrentHealth >= h.MaxHealth;
+                    if (full) fresh[(int)h.Data.rarity]++;
+                    hitLog[h] = (h.LifetimeVersion, 1, now);
+                    pendingFresh.Add((h, h.LifetimeVersion, (int)h.Data.rarity, full));
+                }
+                else hitLog[h] = (log.life, log.hits + 1, log.first);
+            }
+            ghosts.Clear();
+            attack.Invoke(player, new object[] { cursor });
+            attacks++;
+            foreach (var (h, life, rarity, full) in pendingFresh)
+                if (full && (h == null || h.IsDead || h.LifetimeVersion != life)) oneShots[rarity]++;
+            pendingFresh.Clear();
+        }
 
         static int Living(List<GridObject> cells)
         {

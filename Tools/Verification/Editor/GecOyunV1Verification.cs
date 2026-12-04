@@ -283,7 +283,7 @@ public static class GecOyunV1Verification
     static void Plan()
     {
         // Hilal / büyüyen ay / dolunay adımları eski (hücre hücre, dört hücrelik) hilal kuralını sınar. Profil artık fareden çıkan
-        // tam satır hilali kullanıyor (crescentFullRows; yeni kural MoonVerification'da). Eski kural yalnız bu testin kendi
+        // hilali kullanıyor (crescentFullRows; güncel kural MoonCursorVerification ve MoonPolishVerification'da). Eski kural yalnız bu testin kendi
         // oturumunda seçilir (izole kopya; ödül alınınca okunur). Bu kurulumu paylaşan testlerde Plan çalışmaz.
         AssetDatabase.LoadAssetAtPath<RunProfileSO>(Profiles + "Run50_GecOyunV1.asset").crescentFullRows = false;
         Add("sahne: R26 boss round'u, gerçek takvim", Lab);
@@ -521,6 +521,11 @@ public static class GecOyunV1Verification
         var pools = AssetDatabase.FindAssets("t:BossRewardPoolSO").Select(x => AssetDatabase.LoadAssetAtPath<BossRewardPoolSO>(AssetDatabase.GUIDToAssetPath(x))).ToList();
         var rewards = AssetDatabase.FindAssets("t:BossRewardSO").Select(x => AssetDatabase.LoadAssetAtPath<BossRewardSO>(AssetDatabase.GUIDToAssetPath(x))).ToList();
         // 29 Kasım 2026: eski denge profilleri silindi; G1'in yanında yalnız demo sahnesinin kaynağı Run50_AlphaDengeV1 kaldı.
+        // 3 Aralık 2026: Run50_ErkenTempoV1 eski profil değil, G1'in kopyası (aynı ödül havuzu ve tarla olayı planı): eski grupta sayılmaz.
+        var earlyTempo = profiles.FirstOrDefault(p => p.name == "Run50_ErkenTempoV1");
+        profiles = profiles.Where(p => p != earlyTempo).ToList();
+        Require(earlyTempo == null || (earlyTempo.fieldEvents == G1.fieldEvents && earlyTempo.bossRewards == G1.bossRewards),
+            "Run50_ErkenTempoV1 (erken tempo denemesi) is a copy of G1: same field event plan and reward pool");
         Require(profiles.Count == 2 && profiles.Any(p => p.name == "Run50_AlphaDengeV1") && profiles.Where(p => p != G1).All(p => p.fieldEvents == null) &&
                 pools.Where(p => p != Pool).All(p => !RewardOfferLab.All(p).Any(r => r.effect != null || r.requires != null)) &&
                 rewards.Count(r => r.effect != null) == 13 && rewards.Where(r => r.effect == null).All(r => r.requires == null),

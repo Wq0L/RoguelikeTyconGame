@@ -82,6 +82,9 @@ public class PlantResource : MonoBehaviour
                 editorDuplicateChance, editorAfterDuplicate != editorRounded, editorAfterDuplicate, editorAfterSpecialization, bounty != null, reward,
                 xpMultiplier, RunBalanceSO.ActiveXpMultiplier(plantData.rarity), editorXpRounded, xpAmount));
 #endif
+        // Erken tempo denemesi (kol 1): hasat başına değer, kesirli kalan taşınarak. Veri yokken değerler aynen kalır.
+        reward = EarlyTempo.ScaleResource(plantData.resourceType, reward);
+        xpAmount = EarlyTempo.ScaleXp(xpAmount);
         ResourceManager.Instance.AddResource(plantData.resourceType, reward, transform.position);
         ProgressionManager.Instance.AddXP(xpAmount);
         bounty?.RecordHarvest(bountyCell);

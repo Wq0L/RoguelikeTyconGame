@@ -39,6 +39,7 @@ public static class SteamMediaCapture
         public Action setup;                 // kurulumdan hemen sonra (ör. yetenek ağacı)
         public bool keepResonanceText;       // false: kayıttan önce "RESONANCE!" yazıları temizlenir
         public bool textFree;                // arayüzde harfli yazılar gizlenir (sayılar kalır)
+        public float sky = -1f;              // 3 Aralık: gökyüzü basamağı 0..1 (0 camgöbeği … 1 kırmızı doruk); <0 oyunun kendi rengi. Kullanıcı: mağazada hep 0 (kırmızılık oyunda sürpriz)
         public bool stopWhenCleared;         // canlı bitki kalmayınca 12 kare sonra kayıt biter
     }
 
@@ -90,11 +91,11 @@ public static class SteamMediaCapture
             lines.Add("INFO shots: " + string.Join(", ", queue.Select(s => s.id)));
             string language = Environment.GetEnvironmentVariable("STEAM_LANG");
             GameText.Language = string.IsNullOrEmpty(language) ? "en" : language;
-            GameSettings.GridCoordinates = false; GameSettings.BackgroundEffects = true; GameSettings.DamageNumbers = true; GameSettings.RarityAuras = true;
+            GameSettings.GridCoordinates = false; GameSettings.BackgroundEffects = true; GameSettings.DamageNumbers = true; GameSettings.RarityAuras = true; GameSettings.PowerSky = true;
             Time.captureDeltaTime = 1f / Fps;
             return;
         }
-        if (now - started > 1500) { lines.Add("FAIL timeout"); Finish(1); return; }
+        if (now - started > 5400) { lines.Add("FAIL timeout"); Finish(1); return; }
         if (now < next) return;
         try { Step(now); }
         catch (Exception e) { lines.Add($"FAIL {shot?.id} phase {phase}: {e}"); CloseEncoder(); NextShot(now); }
@@ -174,6 +175,7 @@ public static class SteamMediaCapture
         {
             ApplyFraming();
             KeepWeatherVisible();
+            if (shot.sky >= 0f) SkyRamp(shot.sky);
             if ((frame & 3) == 0 || frame == -1) EnsureAuras();
             if (shot.ui && shot.textFree) HideWords();
             if (frame == -1 && !shot.keepResonanceText && VFXManager.Instance != null) VFXManager.Instance.ClearPendingResonances();
@@ -347,7 +349,7 @@ public static class SteamMediaCapture
         {
             string file = Path.Combine(outDir, shot.id + "_master.mp4");
             encoder = Process.Start(new ProcessStartInfo(Ffmpeg,
-                $"-y -loglevel error -f rawvideo -pix_fmt rgb24 -s {target.width}x{target.height} -r {Fps} -i - -vf vflip -c:v libx264 -preset slow -crf 10 -pix_fmt yuv444p \"{file}\"")
+                $"-y -loglevel error -f rawvideo -pix_fmt rgb24 -s {target.width}x{target.height} -r {Fps} -i - -vf vflip -c:v libx264 -preset medium -crf 12 -pix_fmt yuv444p \"{file}\"")
             { UseShellExecute = false, RedirectStandardInput = true, CreateNoWindow = true });
         }
         byte[] raw = readback.GetRawTextureData();
@@ -568,17 +570,17 @@ public static class SteamMediaCapture
         const int W = 3840, H = 2160;
 
         // S1 · zincir patlama, bütün tarla, biraz yakın kadraj.
-        list.Add(new Shot { id = "s1", build = () => Chain("S1 zincir", 7), width = W, height = H, zoom = .64f, focus = new Vector2(5, 5), warmup = 150, length = 40,
+        list.Add(new Shot { id = "s1", sky = 0f, build = () => Chain("S1 zincir", 7), width = W, height = H, zoom = .64f, focus = new Vector2(5, 5), warmup = 150, length = 40,
                             stills = new[] { 3, 6, 9, 12, 16, 20, 26, 34 }, onFrame = f => { if (f == 0) Attack(5, 5); } });
 
         // S2 · aynı zincirin yakın planı.
-        list.Add(new Shot { id = "s2", build = () => Chain("S2 yakın", 19), width = W, height = H, zoom = .48f, focus = new Vector2(5, 5), warmup = 150, length = 30,
+        list.Add(new Shot { id = "s2", sky = 0f, build = () => Chain("S2 yakın", 19), width = W, height = H, zoom = .48f, focus = new Vector2(5, 5), warmup = 150, length = 30,
                             stills = new[] { 3, 5, 7, 9, 12, 15, 19, 24 }, onFrame = f => { if (f == 0) Attack(5, 5); } });
 
         // S3 · kasırga + bumerang tarlayı süpürüyor.
         list.Add(new Shot
         {
-            id = "s3", width = W, height = H, zoom = .55f, focus = new Vector2(5, 5), warmup = 150, length = 121, stills = Every(8, 16),
+            id = "s3", sky = 0f, width = W, height = H, zoom = .55f, focus = new Vector2(5, 5), warmup = 150, length = 121, stills = Every(8, 16),
             build = () =>
             {
                 Scenario s = Field("S3 kasırga", 7, 18, 23, .2f, Calm);
@@ -594,7 +596,7 @@ public static class SteamMediaCapture
         // S4 · Don Cephesi: tipi + mavi perde.
         list.Add(new Shot
         {
-            id = "s4", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
+            id = "s4", sky = 0f, width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
             build = () => { Scenario s = Field("S4 don", 9, 12, 11, .6f, Calm); s.autoAttack = true; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.2f * Mathf.Sin(t * .8f), 5 + 1.8f * Mathf.Cos(t * .55f)); }
         });
@@ -602,7 +604,7 @@ public static class SteamMediaCapture
         // S5 · Sert Kabuk: kum fırtınası + kahverengi perde.
         list.Add(new Shot
         {
-            id = "s5", width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/SertKabuk_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
+            id = "s5", sky = 0f, width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.5f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/SertKabuk_V1.asset", warmup = 180, length = 61, stills = Every(15, 5),
             build = () => { Scenario s = Field("S5 kabuk", 9, 16, 31, .6f, Calm); s.autoAttack = true; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 2.0f * Mathf.Cos(t * .7f), 5 + 2.0f * Mathf.Sin(t * .5f)); }
         });
@@ -705,7 +707,7 @@ public static class SteamMediaCapture
         // E0 · başlangıç: 3×3 açık alan, 2 saksı; arayüzde yalnız sayılar.
         list.Add(new Shot
         {
-            id = "e0", ui = true, textFree = true, width = W, height = H, warmup = 150, length = 81, stills = Every(4, 21),
+            id = "e0", sky = 0f, ui = true, textFree = true, width = W, height = H, warmup = 150, length = 81, stills = Every(4, 21),
             build = () =>
             {
                 Scenario s = ScenarioPresets.New("E0 başlangıç", "", "", "", 3);
@@ -722,7 +724,7 @@ public static class SteamMediaCapture
         // S7T · orta oyun, yazısız arayüz (kaynak sayaçları, uçan altın, hasar sayıları).
         list.Add(new Shot
         {
-            id = "s7t", ui = true, textFree = true, width = W, height = H, warmup = 150, length = 121, stills = Every(8, 16),
+            id = "s7t", sky = 0f, ui = true, textFree = true, width = W, height = H, warmup = 150, length = 121, stills = Every(8, 16),
             build = () =>
             {
                 Scenario s = Field("S7T hud", 7, 12, 5, .65f, Deco); s.autoAttack = true; s.plantHealth = 1; ScenarioPresets.Radius(s, ScenarioPresets.ThreeByThree);
@@ -796,7 +798,7 @@ public static class SteamMediaCapture
         }
         list.Add(new Shot
         {
-            id = "c1w", width = 2340, height = 1316, zoom = .62f, focus = new Vector2(5, 5), warmup = 150, length = 330,
+            id = "c1w", sky = 0f, width = W, height = H, zoom = .62f, focus = new Vector2(5, 5), warmup = 150, length = 330,
             build = () => { Scenario s = Field("C1W hasat", 7, 10, 3, .7f, Deco); Busy(s, 5f); return s; },
             onFrame = f => { float t = (f + 150) / Fps; Aim(5 + 1.2f * Mathf.Sin(t * .8f), 5 + 1.0f * Mathf.Sin(t * .55f + 1f)); }
         });
@@ -808,14 +810,14 @@ public static class SteamMediaCapture
         });
         list.Add(new Shot
         {
-            id = "c3w", width = 2340, height = 1316, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 330,
+            id = "c3w", sky = 0f, width = W, height = H, zoom = .62f, focusWorld = TowardCurtain(.4f), boss = "Assets/ScriptableObjects/SegmentEvents/DengeV1/DonCephesi_V1.asset", warmup = 180, length = 330,
             build = () => { Scenario s = Field("C3W don", 9, 12, 13, .6f, Deco); Busy(s, 3f); return s; },
             onFrame = f => { float t = (f + 180) / Fps; Aim(5 + 1.3f * Mathf.Sin(t * .7f), 5 + 1.1f * Mathf.Cos(t * .5f)); }
         });
         // C2X · zincir + Artçı Patlama, ardından imleç kalanları toplar; son bitki hasat edilince biter (üretim kapalı).
         list.Add(new Shot
         {
-            id = "c2x", width = 2340, height = 1316, zoom = .8f, focus = new Vector2(5, 5), warmup = 120, length = 360, stopWhenCleared = true,
+            id = "c2x", sky = 0f, width = W, height = H, zoom = .8f, focus = new Vector2(5, 5), warmup = 120, length = 360, stopWhenCleared = true,
             build = () =>
             {
                 Scenario s = Field("C2X temizle", 7, 22, 29, .5f, Calm);

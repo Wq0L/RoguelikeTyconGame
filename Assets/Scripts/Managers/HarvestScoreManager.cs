@@ -26,7 +26,8 @@ public class HarvestScoreManager : MonoBehaviour
         // Başlangıç seçiminin skor çarpanı (Tüccar ×0,9) en sonda, kesirli kalan taşınarak: Common'ın 1 puanı da bedeli öder.
         float planterMultiplier = planter != null ? planter.GetHarvestScore(rarity) : 1f;
         int award = CalculateAward(rarity, multiplier, planterMultiplier);
-        int final = StartLoadoutManager.ScaleScore(award);
+        // Erken tempo denemesi (kol 1): hasat başına değer en sonda, kesirli kalan taşınarak. Veri yokken değişmez.
+        int final = EarlyTempo.ScaleScore(StartLoadoutManager.ScaleScore(award));
         totalScore = totalScore > long.MaxValue - final ? long.MaxValue : totalScore + final;
 #if UNITY_EDITOR
         // Sayısal iz (yalnız gözlem): skor hesabının gerçek ara değerleri.

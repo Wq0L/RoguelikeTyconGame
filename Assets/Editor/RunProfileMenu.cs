@@ -4,6 +4,7 @@ using UnityEngine;
 // Tools > Run Profili: hangi run profilinin oynanacağını seçer (Assets/Resources/RunProfileSelection.asset).
 // Sahneye dokunmaz. Seçim Play'e basmadan önce yapılır; oyun içinde değişmez.
 // 29 Kasım 2026: eski denge denemelerinin profilleri silindi. Kalanlar: oyunun güncel profili ve demo sahnesinin kaynak profili.
+// 3 Aralık 2026: Erken Tempo V1 deneme profili eklendi (güncel profilin kopyası; yalnız erken oyun temposu farklı).
 public static class RunProfileMenu
 {
     private const string SelectionPath = "Assets/Resources/RunProfileSelection.asset";
@@ -12,8 +13,10 @@ public static class RunProfileMenu
 
     private const string LateGamePath = Folder + "Run50_GecOyunV1.asset";
     private const string AlphaPath = Folder + "Run50_AlphaDengeV1.asset";
+    private const string EarlyTempoPath = Folder + "Run50_ErkenTempoV1.asset";
     private const string LateGameLabel = "Run50 Geç Oyun V1 · 50 round (güncel profil)";
     private const string AlphaLabel = "Run50 Alpha Denge V1 · 50 round (demo sahnesinin kaynağı)";
+    private const string EarlyTempoLabel = "Run50 Erken Tempo V1 · 50 round (deneme: hızlı açılış)";
     private const string NoneLabel = "Profil yok (sahnedeki ayarlar)";
 
     // Bölüm 3.8: süre, can, hedefler ve denge seti Alpha Denge V1'den; R26'dan itibaren tarla olayları ve 13 yeni boss ödülü.
@@ -26,6 +29,12 @@ public static class RunProfileMenu
     [MenuItem(Root + AlphaLabel, priority = 2)]
     private static void AlphaV1() => Select(AlphaPath);
 
+    // Erken tempo denemesi (Aralık 2026): Geç Oyun V1'in kopyası; kısa açılış round'ları, erken arz desteği (hasat değeri aynı oranda
+    // düşük), ilk level kartı R1'de, R2'de bir bereket anı, olgunluk kıpırdaması. Belge: Docs/ErkenTempoV1.md.
+    // Veri: Tools/Balance/ErkenTempoV1. Güncel profil ve denge seti değişmez.
+    [MenuItem(Root + EarlyTempoLabel, priority = 3)]
+    private static void EarlyTempoV1() => Select(EarlyTempoPath);
+
     [MenuItem(Root + NoneLabel, priority = 40)]
     private static void None() => Select(null);
 
@@ -33,6 +42,8 @@ public static class RunProfileMenu
     private static bool LateGameV1Check() => Check(LateGamePath);
     [MenuItem(Root + AlphaLabel, true)]
     private static bool AlphaV1Check() => Check(AlphaPath);
+    [MenuItem(Root + EarlyTempoLabel, true)]
+    private static bool EarlyTempoV1Check() => Check(EarlyTempoPath);
     [MenuItem(Root + NoneLabel, true)]
     private static bool NoneCheck() => Check(null);
 
@@ -44,7 +55,7 @@ public static class RunProfileMenu
         return !EditorApplication.isPlayingOrWillChangePlaymode;
     }
 
-    private static string Label(string path) => path == null ? NoneLabel : path == AlphaPath ? AlphaLabel : LateGameLabel;
+    private static string Label(string path) => path == null ? NoneLabel : path == AlphaPath ? AlphaLabel : path == EarlyTempoPath ? EarlyTempoLabel : LateGameLabel;
 
     private static void Select(string path)
     {

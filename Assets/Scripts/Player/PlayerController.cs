@@ -95,7 +95,8 @@ public class PlayerController : MonoBehaviour
         // 60 sn'yi aşan round süresi hıza dönüşür (RoundManager.TempoMultiplier). Taban önce uygulanır:
         // 60 sn'lik hızlı round, 90 sn'lik normal round'la aynı sayıda vuruş yapar.
         float tempo = RoundManager.Instance != null ? RoundManager.Instance.TempoMultiplier : 1f;
-        return Mathf.Max(attackSpeed, MinAttackInterval) / tempo;
+        // Erken tempo denemesi (kol 4, ritim): stat aralığı sıkıştırılmış eğriyle gerçek aralığa çevrilir. Veri yokken aynen kalır.
+        return Mathf.Max(EarlyTempo.RhythmInterval(attackSpeed), MinAttackInterval) / tempo;
     }
 
     // Sunum için salt okunur saldırı ritmi (oynanışa etkisi yok): bu karenin aralığı, sıradaki saldırıya ilerleme (0–1) ve
@@ -205,7 +206,10 @@ public class PlayerController : MonoBehaviour
         // Boss ödülü etkileri ve tarla olayları (Bölüm 3.8, AttackFeed): dinleyici yokken çarpan 1'dir ve hiçbir şey kaydedilmez.
         // Çarpan (Açgözlü Hasat) yalnız bu saldırının doğrudan hasarına, Hasat Ritmi'yle aynı çarpımda bir kez girer.
         float feedMultiplier = AttackFeed.Begin(center, radius, attackTargets);
-        float attackMultiplier = attack.DamageMultiplier * feedMultiplier;
+        // Erken tempo denemesi (kol 4, ritim): sık vuruşta vuruş başı doğrudan hasar küçülür, saniyelik hasar aynı kalır. Davranış
+        // hasarının tabanı (HarvestDamage stat'ı) değişmez. Veri yokken 1'dir.
+        float rhythmScale = EarlyTempo.RhythmDamageScale(StatManager.Instance.GetFinalStat(StatType.AttackSpeed, StatTarget.Player));
+        float attackMultiplier = attack.DamageMultiplier * feedMultiplier * rhythmScale;
         bool anyCrit = false;
         // Zincir kökü (Bölüm 3.7.6): bu saldırının bütün vuruşları ve doğurdukları davranışlar aynı kökü taşır. Zincir Hasat
         // alınmadıysa 0 (bağlam açılmaz). Saldırı bitince saldırının kök üzerindeki tutumu bırakılır.

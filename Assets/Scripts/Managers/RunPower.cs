@@ -16,6 +16,7 @@ public static class RunPower
     {
         resources.Clear();
         rhythm.Clear();
+        EarlyTempo.Reset();
     }
 
     // attackMultiplier: bu saldırıya özel çarpan (Hasat Ritmi güçlendirmesi). Diğer katsayılarla aynı çarpımda, tek yuvarlamadan önce.

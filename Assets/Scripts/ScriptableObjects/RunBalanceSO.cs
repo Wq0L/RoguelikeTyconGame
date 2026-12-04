@@ -64,6 +64,10 @@ public sealed class RunBalanceSO : ScriptableObject
     [Tooltip("Listede olmayan saksı kendi asset fiyatını kullanır.")]
     public List<PlanterPrice> planterPrices = new();
 
+    [Header("Erken tempo denemesi (Erken Tempo V1) — boş bırakılırsa eski davranış")]
+    [Tooltip("Erken round'larda üretim hızı / hasat değeri, bereket anı, vuruş ritmi ve olgunluk kıpırdaması. Tek okuma yolu: EarlyTempo.")]
+    public EarlyTempoSO earlyTempo;
+
     [Serializable]
     public struct PlanterPrice
     {

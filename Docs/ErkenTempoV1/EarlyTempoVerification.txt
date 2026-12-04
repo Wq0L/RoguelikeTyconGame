@@ -1,0 +1,30 @@
+PASS 28 · FAIL 0
+PASS güncel profilin denge seti erken tempo verisi taşımıyor
+PASS deneme profili kendi denge setini ve erken tempo verisini gösteriyor
+PASS deneme profilinin denge seti, can eğrisi ve XP tablosu güncel profilinkilerden ayrı asset'ler
+PASS güncel profilde her erken tempo kancası nötr (üretim ×1, değer ×1, kaynak/skor/XP aynen, ritim yok, kıpırdama yok)
+PASS deneme profili: süre tablosu, boss takvimi ve ödül havuzu geçerli
+PASS erken tempo verisi geçerli: ok
+PASS süre tablosu 30/35/40/45/45, R6–10 55, R11+ 65
+PASS R6+ süreleri, kota ve Sınama hedefleri, ödül havuzu, tarla olayları, level başına seçim ve zafer başlığı güncel profille aynı
+PASS XP tablosu: ilk level 150 (güncel 390), ilk iki level toplamı ve sonrası aynı
+PASS can eğrisi: R1 9 (güncel 20), R10–R50 aynı
+PASS hasat değeri ×0,6 kesirli kalanı taşır: 1000 × (3 altın, 1 skor, 25 XP) → 1800 / 600 / 15000 (beklenen 1800 / 600 / 15000)
+PASS üretim hızı ve kıpırdama ayarı seçili profilden okunuyor
+PASS ritim eğrisi: stat 3 → 1.5 sn, 0,9 → 0.9, 0,5 → 0.5 (değişmez), monoton ve stat'tan uzun değil
+PASS ritim: vuruş başı hasar × (gerçek aralık / stat aralığı) → saniyelik hasar her stat değerinde aynı
+PASS erken tempo verisi kıpırdama ayarını gösteriyor
+PASS kıpırdama: gecikmede hareketsiz, açı ≤ 9°, beklendikçe büyür (erken tepe 0.003°, geç tepe 8.729°), aynı girdiye aynı çıktı, faz hücreye bağlı
+PASS editör önizlemesi: 3/3 PNG, önizleme sahnesinde 3 bitki (tekrar çizimde çoğalmıyor)
+PASS önizleme açık sahneye nesne eklemiyor
+PASS oyunda deneme profili ve erken tempo verisi aktif
+PASS iki 1×2 saksı yerleşti (2)
+PASS R1: süre 30 sn, 4 üretim noktası, aralık 3.636 sn (beklenen 3.636)
+PASS olgunluk kıpırdaması bekleyen 4 bitkinin 4'inde açık
+PASS kıpırdama karede bellek ayırmıyor (2000 Update: 0 bayt)
+PASS kıpırdama görünüyor: 120 karenin 72'inde en az bir model dinlenme pozundan > 1° dönük
+PASS kıpırdama nesne oluşturmuyor (8 → 8 transform)
+PASS bereket anı 12. saniyeden önce olmuyor
+PASS bereket anı R2'de: 4 filiz / 4 boş nokta
+INFO R2 sonrası tekrar yok kontrolü: son filiz sayısı 4
+PASS bereket anı run'da bir kez (R2 içinde ve R3'te tekrar yok)

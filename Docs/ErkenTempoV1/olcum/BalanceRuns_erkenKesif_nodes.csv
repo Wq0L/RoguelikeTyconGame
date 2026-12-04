@@ -1,0 +1,692 @@
+run,policy,farmer,scythe,seed,label,round,node,level,cost,currency,category
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,3,Altın Hasat I - 1,1,7,Gold,Economy
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,5,Keskin Başlangıç - 2,2,11,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,5,Grid Genişleme I,1,30,Gold,Grid
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,5,Hızlı Eller - 1,1,7,Gold,Speed
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,5,Altın Hasat I - 1,2,9,Gold,Economy
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,7,Düzenli Üretim - 1,1,6,Gold,Production
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,7,Hasat Deneyimi I - 1,1,6,Gold,Xp
+1,Hasar-alan,bahcivan,standart,100,A · kalabalik,7,Hızlı Eller - 1,2,9,Gold,Speed
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,2,Altın Hasat I - 1,1,7,Gold,Economy
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,3,Düzenli Üretim - 1,1,6,Gold,Production
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,4,Keskin Başlangıç - 1,3,8,Gold,Damage
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,5,Grid Genişleme I,1,30,Gold,Grid
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,5,Hızlı Eller - 1,1,7,Gold,Speed
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,6,Altın Hasat I - 1,2,9,Gold,Economy
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,6,Düzenli Üretim - 1,2,8,Gold,Production
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,6,Hasat Deneyimi I - 1,1,6,Gold,Xp
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,7,Hızlı Eller - 1,2,9,Gold,Speed
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,7,Keskin Başlangıç - 2,2,11,Gold,Damage
+2,Davranış yönü,bahcivan,standart,101,A · kalabalik,7,Altın Hasat I - 1,3,11,Gold,Economy
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,3,Altın Hasat I - 1,1,7,Gold,Economy
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,3,Düzenli Üretim - 1,1,6,Gold,Production
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,3,Hızlı Eller - 1,1,7,Gold,Speed
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,5,Grid Genişleme I,1,30,Gold,Grid
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,5,Altın Hasat I - 1,2,9,Gold,Economy
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,5,Keskin Başlangıç - 2,1,10,Gold,Damage
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,5,Düzenli Üretim - 1,2,8,Gold,Production
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,5,Hızlı Eller - 1,2,9,Gold,Speed
+3,Patlama yolu,bahcivan,standart,100,A · kalabalik,6,Keskin Başlangıç - 2,2,11,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,2,Altın Hasat I - 1,1,7,Gold,Economy
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,3,Düzenli Üretim - 1,1,6,Gold,Production
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,4,Keskin Başlangıç - 1,3,8,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,4,Hızlı Eller - 1,1,7,Gold,Speed
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,5,Grid Genişleme I,1,30,Gold,Grid
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,6,Altın Hasat I - 1,2,9,Gold,Economy
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,6,Düzenli Üretim - 1,2,8,Gold,Production
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,6,Hızlı Eller - 1,2,9,Gold,Speed
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,7,Keskin Başlangıç - 2,2,11,Gold,Damage
+4,Elektrik yolu,bahcivan,standart,101,A · kalabalik,7,Altın Hasat I - 1,3,11,Gold,Economy
+5,Hasar-alan,bahcivan,standart,100,A · sabit,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,3,Altın Hasat I - 1,1,7,Gold,Economy
+5,Hasar-alan,bahcivan,standart,100,A · sabit,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,4,Hızlı Eller - 1,1,7,Gold,Speed
+5,Hasar-alan,bahcivan,standart,100,A · sabit,4,Düzenli Üretim - 1,1,6,Gold,Production
+5,Hasar-alan,bahcivan,standart,100,A · sabit,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+5,Hasar-alan,bahcivan,standart,100,A · sabit,6,Grid Genişleme I,1,30,Gold,Grid
+5,Hasar-alan,bahcivan,standart,100,A · sabit,7,Altın Hasat I - 1,2,9,Gold,Economy
+5,Hasar-alan,bahcivan,standart,100,A · sabit,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+5,Hasar-alan,bahcivan,standart,100,A · sabit,7,Hızlı Eller - 1,2,9,Gold,Speed
+6,Davranış yönü,bahcivan,standart,101,A · sabit,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+6,Davranış yönü,bahcivan,standart,101,A · sabit,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+6,Davranış yönü,bahcivan,standart,101,A · sabit,4,Altın Hasat I - 1,1,7,Gold,Economy
+6,Davranış yönü,bahcivan,standart,101,A · sabit,4,Düzenli Üretim - 1,1,6,Gold,Production
+6,Davranış yönü,bahcivan,standart,101,A · sabit,4,Keskin Başlangıç - 1,3,8,Gold,Damage
+6,Davranış yönü,bahcivan,standart,101,A · sabit,4,Hızlı Eller - 1,1,7,Gold,Speed
+6,Davranış yönü,bahcivan,standart,101,A · sabit,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+7,Patlama yolu,bahcivan,standart,100,A · sabit,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+7,Patlama yolu,bahcivan,standart,100,A · sabit,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+7,Patlama yolu,bahcivan,standart,100,A · sabit,3,Altın Hasat I - 1,1,7,Gold,Economy
+7,Patlama yolu,bahcivan,standart,100,A · sabit,3,Düzenli Üretim - 1,1,6,Gold,Production
+7,Patlama yolu,bahcivan,standart,100,A · sabit,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+7,Patlama yolu,bahcivan,standart,100,A · sabit,3,Hızlı Eller - 1,1,7,Gold,Speed
+7,Patlama yolu,bahcivan,standart,100,A · sabit,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+7,Patlama yolu,bahcivan,standart,100,A · sabit,5,Grid Genişleme I,1,30,Gold,Grid
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,4,Altın Hasat I - 1,1,7,Gold,Economy
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,4,Düzenli Üretim - 1,1,6,Gold,Production
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,4,Keskin Başlangıç - 1,3,8,Gold,Damage
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,4,Hızlı Eller - 1,1,7,Gold,Speed
+8,Elektrik yolu,bahcivan,standart,101,A · sabit,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+9,Hasar-alan,bahcivan,standart,100,A · gezen,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,3,Altın Hasat I - 1,1,7,Gold,Economy
+9,Hasar-alan,bahcivan,standart,100,A · gezen,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,4,Hızlı Eller - 1,1,7,Gold,Speed
+9,Hasar-alan,bahcivan,standart,100,A · gezen,5,Grid Genişleme I,1,30,Gold,Grid
+9,Hasar-alan,bahcivan,standart,100,A · gezen,6,Altın Hasat I - 1,2,9,Gold,Economy
+9,Hasar-alan,bahcivan,standart,100,A · gezen,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+9,Hasar-alan,bahcivan,standart,100,A · gezen,7,Düzenli Üretim - 1,1,6,Gold,Production
+9,Hasar-alan,bahcivan,standart,100,A · gezen,7,Hasat Deneyimi I - 1,1,6,Gold,Xp
+9,Hasar-alan,bahcivan,standart,100,A · gezen,7,Hızlı Eller - 1,2,9,Gold,Speed
+9,Hasar-alan,bahcivan,standart,100,A · gezen,7,Altın Hasat I - 1,3,11,Gold,Economy
+10,Davranış yönü,bahcivan,standart,101,A · gezen,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+10,Davranış yönü,bahcivan,standart,101,A · gezen,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+10,Davranış yönü,bahcivan,standart,101,A · gezen,2,Altın Hasat I - 1,1,7,Gold,Economy
+10,Davranış yönü,bahcivan,standart,101,A · gezen,3,Düzenli Üretim - 1,1,6,Gold,Production
+10,Davranış yönü,bahcivan,standart,101,A · gezen,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+10,Davranış yönü,bahcivan,standart,101,A · gezen,4,Hızlı Eller - 1,1,7,Gold,Speed
+10,Davranış yönü,bahcivan,standart,101,A · gezen,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+10,Davranış yönü,bahcivan,standart,101,A · gezen,5,Grid Genişleme I,1,30,Gold,Grid
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Altın Hasat I - 1,2,9,Gold,Economy
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Düzenli Üretim - 1,2,8,Gold,Production
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Hızlı Eller - 1,2,9,Gold,Speed
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Keskin Başlangıç - 2,2,11,Gold,Damage
+10,Davranış yönü,bahcivan,standart,101,A · gezen,6,Altın Hasat I - 1,3,11,Gold,Economy
+11,Patlama yolu,bahcivan,standart,100,A · gezen,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+11,Patlama yolu,bahcivan,standart,100,A · gezen,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+11,Patlama yolu,bahcivan,standart,100,A · gezen,3,Altın Hasat I - 1,1,7,Gold,Economy
+11,Patlama yolu,bahcivan,standart,100,A · gezen,3,Düzenli Üretim - 1,1,6,Gold,Production
+11,Patlama yolu,bahcivan,standart,100,A · gezen,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+11,Patlama yolu,bahcivan,standart,100,A · gezen,4,Hızlı Eller - 1,1,7,Gold,Speed
+11,Patlama yolu,bahcivan,standart,100,A · gezen,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+11,Patlama yolu,bahcivan,standart,100,A · gezen,5,Grid Genişleme I,1,30,Gold,Grid
+11,Patlama yolu,bahcivan,standart,100,A · gezen,5,Altın Hasat I - 1,2,9,Gold,Economy
+11,Patlama yolu,bahcivan,standart,100,A · gezen,5,Keskin Başlangıç - 2,1,10,Gold,Damage
+11,Patlama yolu,bahcivan,standart,100,A · gezen,5,Düzenli Üretim - 1,2,8,Gold,Production
+11,Patlama yolu,bahcivan,standart,100,A · gezen,7,Hızlı Eller - 1,2,9,Gold,Speed
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,2,Altın Hasat I - 1,1,7,Gold,Economy
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,3,Düzenli Üretim - 1,1,6,Gold,Production
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,4,Hızlı Eller - 1,1,7,Gold,Speed
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,5,Grid Genişleme I,1,30,Gold,Grid
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,5,Altın Hasat I - 1,2,9,Gold,Economy
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,6,Düzenli Üretim - 1,2,8,Gold,Production
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,6,Hızlı Eller - 1,2,9,Gold,Speed
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,7,Keskin Başlangıç - 2,2,11,Gold,Damage
+12,Elektrik yolu,bahcivan,standart,101,A · gezen,7,Altın Hasat I - 1,3,11,Gold,Economy
+13,Hasar-alan,bahcivan,standart,100,K0 süre,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+13,Hasar-alan,bahcivan,standart,100,K0 süre,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+13,Hasar-alan,bahcivan,standart,100,K0 süre,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+13,Hasar-alan,bahcivan,standart,100,K0 süre,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+13,Hasar-alan,bahcivan,standart,100,K0 süre,4,Altın Hasat I - 1,1,7,Gold,Economy
+13,Hasar-alan,bahcivan,standart,100,K0 süre,5,Keskin Başlangıç - 2,2,11,Gold,Damage
+13,Hasar-alan,bahcivan,standart,100,K0 süre,5,Hızlı Eller - 1,1,7,Gold,Speed
+13,Hasar-alan,bahcivan,standart,100,K0 süre,5,Düzenli Üretim - 1,1,6,Gold,Production
+13,Hasar-alan,bahcivan,standart,100,K0 süre,5,Hasat Deneyimi I - 1,1,6,Gold,Xp
+13,Hasar-alan,bahcivan,standart,100,K0 süre,6,Grid Genişleme I,1,30,Gold,Grid
+13,Hasar-alan,bahcivan,standart,100,K0 süre,6,Altın Hasat I - 1,2,9,Gold,Economy
+14,Davranış yönü,bahcivan,standart,101,K0 süre,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+14,Davranış yönü,bahcivan,standart,101,K0 süre,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+14,Davranış yönü,bahcivan,standart,101,K0 süre,2,Altın Hasat I - 1,1,7,Gold,Economy
+15,Patlama yolu,bahcivan,standart,100,K0 süre,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+15,Patlama yolu,bahcivan,standart,100,K0 süre,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+15,Patlama yolu,bahcivan,standart,100,K0 süre,2,Altın Hasat I - 1,1,7,Gold,Economy
+15,Patlama yolu,bahcivan,standart,100,K0 süre,3,Düzenli Üretim - 1,1,6,Gold,Production
+15,Patlama yolu,bahcivan,standart,100,K0 süre,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+15,Patlama yolu,bahcivan,standart,100,K0 süre,4,Hızlı Eller - 1,1,7,Gold,Speed
+15,Patlama yolu,bahcivan,standart,100,K0 süre,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+15,Patlama yolu,bahcivan,standart,100,K0 süre,6,Grid Genişleme I,1,30,Gold,Grid
+15,Patlama yolu,bahcivan,standart,100,K0 süre,6,Altın Hasat I - 1,2,9,Gold,Economy
+15,Patlama yolu,bahcivan,standart,100,K0 süre,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+15,Patlama yolu,bahcivan,standart,100,K0 süre,6,Düzenli Üretim - 1,2,8,Gold,Production
+16,Elektrik yolu,bahcivan,standart,101,K0 süre,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+16,Elektrik yolu,bahcivan,standart,101,K0 süre,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+16,Elektrik yolu,bahcivan,standart,101,K0 süre,2,Altın Hasat I - 1,1,7,Gold,Economy
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,1,Keskin Başlangıç - 1,3,8,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,2,Keskin Başlangıç - 2,1,10,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,2,Altın Hasat I - 1,1,7,Gold,Economy
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,2,Keskin Başlangıç - 2,2,11,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,2,Düzenli Üretim - 1,1,6,Gold,Production
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,3,Grid Genişleme I,1,30,Gold,Grid
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,4,Hızlı Eller - 1,1,7,Gold,Speed
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,4,Altın Hasat I - 1,2,9,Gold,Economy
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,5,Hızlı Eller - 1,2,9,Gold,Speed
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,5,Altın Hasat I - 1,3,11,Gold,Economy
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,6,1×3 Saksı,1,30,Gold,PlanterUnlock
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,7,Kesim Tekniği - 1,1,25,Gold,Damage
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,7,Hızlı Eller - 1,3,11,Gold,Speed
+17,Hasar-alan,bahcivan,standart,100,K1 üretim x2.5,7,Geniş Süpürüş - 1,1,21,Gold,Area
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,1,Altın Hasat I - 1,1,7,Gold,Economy
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,1,Düzenli Üretim - 1,1,6,Gold,Production
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,2,Grid Genişleme I,1,30,Gold,Grid
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,4,Hızlı Eller - 1,1,7,Gold,Speed
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,4,Altın Hasat I - 1,2,9,Gold,Economy
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,5,Keskin Başlangıç - 2,1,10,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,5,Düzenli Üretim - 1,2,8,Gold,Production
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,5,Hasat Deneyimi I - 1,1,6,Gold,Xp
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,5,Hızlı Eller - 1,2,9,Gold,Speed
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,6,Keskin Başlangıç - 2,2,11,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,6,Altın Hasat I - 1,3,11,Gold,Economy
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,1×3 Saksı,1,30,Gold,PlanterUnlock
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Tornado Kartları,1,30,Iron,BehaviorUnlock
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Düzenli Üretim - 1,3,10,Gold,Production
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Hızlı Eller - 1,3,11,Gold,Speed
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Altın Hasat I - 2,1,13,Gold,Economy
+18,Davranış yönü,bahcivan,standart,101,K1 üretim x2.5,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,1,Altın Hasat I - 1,1,7,Gold,Economy
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,1,Düzenli Üretim - 1,1,6,Gold,Production
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,2,Hızlı Eller - 1,1,7,Gold,Speed
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,2,Hasat Deneyimi I - 1,1,6,Gold,Xp
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,4,Grid Genişleme I,1,30,Gold,Grid
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,4,Altın Hasat I - 1,2,9,Gold,Economy
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,5,Keskin Başlangıç - 2,1,10,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,5,Düzenli Üretim - 1,2,8,Gold,Production
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,5,Hızlı Eller - 1,2,9,Gold,Speed
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,5,Keskin Başlangıç - 2,2,11,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,6,Altın Hasat I - 1,3,11,Gold,Economy
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,6,1×3 Saksı,1,30,Gold,PlanterUnlock
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,7,Düzenli Üretim - 1,3,10,Gold,Production
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,7,Hızlı Eller - 1,3,11,Gold,Speed
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,7,Altın Hasat I - 2,1,13,Gold,Economy
+19,Patlama yolu,bahcivan,standart,100,K1 üretim x2.5,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,1,Altın Hasat I - 1,1,7,Gold,Economy
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,1,Düzenli Üretim - 1,1,6,Gold,Production
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,2,Grid Genişleme I,1,30,Gold,Grid
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,4,Hızlı Eller - 1,1,7,Gold,Speed
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,4,Altın Hasat I - 1,2,9,Gold,Economy
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,4,Düzenli Üretim - 1,2,8,Gold,Production
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,5,Hızlı Eller - 1,2,9,Gold,Speed
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,5,Keskin Başlangıç - 2,2,11,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,5,Altın Hasat I - 1,3,11,Gold,Economy
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,5,Hasat Deneyimi I - 1,1,6,Gold,Xp
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,6,1×3 Saksı,1,30,Gold,PlanterUnlock
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,6,Keskin Başlangıç - 3,1,13,Gold,Damage
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,7,Düzenli Üretim - 1,3,10,Gold,Production
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,7,Hızlı Eller - 1,3,11,Gold,Speed
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,7,Altın Hasat I - 2,1,13,Gold,Economy
+20,Elektrik yolu,bahcivan,standart,101,K1 üretim x2.5,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 2,1,10,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,2,Altın Hasat I - 1,1,7,Gold,Economy
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,3,Keskin Başlangıç - 2,2,11,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,3,Grid Genişleme I,1,30,Gold,Grid
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,3,Hızlı Eller - 1,1,7,Gold,Speed
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,3,Altın Hasat I - 1,2,9,Gold,Economy
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,4,Düzenli Üretim - 1,1,6,Gold,Production
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,4,Hızlı Eller - 1,2,9,Gold,Speed
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,5,Altın Hasat I - 1,3,11,Gold,Economy
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,1×3 Saksı,1,30,Gold,PlanterUnlock
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Kesim Tekniği - 1,1,25,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Hızlı Eller - 1,3,11,Gold,Speed
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Geniş Süpürüş - 1,1,21,Gold,Area
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Düzenli Üretim - 1,2,8,Gold,Production
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+21,Hasar-alan,bahcivan,standart,100,K2 üretim x3,7,Altın Hasat I - 2,1,13,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,1,Altın Hasat I - 1,1,7,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,1,Düzenli Üretim - 1,1,6,Gold,Production
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,3,8,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,2,Grid Genişleme I,1,30,Gold,Grid
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Hızlı Eller - 1,1,7,Gold,Speed
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Altın Hasat I - 1,2,9,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Düzenli Üretim - 1,2,8,Gold,Production
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Hızlı Eller - 1,2,9,Gold,Speed
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,4,Altın Hasat I - 1,3,11,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,Tornado Kartları,1,30,Iron,BehaviorUnlock
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,Düzenli Üretim - 1,3,10,Gold,Production
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,5,Hızlı Eller - 1,3,11,Gold,Speed
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,6,Altın Hasat I - 2,1,13,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,6,Keskin Başlangıç - 3,2,14,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,6,Kesim Tekniği - 1,1,25,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,6,Hızlı Eller - 2,1,12,Gold,Speed
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,6,Hasat Deneyimi I - 1,3,10,Gold,Xp
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,7,Altın Hasat I - 2,2,16,Gold,Economy
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,7,Düzenli Üretim - 2,1,12,Gold,Production
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+22,Davranış yönü,bahcivan,standart,101,K2 üretim x3,7,Hızlı Eller - 2,2,14,Gold,Speed
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,2,Altın Hasat I - 1,1,7,Gold,Economy
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,2,Düzenli Üretim - 1,1,6,Gold,Production
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,3,Grid Genişleme I,1,30,Gold,Grid
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,3,Hızlı Eller - 1,1,7,Gold,Speed
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Altın Hasat I - 1,2,9,Gold,Economy
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Düzenli Üretim - 1,2,8,Gold,Production
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Hızlı Eller - 1,2,9,Gold,Speed
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Altın Hasat I - 1,3,11,Gold,Economy
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,5,Düzenli Üretim - 1,3,10,Gold,Production
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,6,Hızlı Eller - 1,3,11,Gold,Speed
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,7,Altın Hasat I - 2,1,13,Gold,Economy
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,7,Kesim Tekniği - 1,1,25,Gold,Damage
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,7,Hızlı Eller - 2,1,12,Gold,Speed
+23,Patlama yolu,bahcivan,standart,100,K2 üretim x3,7,Altın Hasat I - 2,2,16,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,1,Altın Hasat I - 1,1,7,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,1,Düzenli Üretim - 1,1,6,Gold,Production
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,1,Keskin Başlangıç - 1,3,8,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,2,Grid Genişleme I,1,30,Gold,Grid
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,3,Hızlı Eller - 1,1,7,Gold,Speed
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,3,Altın Hasat I - 1,2,9,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,4,Düzenli Üretim - 1,2,8,Gold,Production
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,4,Hızlı Eller - 1,2,9,Gold,Speed
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,Altın Hasat I - 1,3,11,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,Düzenli Üretim - 1,3,10,Gold,Production
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,Hızlı Eller - 1,3,11,Gold,Speed
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,5,Hasat Deneyimi I - 1,1,6,Gold,Xp
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,6,Altın Hasat I - 2,1,13,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,6,Keskin Başlangıç - 3,2,14,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,6,Kesim Tekniği - 1,1,25,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,6,Hızlı Eller - 2,1,12,Gold,Speed
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,6,Altın Hasat I - 2,2,16,Gold,Economy
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,7,Düzenli Üretim - 2,1,12,Gold,Production
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+24,Elektrik yolu,bahcivan,standart,101,K2 üretim x3,7,Hızlı Eller - 2,2,14,Gold,Speed
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 2,2,11,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Grid Genişleme I,1,30,Gold,Grid
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,4,Keskin Başlangıç - 3,2,14,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,7,1×3 Saksı,1,30,Gold,PlanterUnlock
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,7,Kesim Tekniği - 1,1,25,Gold,Damage
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,7,Hızlı Eller - 1,3,11,Gold,Speed
+25,Hasar-alan,bahcivan,standart,100,K3 üretim x1.6 + can,7,Geniş Süpürüş - 1,1,21,Gold,Area
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,3,Hasat Deneyimi I - 1,1,6,Gold,Xp
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Grid Genişleme I,1,30,Gold,Grid
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Düzenli Üretim - 1,2,8,Gold,Production
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,6,Tornado Kartları,1,30,Iron,BehaviorUnlock
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,6,Düzenli Üretim - 1,3,10,Gold,Production
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,6,Hızlı Eller - 1,3,11,Gold,Speed
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,6,Altın Hasat I - 2,1,13,Gold,Economy
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,6,Keskin Başlangıç - 3,2,14,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,7,Kesim Tekniği - 1,1,25,Gold,Damage
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,7,Hızlı Eller - 2,1,12,Gold,Speed
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,7,Hasat Deneyimi I - 1,3,10,Gold,Xp
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,7,Altın Hasat I - 2,2,16,Gold,Economy
+26,Davranış yönü,bahcivan,standart,101,K3 üretim x1.6 + can,7,Düzenli Üretim - 2,1,12,Gold,Production
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,3,Grid Genişleme I,1,30,Gold,Grid
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,4,Hızlı Eller - 1,1,7,Gold,Speed
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Keskin Başlangıç - 2,1,10,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Düzenli Üretim - 1,2,8,Gold,Production
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Hızlı Eller - 1,2,9,Gold,Speed
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Keskin Başlangıç - 2,2,11,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Altın Hasat I - 1,3,11,Gold,Economy
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,6,Hasat Deneyimi I - 1,1,6,Gold,Xp
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,1×3 Saksı,1,30,Gold,PlanterUnlock
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,Keskin Başlangıç - 3,1,13,Gold,Damage
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,Düzenli Üretim - 1,3,10,Gold,Production
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,Hızlı Eller - 1,3,11,Gold,Speed
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,Altın Hasat I - 2,1,13,Gold,Economy
+27,Patlama yolu,bahcivan,standart,100,K3 üretim x1.6 + can,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,3,Grid Genişleme I,1,30,Gold,Grid
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,4,Hızlı Eller - 1,1,7,Gold,Speed
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Altın Hasat I - 1,2,9,Gold,Economy
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Keskin Başlangıç - 2,1,10,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Düzenli Üretim - 1,2,8,Gold,Production
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Hızlı Eller - 1,2,9,Gold,Speed
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Keskin Başlangıç - 2,2,11,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,5,Altın Hasat I - 1,3,11,Gold,Economy
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,6,1×3 Saksı,1,30,Gold,PlanterUnlock
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,6,Keskin Başlangıç - 3,1,13,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,6,Düzenli Üretim - 1,3,10,Gold,Production
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,6,Hızlı Eller - 1,3,11,Gold,Speed
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,6,Hasat Deneyimi I - 1,1,6,Gold,Xp
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,7,Altın Hasat I - 2,1,13,Gold,Economy
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,7,Keskin Başlangıç - 3,2,14,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,7,Kesim Tekniği - 1,1,25,Gold,Damage
+28,Elektrik yolu,bahcivan,standart,101,K3 üretim x1.6 + can,7,Hızlı Eller - 2,1,12,Gold,Speed
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 2,2,11,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Grid Genişleme I,1,30,Gold,Grid
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,4,Keskin Başlangıç - 3,2,14,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,5,Kesim Tekniği - 1,1,25,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,5,Hızlı Eller - 1,3,11,Gold,Speed
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,7,Geniş Süpürüş - 1,1,21,Gold,Area
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,7,Düzenli Üretim - 1,2,8,Gold,Production
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,7,Altın Hasat I - 2,1,13,Gold,Economy
+29,Hasar-alan,bahcivan,standart,100,K4 üretim x2.2 + can,7,Geniş Süpürüş - 1,2,28,Gold,Area
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,3,Hasat Deneyimi I - 1,1,6,Gold,Xp
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Grid Genişleme I,1,30,Gold,Grid
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Düzenli Üretim - 1,2,8,Gold,Production
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,4,Tornado Kartları,1,30,Iron,BehaviorUnlock
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,6,Keskin Başlangıç - 3,1,13,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,6,Düzenli Üretim - 1,3,10,Gold,Production
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,6,Hızlı Eller - 1,3,11,Gold,Speed
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,6,Altın Hasat I - 2,1,13,Gold,Economy
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,6,Keskin Başlangıç - 3,2,14,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,7,Kesim Tekniği - 1,1,25,Gold,Damage
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,7,Hızlı Eller - 2,1,12,Gold,Speed
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,7,Hasat Deneyimi I - 1,3,10,Gold,Xp
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,7,Altın Hasat I - 2,2,16,Gold,Economy
+30,Davranış yönü,bahcivan,standart,101,K4 üretim x2.2 + can,7,Düzenli Üretim - 2,1,12,Gold,Production
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,3,Hasat Deneyimi I - 1,1,6,Gold,Xp
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Grid Genişleme I,1,30,Gold,Grid
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Düzenli Üretim - 1,2,8,Gold,Production
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,5,Düzenli Üretim - 1,3,10,Gold,Production
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,5,Hızlı Eller - 1,3,11,Gold,Speed
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,5,Altın Hasat I - 2,1,13,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,6,Kesim Tekniği - 1,1,25,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,6,Hızlı Eller - 2,1,12,Gold,Speed
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,6,Altın Hasat I - 2,2,16,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,6,Düzenli Üretim - 2,1,12,Gold,Production
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Hızlı Eller - 2,2,14,Gold,Speed
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Kesim Tekniği - 1,2,35,Gold,Damage
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Altın Hasat I - 3,1,18,Gold,Economy
+31,Patlama yolu,bahcivan,standart,100,K4 üretim x2.2 + can,7,Keskin Başlangıç - 4,2,17,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,2,Keskin Başlangıç - 1,1,5,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,2,7,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,3,Altın Hasat I - 1,1,7,Gold,Economy
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,3,Düzenli Üretim - 1,1,6,Gold,Production
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,3,Keskin Başlangıç - 1,3,8,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,3,Grid Genişleme I,1,30,Gold,Grid
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Hızlı Eller - 1,1,7,Gold,Speed
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Altın Hasat I - 1,2,9,Gold,Economy
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,1,10,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Düzenli Üretim - 1,2,8,Gold,Production
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Hızlı Eller - 1,2,9,Gold,Speed
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,5,Altın Hasat I - 1,3,11,Gold,Economy
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,5,1×3 Saksı,1,30,Gold,PlanterUnlock
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,5,Keskin Başlangıç - 3,1,13,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,5,Düzenli Üretim - 1,3,10,Gold,Production
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Hızlı Eller - 1,3,11,Gold,Speed
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Hasat Deneyimi I - 1,1,6,Gold,Xp
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Altın Hasat I - 2,1,13,Gold,Economy
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Keskin Başlangıç - 3,2,14,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Kesim Tekniği - 1,1,25,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Hızlı Eller - 2,1,12,Gold,Speed
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,6,Altın Hasat I - 2,2,16,Gold,Economy
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Düzenli Üretim - 2,1,12,Gold,Production
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Hızlı Eller - 2,2,14,Gold,Speed
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Kesim Tekniği - 1,2,35,Gold,Damage
+32,Elektrik yolu,bahcivan,standart,101,K4 üretim x2.2 + can,7,Altın Hasat I - 3,1,18,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 2,1,10,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Altın Hasat I - 1,1,7,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 2,2,11,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Hızlı Eller - 1,1,7,Gold,Speed
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,2,Düzenli Üretim - 1,1,6,Gold,Production
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Grid Genişleme I,1,30,Gold,Grid
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Altın Hasat I - 1,2,9,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Keskin Başlangıç - 3,1,13,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Hasat Deneyimi I - 1,1,6,Gold,Xp
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Hızlı Eller - 1,2,9,Gold,Speed
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,3,Altın Hasat I - 1,3,11,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,4,Keskin Başlangıç - 3,2,14,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,4,Kesim Tekniği - 1,1,25,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,5,Hızlı Eller - 1,3,11,Gold,Speed
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,5,Geniş Süpürüş - 1,1,21,Gold,Area
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,5,Düzenli Üretim - 1,2,8,Gold,Production
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,5,Keskin Başlangıç - 4,1,16,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,6,Altın Hasat I - 2,1,13,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,6,Geniş Süpürüş - 1,2,28,Gold,Area
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,6,Kesim Tekniği - 1,2,35,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Keskin Başlangıç - 4,2,17,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Hızlı Eller - 2,1,12,Gold,Speed
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Hasat Deneyimi I - 1,3,10,Gold,Xp
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Altın Hasat I - 2,2,16,Gold,Economy
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Düzenli Üretim - 1,3,10,Gold,Production
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Geniş Süpürüş - 1,3,35,Gold,Area
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Hızlı Eller - 2,2,14,Gold,Speed
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Kesim Tekniği - 1,3,40,Gold,Damage
+33,Hasar-alan,bahcivan,standart,100,K5 üretim x3 + can,7,Altın Hasat I - 3,1,18,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,2,Altın Hasat I - 1,1,7,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,2,Düzenli Üretim - 1,1,6,Gold,Production
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,2,Hızlı Eller - 1,1,7,Gold,Speed
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,2,Hasat Deneyimi I - 1,1,6,Gold,Xp
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Grid Genişleme I,1,30,Gold,Grid
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Altın Hasat I - 1,2,9,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Düzenli Üretim - 1,2,8,Gold,Production
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Hızlı Eller - 1,2,9,Gold,Speed
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Keskin Başlangıç - 2,2,11,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,3,Altın Hasat I - 1,3,11,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,4,Tornado Kartları,1,30,Iron,BehaviorUnlock
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,4,Hasat Deneyimi I - 1,2,8,Gold,Xp
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,4,Düzenli Üretim - 1,3,10,Gold,Production
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,5,Hızlı Eller - 1,3,11,Gold,Speed
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,5,Altın Hasat I - 2,1,13,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,5,Kesim Tekniği - 1,1,25,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,5,Hasat Deneyimi I - 1,3,10,Gold,Xp
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Bumerang Orak Kartları,1,40,Iron,BehaviorUnlock
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Hızlı Eller - 2,1,12,Gold,Speed
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Altın Hasat I - 2,2,16,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Düzenli Üretim - 2,1,12,Gold,Production
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Keskin Başlangıç - 4,1,16,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Hızlı Eller - 2,2,14,Gold,Speed
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,6,Altın Hasat I - 3,1,18,Gold,Economy
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,7,Kesim Tekniği - 1,2,35,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,7,Hasat Deneyimi I - 2,1,12,Gold,Xp
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,7,2×2 Saksı,1,80,Gold,PlanterUnlock
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,7,Keskin Başlangıç - 4,2,17,Gold,Damage
+34,Davranış yönü,bahcivan,standart,101,K5 üretim x3 + can,7,Çifte Hasat Kartları,1,25,Iron,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 1,2,7,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,2,Altın Hasat I - 1,1,7,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,2,Düzenli Üretim - 1,1,6,Gold,Production
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,2,Grid Genişleme I,1,30,Gold,Grid
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,3,Altın Hasat I - 1,2,9,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,3,Düzenli Üretim - 1,2,8,Gold,Production
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,3,Hızlı Eller - 1,2,9,Gold,Speed
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,4,Keskin Başlangıç - 2,2,11,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,4,Düzenli Üretim - 1,3,10,Gold,Production
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,5,Hızlı Eller - 1,3,11,Gold,Speed
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,5,Hasat Deneyimi I - 1,1,6,Gold,Xp
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,5,Altın Hasat I - 2,1,13,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,5,Kesim Tekniği - 1,1,25,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Hızlı Eller - 2,1,12,Gold,Speed
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Altın Hasat I - 2,2,16,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Düzenli Üretim - 2,1,12,Gold,Production
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Hasat Deneyimi I - 1,2,8,Gold,Xp
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Keskin Başlangıç - 4,1,16,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Hızlı Eller - 2,2,14,Gold,Speed
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Kesim Tekniği - 1,2,35,Gold,Damage
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Altın Hasat I - 3,1,18,Gold,Economy
+35,Patlama yolu,bahcivan,standart,100,K5 üretim x3 + can,7,Keskin Başlangıç - 4,2,17,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,1,Keskin Başlangıç - 1,1,5,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,1,Keskin Başlangıç - 1,2,7,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,2,Altın Hasat I - 1,1,7,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,2,Düzenli Üretim - 1,1,6,Gold,Production
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,2,Keskin Başlangıç - 1,3,8,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,2,Grid Genişleme I,1,30,Gold,Grid
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Hızlı Eller - 1,1,7,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Altın Hasat I - 1,2,9,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Keskin Başlangıç - 2,1,10,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Düzenli Üretim - 1,2,8,Gold,Production
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Hızlı Eller - 1,2,9,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,3,Keskin Başlangıç - 2,2,11,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Altın Hasat I - 1,3,11,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,1×3 Saksı,1,30,Gold,PlanterUnlock
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Keskin Başlangıç - 3,1,13,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Düzenli Üretim - 1,3,10,Gold,Production
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Hızlı Eller - 1,3,11,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Hasat Deneyimi I - 1,1,6,Gold,Xp
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,4,Altın Hasat I - 2,1,13,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Keskin Başlangıç - 3,2,14,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Kesim Tekniği - 1,1,25,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Hızlı Eller - 2,1,12,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Altın Hasat I - 2,2,16,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Düzenli Üretim - 2,1,12,Gold,Production
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,5,Hasat Deneyimi I - 1,2,8,Gold,Xp
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Keskin Başlangıç - 4,1,16,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Hızlı Eller - 2,2,14,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Kesim Tekniği - 1,2,35,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Altın Hasat I - 3,1,18,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Keskin Başlangıç - 4,2,17,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Hasat Deneyimi I - 1,3,10,Gold,Xp
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Düzenli Üretim - 2,2,13,Gold,Production
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,6,Hızlı Eller - 3,1,16,Gold,Speed
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,7,2×2 Saksı,1,80,Gold,PlanterUnlock
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,7,Altın Hasat I - 3,2,20,Gold,Economy
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,7,Kesim Tekniği - 1,3,40,Gold,Damage
+36,Elektrik yolu,bahcivan,standart,101,K5 üretim x3 + can,7,Çifte Hasat Kartları,1,25,Iron,Economy

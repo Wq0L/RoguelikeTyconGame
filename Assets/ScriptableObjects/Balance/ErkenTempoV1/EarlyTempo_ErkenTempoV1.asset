@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f670fc806112a21830e15f66c45dd7, type: 3}
+  m_Name: EarlyTempo_ErkenTempoV1
+  m_EditorClassIdentifier: Assembly-CSharp::EarlyTempoSO
+  rounds:
+  - round: 1
+    spawnSpeed: 2.2
+    harvestValue: 0.7
+  - round: 2
+    spawnSpeed: 2
+    harvestValue: 0.64
+  - round: 3
+    spawnSpeed: 1.8
+    harvestValue: 0.55
+  - round: 4
+    spawnSpeed: 1.6
+    harvestValue: 0.63
+  - round: 5
+    spawnSpeed: 1.45
+    harvestValue: 0.76
+  - round: 6
+    spawnSpeed: 1.3
+    harvestValue: 0.9
+  - round: 7
+    spawnSpeed: 1.2
+    harvestValue: 0.88
+  - round: 8
+    spawnSpeed: 1.1
+    harvestValue: 0.95
+  - round: 9
+    spawnSpeed: 1.05
+    harvestValue: 0.97
+  bountyRound: 2
+  bountySecond: 12
+  rhythm: 0
+  rhythmStatInterval: 3
+  rhythmStartInterval: 1.5
+  rhythmLateInterval: 0.9
+  ripeWiggle: {fileID: 11400000, guid: f0390cf95466724db8e2d9fcdb9d79b9, type: 2}

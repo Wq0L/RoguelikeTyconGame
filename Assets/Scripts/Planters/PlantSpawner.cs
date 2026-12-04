@@ -131,7 +131,8 @@ public class PlantSpawner : MonoBehaviour
         // diğeri aynen sürer. Olay yokken 1'dir (sonuç değişmez).
         float fieldMultiplier = gridObject != null ? FieldEventDirector.SpawnIntervalMultiplier(gridObject.GetGridPosition()) : 1f;
         float bountySpeed=gridObject!=null&&FieldEventDirector.BountyAt(gridObject.GetGridPosition())!=null?WanderingBountyEvent.SpawnSpeed:1f;
-        return Mathf.Max(StatCalculator.MinimumSpawnInterval, interval) / tempo * eventMultiplier * fieldMultiplier / bountySpeed;
+        // Erken tempo denemesi (kol 1): round'a bağlı üretim hızı. Veri yokken 1'dir (sonuç değişmez).
+        return Mathf.Max(StatCalculator.MinimumSpawnInterval, interval) / tempo * eventMultiplier * fieldMultiplier / bountySpeed / EarlyTempo.SpawnSpeed;
     }
 
     private float GetEffectiveRareBonus()

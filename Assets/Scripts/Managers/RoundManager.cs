@@ -234,6 +234,8 @@ public class RoundManager : MonoBehaviour
         RemainingTime = Mathf.Max(RemainingTime, 0f);
         // Aktif süre: sayaçtan düşen oyun zamanı ve bu karede gerçekte geçen süre ayrı tutulur (RunClock).
         if (clock != null) clock.AddActive((double)before - RemainingTime, RunClock.FrameRealSeconds);
+        // Erken tempo denemesi (kol 5): bereket anı round başından geçen oyun saniyesine bağlıdır. Veri yokken hiçbir şey yapmaz.
+        EarlyTempo.TickRound(CurrentRound, EffectiveRoundDuration - before, EffectiveRoundDuration - RemainingTime);
         ApplyEndSlowdown();
 
         int currentSecond = Mathf.CeilToInt(RemainingTime);

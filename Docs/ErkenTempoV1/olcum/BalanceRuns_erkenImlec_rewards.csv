@@ -1,0 +1,67 @@
+run,policy,farmer,scythe,seed,label,round,offered,chosen
+1,Hasar-alan,bahcivan,standart,100,C · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+1,Hasar-alan,bahcivan,standart,100,C · sabit,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+1,Hasar-alan,bahcivan,standart,100,C · sabit,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+3,Davranış yönü,bahcivan,standart,100,C · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+5,Patlama yolu,bahcivan,standart,100,C · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+5,Patlama yolu,bahcivan,standart,100,C · sabit,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+5,Patlama yolu,bahcivan,standart,100,C · sabit,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+7,Elektrik yolu,bahcivan,standart,100,C · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+9,Hasar-alan,bahcivan,standart,100,C · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+9,Hasar-alan,bahcivan,standart,100,C · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+9,Hasar-alan,bahcivan,standart,100,C · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+10,Hasar-alan,bahcivan,standart,101,C · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+10,Hasar-alan,bahcivan,standart,101,C · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+10,Hasar-alan,bahcivan,standart,101,C · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+11,Davranış yönü,bahcivan,standart,100,C · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+11,Davranış yönü,bahcivan,standart,100,C · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+11,Davranış yönü,bahcivan,standart,100,C · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+12,Davranış yönü,bahcivan,standart,101,C · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+12,Davranış yönü,bahcivan,standart,101,C · gezen,6,hilal_darbesi nadir_tohum elektrik_anteni,nadir_tohum
+12,Davranış yönü,bahcivan,standart,101,C · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+13,Patlama yolu,bahcivan,standart,100,C · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+13,Patlama yolu,bahcivan,standart,100,C · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+13,Patlama yolu,bahcivan,standart,100,C · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+14,Patlama yolu,bahcivan,standart,101,C · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+14,Patlama yolu,bahcivan,standart,101,C · gezen,6,hilal_darbesi nadir_tohum elektrik_anteni,nadir_tohum
+14,Patlama yolu,bahcivan,standart,101,C · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+15,Elektrik yolu,bahcivan,standart,100,C · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+15,Elektrik yolu,bahcivan,standart,100,C · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+15,Elektrik yolu,bahcivan,standart,100,C · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+16,Elektrik yolu,bahcivan,standart,101,C · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+16,Elektrik yolu,bahcivan,standart,101,C · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+16,Elektrik yolu,bahcivan,standart,101,C · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+17,Hasar-alan,bahcivan,standart,100,A · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+17,Hasar-alan,bahcivan,standart,100,A · sabit,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+18,Hasar-alan,bahcivan,standart,101,A · sabit,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+18,Hasar-alan,bahcivan,standart,101,A · sabit,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+19,Davranış yönü,bahcivan,standart,100,A · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+20,Davranış yönü,bahcivan,standart,101,A · sabit,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+21,Patlama yolu,bahcivan,standart,100,A · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+22,Patlama yolu,bahcivan,standart,101,A · sabit,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+23,Elektrik yolu,bahcivan,standart,100,A · sabit,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+24,Elektrik yolu,bahcivan,standart,101,A · sabit,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+25,Hasar-alan,bahcivan,standart,100,A · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+25,Hasar-alan,bahcivan,standart,100,A · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+25,Hasar-alan,bahcivan,standart,100,A · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+26,Hasar-alan,bahcivan,standart,101,A · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+26,Hasar-alan,bahcivan,standart,101,A · gezen,6,hilal_darbesi nadir_tohum elektrik_anteni,nadir_tohum
+26,Hasar-alan,bahcivan,standart,101,A · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+27,Davranış yönü,bahcivan,standart,100,A · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+27,Davranış yönü,bahcivan,standart,100,A · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+27,Davranış yönü,bahcivan,standart,100,A · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+28,Davranış yönü,bahcivan,standart,101,A · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+28,Davranış yönü,bahcivan,standart,101,A · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+28,Davranış yönü,bahcivan,standart,101,A · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+29,Patlama yolu,bahcivan,standart,100,A · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+29,Patlama yolu,bahcivan,standart,100,A · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+29,Patlama yolu,bahcivan,standart,100,A · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+30,Patlama yolu,bahcivan,standart,101,A · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+30,Patlama yolu,bahcivan,standart,101,A · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+30,Patlama yolu,bahcivan,standart,101,A · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+31,Elektrik yolu,bahcivan,standart,100,A · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+31,Elektrik yolu,bahcivan,standart,100,A · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+31,Elektrik yolu,bahcivan,standart,100,A · gezen,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+32,Elektrik yolu,bahcivan,standart,101,A · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+32,Elektrik yolu,bahcivan,standart,101,A · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+32,Elektrik yolu,bahcivan,standart,101,A · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
