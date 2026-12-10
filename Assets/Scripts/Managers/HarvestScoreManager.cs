@@ -32,7 +32,7 @@ public class HarvestScoreManager : MonoBehaviour
 #if UNITY_EDITOR
         // Sayısal iz (yalnız gözlem): skor hesabının gerçek ara değerleri.
         if (EditorNumericTrace.Listening)
-            EditorNumericTrace.Report(new EditorNumericTrace.HarvestScore(rarity, multiplier, planterMultiplier, award, final, totalScore));
+            EditorNumericTrace.Report(new EditorNumericTrace.HarvestScore(rarity, multiplier, planterMultiplier, award, final, totalScore, planter));
 #endif
 
         // Debug.Log($"Score +{final} ({rarity}) | Toplam: {totalScore}");

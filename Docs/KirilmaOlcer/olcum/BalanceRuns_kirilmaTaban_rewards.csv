@@ -1,0 +1,1226 @@
+run,policy,farmer,scythe,seed,label,round,offered,chosen
+1,Hasar-alan,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+1,Hasar-alan,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+1,Hasar-alan,bahcivan,standart,100,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+1,Hasar-alan,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+1,Hasar-alan,bahcivan,standart,100,taban,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+1,Hasar-alan,bahcivan,standart,100,taban,20,kritik_goz kivilcim agir_darbe,kritik_goz
+1,Hasar-alan,bahcivan,standart,100,taban,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+1,Hasar-alan,bahcivan,standart,100,taban,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+1,Hasar-alan,bahcivan,standart,100,taban,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+1,Hasar-alan,bahcivan,standart,100,taban,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+1,Hasar-alan,bahcivan,standart,100,taban,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+1,Hasar-alan,bahcivan,standart,100,taban,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+1,Hasar-alan,bahcivan,standart,100,taban,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+1,Hasar-alan,bahcivan,standart,100,taban,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+1,Hasar-alan,bahcivan,standart,100,taban,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+2,Hasar-alan,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+2,Hasar-alan,bahcivan,standart,101,taban,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+2,Hasar-alan,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi elektrik_anteni,hizli_bilek
+2,Hasar-alan,bahcivan,standart,101,taban,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+2,Hasar-alan,bahcivan,standart,101,taban,16,kritik_goz tasan_hasar kritik_ark,kritik_ark
+2,Hasar-alan,bahcivan,standart,101,taban,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+2,Hasar-alan,bahcivan,standart,101,taban,23,zincir_hasat cifte_akim bereketli_ogrenim,zincir_hasat
+2,Hasar-alan,bahcivan,standart,101,taban,26,asiri_yukleme altin_hedef bereketli_ogrenim,altin_hedef
+2,Hasar-alan,bahcivan,standart,101,taban,30,cifte_akim asiri_yukleme davranisa_adanis,asiri_yukleme
+2,Hasar-alan,bahcivan,standart,101,taban,33,elektrik_anteni firtina_bilegi kritik_goz,firtina_bilegi
+2,Hasar-alan,bahcivan,standart,101,taban,36,nadir_tohum kritik_goz genis_savurus,genis_savurus
+2,Hasar-alan,bahcivan,standart,101,taban,40,canavar_kesimi bereketli_ogrenim yikim_gucu,canavar_kesimi
+2,Hasar-alan,bahcivan,standart,101,taban,43,tasan_hasar bereketli_ogrenim hasat_yankisi,tasan_hasar
+2,Hasar-alan,bahcivan,standart,101,taban,46,genis_savurus davranisa_adanis nadir_tohum,genis_savurus
+2,Hasar-alan,bahcivan,standart,101,taban,50,kivilcim bereketli_ogrenim hasat_yankisi,kivilcim
+3,Hasar-alan,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hilal_darbesi
+3,Hasar-alan,bahcivan,standart,102,taban,6,keskin_bicak nadir_tohum bereketli_toprak,keskin_bicak
+3,Hasar-alan,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+4,Hasar-alan,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+4,Hasar-alan,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+4,Hasar-alan,bahcivan,standart,103,taban,10,bilgi_filizi hilal_darbesi nadir_tohum,hilal_darbesi
+4,Hasar-alan,bahcivan,standart,103,taban,13,altin_hedef bereketli_toprak nadir_reaktor,bereketli_toprak
+5,Hasar-alan,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+5,Hasar-alan,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+5,Hasar-alan,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,hilal_darbesi
+5,Hasar-alan,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+5,Hasar-alan,bahcivan,standart,104,taban,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+5,Hasar-alan,bahcivan,standart,104,taban,20,agir_darbe buyuyen_ay altin_hedef,buyuyen_ay
+5,Hasar-alan,bahcivan,standart,104,taban,23,dolunay genis_savurus hasat_ritmi,genis_savurus
+5,Hasar-alan,bahcivan,standart,104,taban,26,altin_hedef bereketli_ogrenim davranisa_adanis,altin_hedef
+5,Hasar-alan,bahcivan,standart,104,taban,30,genis_savurus yikim_gucu artci_patlama,genis_savurus
+5,Hasar-alan,bahcivan,standart,104,taban,33,bereketli_ogrenim firtina_bilegi nadir_tohum,firtina_bilegi
+5,Hasar-alan,bahcivan,standart,104,taban,36,davranisa_adanis bereketli_ogrenim zincir_hasat,zincir_hasat
+5,Hasar-alan,bahcivan,standart,104,taban,40,asiri_yukleme artci_patlama cifte_akim,asiri_yukleme
+5,Hasar-alan,bahcivan,standart,104,taban,43,artci_patlama nadir_tohum cifte_akim,nadir_tohum
+5,Hasar-alan,bahcivan,standart,104,taban,46,canavar_kesimi tasan_hasar artci_patlama,canavar_kesimi
+5,Hasar-alan,bahcivan,standart,104,taban,50,agir_darbe dolunay davranisa_adanis,dolunay
+6,Hasar-alan,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,keskin_bicak
+6,Hasar-alan,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,hizli_bilek
+6,Hasar-alan,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,keskin_bicak
+6,Hasar-alan,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi bereketli_toprak,bereketli_toprak
+6,Hasar-alan,bahcivan,standart,105,taban,16,kritik_goz nadir_reaktor acgozlu_hasat,acgozlu_hasat
+6,Hasar-alan,bahcivan,standart,105,taban,20,hilal_darbesi yikim_gucu elektrik_anteni,hilal_darbesi
+7,Hasar-alan,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,hilal_darbesi
+7,Hasar-alan,bahcivan,standart,106,taban,6,bilgi_filizi elektrik_anteni bereketli_toprak,bereketli_toprak
+7,Hasar-alan,bahcivan,standart,106,taban,10,bereketli_toprak bilgi_filizi keskin_bicak,keskin_bicak
+7,Hasar-alan,bahcivan,standart,106,taban,13,agir_darbe tasan_hasar keskin_bicak,keskin_bicak
+7,Hasar-alan,bahcivan,standart,106,taban,16,bilgi_filizi kritik_ark nadir_reaktor,kritik_ark
+7,Hasar-alan,bahcivan,standart,106,taban,20,agir_darbe tasan_hasar keskin_bicak,keskin_bicak
+7,Hasar-alan,bahcivan,standart,106,taban,23,canavar_kesimi acgozlu_hasat bereketli_ogrenim,canavar_kesimi
+7,Hasar-alan,bahcivan,standart,106,taban,26,agir_darbe yikim_gucu bereketli_ogrenim,agir_darbe
+7,Hasar-alan,bahcivan,standart,106,taban,30,bereketli_ogrenim yikim_gucu davranisa_adanis,yikim_gucu
+7,Hasar-alan,bahcivan,standart,106,taban,33,buyuyen_ay firtina_bilegi kivilcim,buyuyen_ay
+7,Hasar-alan,bahcivan,standart,106,taban,36,asiri_yukleme altin_hedef genis_savurus,genis_savurus
+7,Hasar-alan,bahcivan,standart,106,taban,40,davranisa_adanis bilgi_filizi hasat_ritmi,hasat_ritmi
+7,Hasar-alan,bahcivan,standart,106,taban,43,firtina_bilegi agir_darbe bilgi_filizi,firtina_bilegi
+7,Hasar-alan,bahcivan,standart,106,taban,46,elektrik_anteni altin_hedef cifte_akim,altin_hedef
+7,Hasar-alan,bahcivan,standart,106,taban,50,davranisa_adanis genis_savurus yikim_gucu,genis_savurus
+8,Hasar-alan,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hilal_darbesi
+8,Hasar-alan,bahcivan,standart,107,taban,6,elektrik_anteni bereketli_toprak bilgi_filizi,bereketli_toprak
+8,Hasar-alan,bahcivan,standart,107,taban,10,elektrik_anteni nadir_tohum keskin_bicak,keskin_bicak
+8,Hasar-alan,bahcivan,standart,107,taban,13,kritik_ark altin_hedef yikim_gucu,kritik_ark
+8,Hasar-alan,bahcivan,standart,107,taban,16,hasat_yankisi nadir_tohum kritik_goz,kritik_goz
+9,Hasar-alan,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,keskin_bicak
+9,Hasar-alan,bahcivan,standart,108,taban,6,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+9,Hasar-alan,bahcivan,standart,108,taban,10,nadir_tohum keskin_bicak bereketli_toprak,keskin_bicak
+9,Hasar-alan,bahcivan,standart,108,taban,13,nadir_tohum kritik_ark acgozlu_hasat,acgozlu_hasat
+9,Hasar-alan,bahcivan,standart,108,taban,16,kivilcim tasan_hasar yikim_gucu,tasan_hasar
+9,Hasar-alan,bahcivan,standart,108,taban,20,altin_hedef elektrik_anteni agir_darbe,agir_darbe
+9,Hasar-alan,bahcivan,standart,108,taban,23,firtina_bilegi hizli_bilek davranisa_adanis,hizli_bilek
+9,Hasar-alan,bahcivan,standart,108,taban,26,asiri_yukleme firtina_bilegi elektrik_anteni,firtina_bilegi
+9,Hasar-alan,bahcivan,standart,108,taban,30,cifte_akim zincir_hasat nadir_reaktor,nadir_reaktor
+9,Hasar-alan,bahcivan,standart,108,taban,33,davranisa_adanis keskin_bicak kritik_goz,keskin_bicak
+9,Hasar-alan,bahcivan,standart,108,taban,36,yikim_gucu artci_patlama davranisa_adanis,yikim_gucu
+9,Hasar-alan,bahcivan,standart,108,taban,40,bereketli_ogrenim hasat_ritmi kritik_ark,kritik_ark
+9,Hasar-alan,bahcivan,standart,108,taban,43,bereketli_ogrenim davranisa_adanis zincir_hasat,zincir_hasat
+9,Hasar-alan,bahcivan,standart,108,taban,46,cifte_akim canavar_kesimi bereketli_ogrenim,canavar_kesimi
+9,Hasar-alan,bahcivan,standart,108,taban,50,davranisa_adanis bereketli_toprak genis_savurus,genis_savurus
+10,Hasar-alan,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+10,Hasar-alan,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak bilgi_filizi,keskin_bicak
+10,Hasar-alan,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,hilal_darbesi
+10,Hasar-alan,bahcivan,standart,109,taban,13,kritik_goz buyuyen_ay bilgi_filizi,buyuyen_ay
+10,Hasar-alan,bahcivan,standart,109,taban,16,acgozlu_hasat bereketli_toprak nadir_reaktor,acgozlu_hasat
+10,Hasar-alan,bahcivan,standart,109,taban,20,kritik_goz tasan_hasar nadir_tohum,tasan_hasar
+10,Hasar-alan,bahcivan,standart,109,taban,23,asiri_yukleme cifte_akim zincir_hasat,asiri_yukleme
+10,Hasar-alan,bahcivan,standart,109,taban,26,altin_hedef artci_patlama firtina_bilegi,firtina_bilegi
+10,Hasar-alan,bahcivan,standart,109,taban,30,zincir_hasat dolunay nadir_reaktor,dolunay
+10,Hasar-alan,bahcivan,standart,109,taban,33,bilgi_filizi agir_darbe artci_patlama,agir_darbe
+10,Hasar-alan,bahcivan,standart,109,taban,36,hasat_ritmi davranisa_adanis hasat_yankisi,hasat_ritmi
+10,Hasar-alan,bahcivan,standart,109,taban,40,genis_savurus hasat_yankisi nadir_tohum,genis_savurus
+10,Hasar-alan,bahcivan,standart,109,taban,43,cifte_akim canavar_kesimi kivilcim,canavar_kesimi
+10,Hasar-alan,bahcivan,standart,109,taban,46,artci_patlama bereketli_toprak elektrik_anteni,bereketli_toprak
+10,Hasar-alan,bahcivan,standart,109,taban,50,nadir_tohum bereketli_ogrenim genis_savurus,genis_savurus
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,20,kritik_goz kivilcim agir_darbe,kritik_goz
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,43,asiri_yukleme buyuyen_ay bereketli_ogrenim,buyuyen_ay
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+11,Hasar-alan,bahcivan,standart,100,taban · gezen,50,kivilcim asiri_yukleme cifte_akim,kivilcim
+12,Hasar-alan,bahcivan,standart,101,taban · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+12,Hasar-alan,bahcivan,standart,101,taban · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+12,Hasar-alan,bahcivan,standart,101,taban · gezen,10,hizli_bilek bilgi_filizi elektrik_anteni,hizli_bilek
+12,Hasar-alan,bahcivan,standart,101,taban · gezen,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,3,bilgi_filizi hizli_bilek hilal_darbesi,hilal_darbesi
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,6,keskin_bicak nadir_tohum bereketli_toprak,keskin_bicak
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,16,nadir_reaktor hasat_yankisi altin_hedef,altin_hedef
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,20,acgozlu_hasat nadir_reaktor altin_hedef,acgozlu_hasat
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,23,artci_patlama agir_darbe kritik_goz,kritik_goz
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,26,tasan_hasar firtina_bilegi agir_darbe,tasan_hasar
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,30,canavar_kesimi cifte_akim zincir_hasat,canavar_kesimi
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,33,artci_patlama bereketli_toprak bereketli_ogrenim,bereketli_toprak
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,36,agir_darbe artci_patlama zincir_hasat,agir_darbe
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,40,firtina_bilegi bereketli_ogrenim zincir_hasat,firtina_bilegi
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,43,asiri_yukleme bilgi_filizi agir_darbe,agir_darbe
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,46,bereketli_toprak bilgi_filizi asiri_yukleme,bereketli_toprak
+13,Hasar-alan,bahcivan,standart,102,taban · gezen,50,davranisa_adanis zincir_hasat bilgi_filizi,bilgi_filizi
+14,Hasar-alan,bahcivan,standart,103,taban · gezen,3,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+14,Hasar-alan,bahcivan,standart,103,taban · gezen,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+14,Hasar-alan,bahcivan,standart,103,taban · gezen,10,bilgi_filizi hilal_darbesi nadir_tohum,hilal_darbesi
+14,Hasar-alan,bahcivan,standart,103,taban · gezen,13,altin_hedef bereketli_toprak nadir_reaktor,bereketli_toprak
+15,Hasar-alan,bahcivan,standart,104,taban · gezen,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+15,Hasar-alan,bahcivan,standart,104,taban · gezen,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+15,Hasar-alan,bahcivan,standart,104,taban · gezen,10,hizli_bilek hilal_darbesi elektrik_anteni,hilal_darbesi
+16,Davranış yönü,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+16,Davranış yönü,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+16,Davranış yönü,bahcivan,standart,100,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+16,Davranış yönü,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+16,Davranış yönü,bahcivan,standart,100,taban,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+16,Davranış yönü,bahcivan,standart,100,taban,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+16,Davranış yönü,bahcivan,standart,100,taban,23,firtina_bilegi artci_patlama bilgi_filizi,artci_patlama
+16,Davranış yönü,bahcivan,standart,100,taban,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+16,Davranış yönü,bahcivan,standart,100,taban,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+16,Davranış yönü,bahcivan,standart,100,taban,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+16,Davranış yönü,bahcivan,standart,100,taban,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+16,Davranış yönü,bahcivan,standart,100,taban,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+16,Davranış yönü,bahcivan,standart,100,taban,43,zincir_hasat kritik_goz bereketli_ogrenim,zincir_hasat
+16,Davranış yönü,bahcivan,standart,100,taban,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+16,Davranış yönü,bahcivan,standart,100,taban,50,nadir_tohum davranisa_adanis tasan_hasar,nadir_tohum
+17,Davranış yönü,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+17,Davranış yönü,bahcivan,standart,101,taban,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+17,Davranış yönü,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+17,Davranış yönü,bahcivan,standart,101,taban,13,kritik_ark kritik_goz yikim_gucu,yikim_gucu
+17,Davranış yönü,bahcivan,standart,101,taban,16,kritik_goz tasan_hasar kritik_ark,kritik_goz
+17,Davranış yönü,bahcivan,standart,101,taban,20,nadir_tohum kivilcim acgozlu_hasat,kivilcim
+17,Davranış yönü,bahcivan,standart,101,taban,23,zincir_hasat firtina_bilegi hasat_ritmi,zincir_hasat
+17,Davranış yönü,bahcivan,standart,101,taban,26,asiri_yukleme kritik_goz cifte_akim,asiri_yukleme
+17,Davranış yönü,bahcivan,standart,101,taban,30,firtina_bilegi davranisa_adanis cifte_akim,cifte_akim
+17,Davranış yönü,bahcivan,standart,101,taban,33,elektrik_anteni canavar_kesimi agir_darbe,canavar_kesimi
+17,Davranış yönü,bahcivan,standart,101,taban,36,nadir_tohum agir_darbe genis_savurus,genis_savurus
+17,Davranış yönü,bahcivan,standart,101,taban,40,firtina_bilegi artci_patlama yikim_gucu,yikim_gucu
+17,Davranış yönü,bahcivan,standart,101,taban,43,hasat_yankisi bereketli_ogrenim kritik_ark,hasat_yankisi
+17,Davranış yönü,bahcivan,standart,101,taban,46,acgozlu_hasat bereketli_ogrenim nadir_tohum,nadir_tohum
+17,Davranış yönü,bahcivan,standart,101,taban,50,kivilcim artci_patlama tasan_hasar,kivilcim
+18,Davranış yönü,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+18,Davranış yönü,bahcivan,standart,102,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+18,Davranış yönü,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+19,Davranış yönü,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,hizli_bilek
+19,Davranış yönü,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+19,Davranış yönü,bahcivan,standart,103,taban,10,bilgi_filizi hilal_darbesi nadir_tohum,nadir_tohum
+19,Davranış yönü,bahcivan,standart,103,taban,13,kritik_goz nadir_tohum nadir_reaktor,nadir_reaktor
+20,Davranış yönü,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+20,Davranış yönü,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+20,Davranış yönü,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,hizli_bilek
+20,Davranış yönü,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+20,Davranış yönü,bahcivan,standart,104,taban,16,agir_darbe hilal_darbesi acgozlu_hasat,agir_darbe
+20,Davranış yönü,bahcivan,standart,104,taban,20,kritik_goz kritik_ark altin_hedef,kritik_goz
+20,Davranış yönü,bahcivan,standart,104,taban,23,zincir_hasat genis_savurus artci_patlama,zincir_hasat
+20,Davranış yönü,bahcivan,standart,104,taban,26,kritik_goz artci_patlama bereketli_ogrenim,artci_patlama
+20,Davranış yönü,bahcivan,standart,104,taban,30,kritik_ark kritik_goz firtina_bilegi,firtina_bilegi
+20,Davranış yönü,bahcivan,standart,104,taban,33,bereketli_ogrenim nadir_reaktor bereketli_toprak,nadir_reaktor
+20,Davranış yönü,bahcivan,standart,104,taban,36,bereketli_ogrenim cifte_akim davranisa_adanis,cifte_akim
+20,Davranış yönü,bahcivan,standart,104,taban,40,asiri_yukleme acgozlu_hasat canavar_kesimi,asiri_yukleme
+20,Davranış yönü,bahcivan,standart,104,taban,43,acgozlu_hasat nadir_tohum canavar_kesimi,nadir_tohum
+20,Davranış yönü,bahcivan,standart,104,taban,46,genis_savurus kritik_ark hasat_yankisi,hasat_yankisi
+20,Davranış yönü,bahcivan,standart,104,taban,50,kivilcim davranisa_adanis bereketli_ogrenim,kivilcim
+21,Davranış yönü,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,bereketli_toprak
+21,Davranış yönü,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,hizli_bilek
+21,Davranış yönü,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,hizli_bilek
+21,Davranış yönü,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi bereketli_toprak,nadir_reaktor
+21,Davranış yönü,bahcivan,standart,105,taban,16,kritik_goz tasan_hasar acgozlu_hasat,kritik_goz
+21,Davranış yönü,bahcivan,standart,105,taban,20,elektrik_anteni yikim_gucu bilgi_filizi,yikim_gucu
+21,Davranış yönü,bahcivan,standart,105,taban,23,cifte_akim agir_darbe bilgi_filizi,cifte_akim
+21,Davranış yönü,bahcivan,standart,105,taban,26,genis_savurus firtina_bilegi hilal_darbesi,firtina_bilegi
+21,Davranış yönü,bahcivan,standart,105,taban,30,zincir_hasat keskin_bicak hasat_yankisi,zincir_hasat
+21,Davranış yönü,bahcivan,standart,105,taban,33,kritik_ark davranisa_adanis bereketli_toprak,bereketli_toprak
+21,Davranış yönü,bahcivan,standart,105,taban,36,acgozlu_hasat artci_patlama davranisa_adanis,artci_patlama
+21,Davranış yönü,bahcivan,standart,105,taban,40,bereketli_ogrenim hasat_yankisi genis_savurus,hasat_yankisi
+21,Davranış yönü,bahcivan,standart,105,taban,43,nadir_tohum canavar_kesimi bereketli_toprak,bereketli_toprak
+21,Davranış yönü,bahcivan,standart,105,taban,46,davranisa_adanis bereketli_ogrenim altin_hedef,altin_hedef
+21,Davranış yönü,bahcivan,standart,105,taban,50,bereketli_ogrenim genis_savurus davranisa_adanis,genis_savurus
+22,Davranış yönü,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,nadir_tohum
+22,Davranış yönü,bahcivan,standart,106,taban,6,elektrik_anteni hilal_darbesi nadir_tohum,nadir_tohum
+22,Davranış yönü,bahcivan,standart,106,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+23,Davranış yönü,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hizli_bilek
+23,Davranış yönü,bahcivan,standart,107,taban,6,hilal_darbesi bereketli_toprak elektrik_anteni,bereketli_toprak
+23,Davranış yönü,bahcivan,standart,107,taban,10,hilal_darbesi bilgi_filizi keskin_bicak,keskin_bicak
+24,Davranış yönü,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,keskin_bicak
+24,Davranış yönü,bahcivan,standart,108,taban,6,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+24,Davranış yönü,bahcivan,standart,108,taban,10,nadir_tohum keskin_bicak bereketli_toprak,bereketli_toprak
+24,Davranış yönü,bahcivan,standart,108,taban,13,bilgi_filizi kritik_ark acgozlu_hasat,bilgi_filizi
+24,Davranış yönü,bahcivan,standart,108,taban,16,kivilcim nadir_reaktor kritik_ark,kivilcim
+24,Davranış yönü,bahcivan,standart,108,taban,20,altin_hedef hilal_darbesi kritik_goz,kritik_goz
+24,Davranış yönü,bahcivan,standart,108,taban,23,firtina_bilegi hizli_bilek bereketli_ogrenim,hizli_bilek
+24,Davranış yönü,bahcivan,standart,108,taban,26,asiri_yukleme firtina_bilegi hilal_darbesi,asiri_yukleme
+24,Davranış yönü,bahcivan,standart,108,taban,30,artci_patlama davranisa_adanis nadir_reaktor,nadir_reaktor
+24,Davranış yönü,bahcivan,standart,108,taban,33,bereketli_ogrenim keskin_bicak kritik_goz,keskin_bicak
+24,Davranış yönü,bahcivan,standart,108,taban,36,kritik_ark canavar_kesimi bereketli_ogrenim,canavar_kesimi
+24,Davranış yönü,bahcivan,standart,108,taban,40,cifte_akim hasat_ritmi kritik_ark,cifte_akim
+24,Davranış yönü,bahcivan,standart,108,taban,43,hasat_ritmi bereketli_ogrenim zincir_hasat,zincir_hasat
+24,Davranış yönü,bahcivan,standart,108,taban,46,firtina_bilegi acgozlu_hasat artci_patlama,artci_patlama
+24,Davranış yönü,bahcivan,standart,108,taban,50,firtina_bilegi hizli_bilek genis_savurus,hizli_bilek
+25,Davranış yönü,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+25,Davranış yönü,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak bilgi_filizi,hizli_bilek
+25,Davranış yönü,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,hizli_bilek
+25,Davranış yönü,bahcivan,standart,109,taban,13,kritik_goz kritik_ark bilgi_filizi,kritik_goz
+25,Davranış yönü,bahcivan,standart,109,taban,16,acgozlu_hasat bereketli_toprak nadir_reaktor,nadir_reaktor
+25,Davranış yönü,bahcivan,standart,109,taban,20,kritik_goz tasan_hasar nadir_tohum,nadir_tohum
+25,Davranış yönü,bahcivan,standart,109,taban,23,asiri_yukleme cifte_akim davranisa_adanis,asiri_yukleme
+25,Davranış yönü,bahcivan,standart,109,taban,26,kritik_goz firtina_bilegi canavar_kesimi,firtina_bilegi
+25,Davranış yönü,bahcivan,standart,109,taban,30,davranisa_adanis zincir_hasat hasat_yankisi,zincir_hasat
+25,Davranış yönü,bahcivan,standart,109,taban,33,nadir_tohum agir_darbe canavar_kesimi,nadir_tohum
+25,Davranış yönü,bahcivan,standart,109,taban,36,artci_patlama davranisa_adanis yikim_gucu,yikim_gucu
+25,Davranış yönü,bahcivan,standart,109,taban,40,genis_savurus hasat_yankisi nadir_tohum,hasat_yankisi
+25,Davranış yönü,bahcivan,standart,109,taban,43,cifte_akim canavar_kesimi hilal_darbesi,cifte_akim
+25,Davranış yönü,bahcivan,standart,109,taban,46,canavar_kesimi bereketli_toprak elektrik_anteni,bereketli_toprak
+25,Davranış yönü,bahcivan,standart,109,taban,50,nadir_tohum bereketli_ogrenim genis_savurus,genis_savurus
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,30,asiri_yukleme bilgi_filizi nadir_tohum,asiri_yukleme
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,33,genis_savurus davranisa_adanis kritik_ark,genis_savurus
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,40,hasat_ritmi agir_darbe artci_patlama,artci_patlama
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,43,zincir_hasat agir_darbe bereketli_ogrenim,zincir_hasat
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+26,Davranış yönü,bahcivan,standart,100,taban · gezen,50,nadir_tohum davranisa_adanis kritik_ark,nadir_tohum
+27,Davranış yönü,bahcivan,standart,101,taban · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+27,Davranış yönü,bahcivan,standart,101,taban · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,bilgi_filizi
+27,Davranış yönü,bahcivan,standart,101,taban · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+27,Davranış yönü,bahcivan,standart,101,taban · gezen,13,kritik_ark kritik_goz yikim_gucu,yikim_gucu
+28,Davranış yönü,bahcivan,standart,102,taban · gezen,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+28,Davranış yönü,bahcivan,standart,102,taban · gezen,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+28,Davranış yönü,bahcivan,standart,102,taban · gezen,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+28,Davranış yönü,bahcivan,standart,102,taban · gezen,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+29,Davranış yönü,bahcivan,standart,103,taban · gezen,3,hizli_bilek keskin_bicak bereketli_toprak,hizli_bilek
+29,Davranış yönü,bahcivan,standart,103,taban · gezen,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+29,Davranış yönü,bahcivan,standart,103,taban · gezen,10,bilgi_filizi hilal_darbesi nadir_tohum,nadir_tohum
+30,Davranış yönü,bahcivan,standart,104,taban · gezen,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+30,Davranış yönü,bahcivan,standart,104,taban · gezen,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+30,Davranış yönü,bahcivan,standart,104,taban · gezen,10,hizli_bilek hilal_darbesi elektrik_anteni,hizli_bilek
+31,Patlama yolu,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+31,Patlama yolu,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+31,Patlama yolu,bahcivan,standart,100,taban,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+31,Patlama yolu,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+31,Patlama yolu,bahcivan,standart,100,taban,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+31,Patlama yolu,bahcivan,standart,100,taban,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+31,Patlama yolu,bahcivan,standart,100,taban,23,firtina_bilegi cifte_akim bilgi_filizi,firtina_bilegi
+31,Patlama yolu,bahcivan,standart,100,taban,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+31,Patlama yolu,bahcivan,standart,100,taban,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+31,Patlama yolu,bahcivan,standart,100,taban,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+31,Patlama yolu,bahcivan,standart,100,taban,36,bereketli_ogrenim keskin_bicak artci_patlama,artci_patlama
+31,Patlama yolu,bahcivan,standart,100,taban,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+31,Patlama yolu,bahcivan,standart,100,taban,43,zincir_hasat kritik_goz bereketli_ogrenim,kritik_goz
+31,Patlama yolu,bahcivan,standart,100,taban,46,bereketli_ogrenim zincir_hasat bereketli_toprak,bereketli_toprak
+31,Patlama yolu,bahcivan,standart,100,taban,50,bilgi_filizi zincir_hasat genis_savurus,genis_savurus
+32,Patlama yolu,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+32,Patlama yolu,bahcivan,standart,101,taban,6,hilal_darbesi nadir_tohum elektrik_anteni,nadir_tohum
+32,Patlama yolu,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+32,Patlama yolu,bahcivan,standart,101,taban,13,kritik_ark kritik_goz yikim_gucu,yikim_gucu
+33,Patlama yolu,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+33,Patlama yolu,bahcivan,standart,102,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+33,Patlama yolu,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+33,Patlama yolu,bahcivan,standart,102,taban,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+33,Patlama yolu,bahcivan,standart,102,taban,16,nadir_reaktor hasat_yankisi altin_hedef,nadir_reaktor
+33,Patlama yolu,bahcivan,standart,102,taban,20,acgozlu_hasat tasan_hasar agir_darbe,agir_darbe
+33,Patlama yolu,bahcivan,standart,102,taban,23,artci_patlama kivilcim kritik_goz,artci_patlama
+33,Patlama yolu,bahcivan,standart,102,taban,26,hasat_yankisi canavar_kesimi hilal_darbesi,hasat_yankisi
+33,Patlama yolu,bahcivan,standart,102,taban,30,genis_savurus cifte_akim zincir_hasat,genis_savurus
+33,Patlama yolu,bahcivan,standart,102,taban,33,firtina_bilegi bereketli_toprak bereketli_ogrenim,bereketli_toprak
+33,Patlama yolu,bahcivan,standart,102,taban,36,kivilcim firtina_bilegi davranisa_adanis,kivilcim
+33,Patlama yolu,bahcivan,standart,102,taban,40,canavar_kesimi bereketli_ogrenim zincir_hasat,canavar_kesimi
+33,Patlama yolu,bahcivan,standart,102,taban,43,asiri_yukleme nadir_tohum kivilcim,kivilcim
+33,Patlama yolu,bahcivan,standart,102,taban,46,bereketli_toprak bilgi_filizi asiri_yukleme,asiri_yukleme
+33,Patlama yolu,bahcivan,standart,102,taban,50,bereketli_ogrenim davranisa_adanis nadir_tohum,nadir_tohum
+34,Patlama yolu,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,bereketli_toprak
+34,Patlama yolu,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+34,Patlama yolu,bahcivan,standart,103,taban,10,bilgi_filizi hilal_darbesi nadir_tohum,nadir_tohum
+35,Patlama yolu,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+35,Patlama yolu,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+35,Patlama yolu,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,hizli_bilek
+35,Patlama yolu,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+35,Patlama yolu,bahcivan,standart,104,taban,16,agir_darbe hilal_darbesi acgozlu_hasat,agir_darbe
+35,Patlama yolu,bahcivan,standart,104,taban,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+35,Patlama yolu,bahcivan,standart,104,taban,23,zincir_hasat genis_savurus artci_patlama,artci_patlama
+35,Patlama yolu,bahcivan,standart,104,taban,26,kritik_goz hasat_ritmi bereketli_ogrenim,kritik_goz
+35,Patlama yolu,bahcivan,standart,104,taban,30,hasat_yankisi altin_hedef firtina_bilegi,hasat_yankisi
+35,Patlama yolu,bahcivan,standart,104,taban,33,bereketli_ogrenim genis_savurus nadir_tohum,genis_savurus
+35,Patlama yolu,bahcivan,standart,104,taban,36,bereketli_ogrenim hasat_ritmi davranisa_adanis,hasat_ritmi
+35,Patlama yolu,bahcivan,standart,104,taban,40,asiri_yukleme genis_savurus firtina_bilegi,asiri_yukleme
+35,Patlama yolu,bahcivan,standart,104,taban,43,canavar_kesimi nadir_tohum firtina_bilegi,firtina_bilegi
+35,Patlama yolu,bahcivan,standart,104,taban,46,genis_savurus kritik_ark nadir_reaktor,nadir_reaktor
+35,Patlama yolu,bahcivan,standart,104,taban,50,kivilcim davranisa_adanis bereketli_ogrenim,kivilcim
+36,Patlama yolu,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,bereketli_toprak
+36,Patlama yolu,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,hizli_bilek
+36,Patlama yolu,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,hizli_bilek
+36,Patlama yolu,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi bereketli_toprak,nadir_reaktor
+36,Patlama yolu,bahcivan,standart,105,taban,16,kritik_goz tasan_hasar acgozlu_hasat,kritik_goz
+36,Patlama yolu,bahcivan,standart,105,taban,20,elektrik_anteni yikim_gucu bilgi_filizi,yikim_gucu
+36,Patlama yolu,bahcivan,standart,105,taban,23,cifte_akim agir_darbe bilgi_filizi,bilgi_filizi
+36,Patlama yolu,bahcivan,standart,105,taban,26,genis_savurus artci_patlama kivilcim,artci_patlama
+36,Patlama yolu,bahcivan,standart,105,taban,30,davranisa_adanis hizli_bilek tasan_hasar,hizli_bilek
+36,Patlama yolu,bahcivan,standart,105,taban,33,acgozlu_hasat davranisa_adanis bilgi_filizi,bilgi_filizi
+36,Patlama yolu,bahcivan,standart,105,taban,36,canavar_kesimi cifte_akim zincir_hasat,canavar_kesimi
+36,Patlama yolu,bahcivan,standart,105,taban,40,bereketli_ogrenim firtina_bilegi genis_savurus,firtina_bilegi
+36,Patlama yolu,bahcivan,standart,105,taban,43,elektrik_anteni hasat_ritmi hilal_darbesi,hasat_ritmi
+36,Patlama yolu,bahcivan,standart,105,taban,46,davranisa_adanis bereketli_ogrenim altin_hedef,altin_hedef
+36,Patlama yolu,bahcivan,standart,105,taban,50,bereketli_ogrenim genis_savurus davranisa_adanis,genis_savurus
+37,Patlama yolu,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,nadir_tohum
+37,Patlama yolu,bahcivan,standart,106,taban,6,elektrik_anteni hilal_darbesi nadir_tohum,nadir_tohum
+37,Patlama yolu,bahcivan,standart,106,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+38,Patlama yolu,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hizli_bilek
+38,Patlama yolu,bahcivan,standart,107,taban,6,hilal_darbesi bereketli_toprak elektrik_anteni,bereketli_toprak
+38,Patlama yolu,bahcivan,standart,107,taban,10,hilal_darbesi bilgi_filizi keskin_bicak,keskin_bicak
+38,Patlama yolu,bahcivan,standart,107,taban,13,hasat_yankisi kritik_goz yikim_gucu,yikim_gucu
+38,Patlama yolu,bahcivan,standart,107,taban,16,hasat_yankisi nadir_tohum kritik_goz,hasat_yankisi
+38,Patlama yolu,bahcivan,standart,107,taban,20,acgozlu_hasat keskin_bicak elektrik_anteni,keskin_bicak
+38,Patlama yolu,bahcivan,standart,107,taban,23,bereketli_ogrenim canavar_kesimi nadir_reaktor,nadir_reaktor
+38,Patlama yolu,bahcivan,standart,107,taban,26,genis_savurus artci_patlama asiri_yukleme,artci_patlama
+38,Patlama yolu,bahcivan,standart,107,taban,30,firtina_bilegi cifte_akim acgozlu_hasat,firtina_bilegi
+38,Patlama yolu,bahcivan,standart,107,taban,33,genis_savurus canavar_kesimi asiri_yukleme,asiri_yukleme
+38,Patlama yolu,bahcivan,standart,107,taban,36,cifte_akim acgozlu_hasat zincir_hasat,cifte_akim
+38,Patlama yolu,bahcivan,standart,107,taban,40,tasan_hasar kritik_ark genis_savurus,genis_savurus
+38,Patlama yolu,bahcivan,standart,107,taban,43,agir_darbe genis_savurus kritik_goz,genis_savurus
+38,Patlama yolu,bahcivan,standart,107,taban,46,tasan_hasar davranisa_adanis hasat_ritmi,hasat_ritmi
+38,Patlama yolu,bahcivan,standart,107,taban,50,yikim_gucu canavar_kesimi altin_hedef,yikim_gucu
+39,Patlama yolu,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,keskin_bicak
+39,Patlama yolu,bahcivan,standart,108,taban,6,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+39,Patlama yolu,bahcivan,standart,108,taban,10,nadir_tohum keskin_bicak bereketli_toprak,bereketli_toprak
+39,Patlama yolu,bahcivan,standart,108,taban,13,bilgi_filizi kritik_ark acgozlu_hasat,bilgi_filizi
+40,Patlama yolu,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+40,Patlama yolu,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak elektrik_anteni,hizli_bilek
+40,Patlama yolu,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,bereketli_toprak
+41,Patlama yolu,bahcivan,standart,100,taban · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+41,Patlama yolu,bahcivan,standart,100,taban · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+41,Patlama yolu,bahcivan,standart,100,taban · gezen,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+42,Patlama yolu,bahcivan,standart,101,taban · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+42,Patlama yolu,bahcivan,standart,101,taban · gezen,6,hilal_darbesi nadir_tohum elektrik_anteni,nadir_tohum
+42,Patlama yolu,bahcivan,standart,101,taban · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,16,nadir_reaktor hasat_yankisi altin_hedef,nadir_reaktor
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,20,acgozlu_hasat tasan_hasar agir_darbe,agir_darbe
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,23,artci_patlama kivilcim kritik_goz,artci_patlama
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,26,hasat_yankisi canavar_kesimi hilal_darbesi,hasat_yankisi
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,30,genis_savurus cifte_akim zincir_hasat,genis_savurus
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,33,firtina_bilegi bereketli_toprak bereketli_ogrenim,bereketli_toprak
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,36,kivilcim firtina_bilegi davranisa_adanis,kivilcim
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,40,canavar_kesimi bereketli_ogrenim zincir_hasat,canavar_kesimi
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,43,asiri_yukleme nadir_tohum kivilcim,kivilcim
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,46,bereketli_toprak bilgi_filizi asiri_yukleme,asiri_yukleme
+43,Patlama yolu,bahcivan,standart,102,taban · gezen,50,bereketli_ogrenim davranisa_adanis nadir_tohum,nadir_tohum
+44,Patlama yolu,bahcivan,standart,103,taban · gezen,3,hizli_bilek keskin_bicak bereketli_toprak,bereketli_toprak
+44,Patlama yolu,bahcivan,standart,103,taban · gezen,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+44,Patlama yolu,bahcivan,standart,103,taban · gezen,10,bilgi_filizi hilal_darbesi nadir_tohum,nadir_tohum
+45,Patlama yolu,bahcivan,standart,104,taban · gezen,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+45,Patlama yolu,bahcivan,standart,104,taban · gezen,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+45,Patlama yolu,bahcivan,standart,104,taban · gezen,10,hizli_bilek hilal_darbesi elektrik_anteni,hizli_bilek
+46,Elektrik yolu,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,elektrik_anteni
+46,Elektrik yolu,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+46,Elektrik yolu,bahcivan,standart,100,taban,10,nadir_tohum bilgi_filizi keskin_bicak,keskin_bicak
+46,Elektrik yolu,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+46,Elektrik yolu,bahcivan,standart,100,taban,16,tasan_hasar keskin_bicak hasat_yankisi,keskin_bicak
+46,Elektrik yolu,bahcivan,standart,100,taban,20,agir_darbe kivilcim hilal_darbesi,kivilcim
+46,Elektrik yolu,bahcivan,standart,100,taban,23,firtina_bilegi artci_patlama hilal_darbesi,firtina_bilegi
+46,Elektrik yolu,bahcivan,standart,100,taban,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+46,Elektrik yolu,bahcivan,standart,100,taban,30,asiri_yukleme bilgi_filizi bereketli_toprak,bereketli_toprak
+46,Elektrik yolu,bahcivan,standart,100,taban,33,genis_savurus davranisa_adanis kritik_ark,genis_savurus
+46,Elektrik yolu,bahcivan,standart,100,taban,36,bereketli_ogrenim keskin_bicak cifte_akim,cifte_akim
+46,Elektrik yolu,bahcivan,standart,100,taban,40,hasat_ritmi kritik_goz artci_patlama,kritik_goz
+46,Elektrik yolu,bahcivan,standart,100,taban,43,asiri_yukleme altin_hedef bereketli_ogrenim,altin_hedef
+46,Elektrik yolu,bahcivan,standart,100,taban,46,davranisa_adanis asiri_yukleme bereketli_toprak,bereketli_toprak
+46,Elektrik yolu,bahcivan,standart,100,taban,50,hilal_darbesi asiri_yukleme canavar_kesimi,canavar_kesimi
+47,Elektrik yolu,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+47,Elektrik yolu,bahcivan,standart,101,taban,6,hilal_darbesi nadir_tohum elektrik_anteni,elektrik_anteni
+47,Elektrik yolu,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+47,Elektrik yolu,bahcivan,standart,101,taban,13,iletken_hat altin_hedef yikim_gucu,yikim_gucu
+48,Elektrik yolu,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+48,Elektrik yolu,bahcivan,standart,102,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+48,Elektrik yolu,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+48,Elektrik yolu,bahcivan,standart,102,taban,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+48,Elektrik yolu,bahcivan,standart,102,taban,16,nadir_reaktor hasat_yankisi altin_hedef,nadir_reaktor
+48,Elektrik yolu,bahcivan,standart,102,taban,20,acgozlu_hasat tasan_hasar agir_darbe,agir_darbe
+48,Elektrik yolu,bahcivan,standart,102,taban,23,artci_patlama kivilcim kritik_goz,kivilcim
+48,Elektrik yolu,bahcivan,standart,102,taban,26,hasat_yankisi firtina_bilegi kivilcim,kivilcim
+48,Elektrik yolu,bahcivan,standart,102,taban,30,canavar_kesimi cifte_akim zincir_hasat,cifte_akim
+48,Elektrik yolu,bahcivan,standart,102,taban,33,firtina_bilegi bereketli_toprak bereketli_ogrenim,bereketli_toprak
+48,Elektrik yolu,bahcivan,standart,102,taban,36,kritik_goz firtina_bilegi zincir_hasat,firtina_bilegi
+48,Elektrik yolu,bahcivan,standart,102,taban,40,genis_savurus bereketli_ogrenim zincir_hasat,genis_savurus
+48,Elektrik yolu,bahcivan,standart,102,taban,43,asiri_yukleme bilgi_filizi agir_darbe,bilgi_filizi
+48,Elektrik yolu,bahcivan,standart,102,taban,46,bereketli_toprak bilgi_filizi asiri_yukleme,bereketli_toprak
+48,Elektrik yolu,bahcivan,standart,102,taban,50,davranisa_adanis zincir_hasat bilgi_filizi,bilgi_filizi
+49,Elektrik yolu,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,bereketli_toprak
+49,Elektrik yolu,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,elektrik_anteni
+49,Elektrik yolu,bahcivan,standart,103,taban,10,nadir_tohum hilal_darbesi bilgi_filizi,nadir_tohum
+50,Elektrik yolu,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+50,Elektrik yolu,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+50,Elektrik yolu,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+50,Elektrik yolu,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+50,Elektrik yolu,bahcivan,standart,104,taban,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+50,Elektrik yolu,bahcivan,standart,104,taban,20,kritik_goz kritik_ark iletken_hat,iletken_hat
+50,Elektrik yolu,bahcivan,standart,104,taban,23,kapali_devre genis_savurus cifte_akim,cifte_akim
+50,Elektrik yolu,bahcivan,standart,104,taban,26,yikim_gucu bereketli_ogrenim davranisa_adanis,yikim_gucu
+50,Elektrik yolu,bahcivan,standart,104,taban,30,nadir_reaktor kritik_ark artci_patlama,nadir_reaktor
+50,Elektrik yolu,bahcivan,standart,104,taban,33,bereketli_ogrenim canavar_kesimi bilgi_filizi,canavar_kesimi
+50,Elektrik yolu,bahcivan,standart,104,taban,36,davranisa_adanis bereketli_ogrenim zincir_hasat,zincir_hasat
+50,Elektrik yolu,bahcivan,standart,104,taban,40,asiri_yukleme genis_savurus artci_patlama,genis_savurus
+50,Elektrik yolu,bahcivan,standart,104,taban,43,bereketli_ogrenim nadir_tohum artci_patlama,nadir_tohum
+50,Elektrik yolu,bahcivan,standart,104,taban,46,genis_savurus acgozlu_hasat firtina_bilegi,firtina_bilegi
+50,Elektrik yolu,bahcivan,standart,104,taban,50,kritik_goz asiri_yukleme kapali_devre,kapali_devre
+51,Elektrik yolu,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,bereketli_toprak
+51,Elektrik yolu,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,elektrik_anteni
+51,Elektrik yolu,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,hizli_bilek
+51,Elektrik yolu,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi nadir_tohum,nadir_reaktor
+52,Elektrik yolu,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,elektrik_anteni
+52,Elektrik yolu,bahcivan,standart,106,taban,6,bilgi_filizi hilal_darbesi bereketli_toprak,bereketli_toprak
+52,Elektrik yolu,bahcivan,standart,106,taban,10,bereketli_toprak bilgi_filizi keskin_bicak,bereketli_toprak
+53,Elektrik yolu,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hizli_bilek
+53,Elektrik yolu,bahcivan,standart,107,taban,6,hilal_darbesi bereketli_toprak elektrik_anteni,elektrik_anteni
+53,Elektrik yolu,bahcivan,standart,107,taban,10,hilal_darbesi nadir_tohum keskin_bicak,keskin_bicak
+53,Elektrik yolu,bahcivan,standart,107,taban,13,kritik_ark altin_hedef yikim_gucu,yikim_gucu
+54,Elektrik yolu,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,elektrik_anteni
+54,Elektrik yolu,bahcivan,standart,108,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+54,Elektrik yolu,bahcivan,standart,108,taban,10,bereketli_toprak keskin_bicak hizli_bilek,bereketli_toprak
+54,Elektrik yolu,bahcivan,standart,108,taban,13,bilgi_filizi iletken_hat acgozlu_hasat,iletken_hat
+55,Elektrik yolu,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+55,Elektrik yolu,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak bilgi_filizi,hizli_bilek
+55,Elektrik yolu,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,bereketli_toprak
+55,Elektrik yolu,bahcivan,standart,109,taban,13,kritik_goz kritik_ark bilgi_filizi,bilgi_filizi
+56,Elektrik yolu,bahcivan,standart,100,taban · gezen,3,keskin_bicak elektrik_anteni hilal_darbesi,elektrik_anteni
+56,Elektrik yolu,bahcivan,standart,100,taban · gezen,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+56,Elektrik yolu,bahcivan,standart,100,taban · gezen,10,nadir_tohum hilal_darbesi keskin_bicak,keskin_bicak
+56,Elektrik yolu,bahcivan,standart,100,taban · gezen,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+57,Elektrik yolu,bahcivan,standart,101,taban · gezen,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+57,Elektrik yolu,bahcivan,standart,101,taban · gezen,6,hilal_darbesi bilgi_filizi elektrik_anteni,elektrik_anteni
+57,Elektrik yolu,bahcivan,standart,101,taban · gezen,10,hizli_bilek bilgi_filizi hilal_darbesi,hizli_bilek
+57,Elektrik yolu,bahcivan,standart,101,taban · gezen,13,iletken_hat altin_hedef yikim_gucu,yikim_gucu
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,3,bilgi_filizi hizli_bilek hilal_darbesi,hizli_bilek
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,13,elektrik_anteni hilal_darbesi kivilcim,kivilcim
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,16,nadir_reaktor hasat_yankisi altin_hedef,nadir_reaktor
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,20,acgozlu_hasat tasan_hasar kritik_goz,kritik_goz
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,23,artci_patlama kivilcim kritik_goz,kivilcim
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,26,tasan_hasar firtina_bilegi kivilcim,kivilcim
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,30,canavar_kesimi cifte_akim zincir_hasat,cifte_akim
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,33,firtina_bilegi nadir_tohum bereketli_ogrenim,firtina_bilegi
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,36,agir_darbe artci_patlama zincir_hasat,agir_darbe
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,40,genis_savurus bereketli_ogrenim zincir_hasat,genis_savurus
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,43,asiri_yukleme bilgi_filizi agir_darbe,bilgi_filizi
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,46,nadir_tohum elektrik_anteni asiri_yukleme,elektrik_anteni
+58,Elektrik yolu,bahcivan,standart,102,taban · gezen,50,davranisa_adanis zincir_hasat bilgi_filizi,bilgi_filizi
+59,Elektrik yolu,bahcivan,standart,103,taban · gezen,3,hizli_bilek keskin_bicak bereketli_toprak,bereketli_toprak
+59,Elektrik yolu,bahcivan,standart,103,taban · gezen,6,elektrik_anteni nadir_tohum bereketli_toprak,elektrik_anteni
+59,Elektrik yolu,bahcivan,standart,103,taban · gezen,10,nadir_tohum hilal_darbesi bilgi_filizi,nadir_tohum
+59,Elektrik yolu,bahcivan,standart,103,taban · gezen,13,altin_hedef nadir_tohum nadir_reaktor,nadir_reaktor
+60,Elektrik yolu,bahcivan,standart,104,taban · gezen,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+60,Elektrik yolu,bahcivan,standart,104,taban · gezen,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+60,Elektrik yolu,bahcivan,standart,104,taban · gezen,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+61,Rezonans arayan,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+61,Rezonans arayan,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+61,Rezonans arayan,bahcivan,standart,100,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+61,Rezonans arayan,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+61,Rezonans arayan,bahcivan,standart,100,taban,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+61,Rezonans arayan,bahcivan,standart,100,taban,20,kritik_goz kivilcim agir_darbe,kritik_goz
+61,Rezonans arayan,bahcivan,standart,100,taban,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+61,Rezonans arayan,bahcivan,standart,100,taban,26,yikim_gucu genis_savurus bereketli_ogrenim,genis_savurus
+61,Rezonans arayan,bahcivan,standart,100,taban,30,asiri_yukleme elektrik_anteni bilgi_filizi,bilgi_filizi
+61,Rezonans arayan,bahcivan,standart,100,taban,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+61,Rezonans arayan,bahcivan,standart,100,taban,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+61,Rezonans arayan,bahcivan,standart,100,taban,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+61,Rezonans arayan,bahcivan,standart,100,taban,43,asiri_yukleme buyuyen_ay bereketli_ogrenim,buyuyen_ay
+61,Rezonans arayan,bahcivan,standart,100,taban,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+61,Rezonans arayan,bahcivan,standart,100,taban,50,kivilcim asiri_yukleme cifte_akim,kivilcim
+62,Rezonans arayan,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+62,Rezonans arayan,bahcivan,standart,101,taban,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+62,Rezonans arayan,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi elektrik_anteni,hizli_bilek
+62,Rezonans arayan,bahcivan,standart,101,taban,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+62,Rezonans arayan,bahcivan,standart,101,taban,16,kritik_goz tasan_hasar kritik_ark,kritik_ark
+62,Rezonans arayan,bahcivan,standart,101,taban,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+62,Rezonans arayan,bahcivan,standart,101,taban,23,zincir_hasat cifte_akim bereketli_ogrenim,zincir_hasat
+62,Rezonans arayan,bahcivan,standart,101,taban,26,asiri_yukleme altin_hedef bereketli_ogrenim,altin_hedef
+62,Rezonans arayan,bahcivan,standart,101,taban,30,cifte_akim asiri_yukleme davranisa_adanis,asiri_yukleme
+62,Rezonans arayan,bahcivan,standart,101,taban,33,kivilcim firtina_bilegi kritik_goz,firtina_bilegi
+63,Rezonans arayan,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hilal_darbesi
+63,Rezonans arayan,bahcivan,standart,102,taban,6,keskin_bicak nadir_tohum bereketli_toprak,keskin_bicak
+63,Rezonans arayan,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+64,Rezonans arayan,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+64,Rezonans arayan,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+64,Rezonans arayan,bahcivan,standart,103,taban,10,bilgi_filizi hilal_darbesi nadir_tohum,hilal_darbesi
+64,Rezonans arayan,bahcivan,standart,103,taban,13,altin_hedef bereketli_toprak nadir_reaktor,bereketli_toprak
+64,Rezonans arayan,bahcivan,standart,103,taban,16,kritik_ark tasan_hasar acgozlu_hasat,acgozlu_hasat
+64,Rezonans arayan,bahcivan,standart,103,taban,20,agir_darbe kivilcim tasan_hasar,tasan_hasar
+64,Rezonans arayan,bahcivan,standart,103,taban,23,kritik_ark artci_patlama asiri_yukleme,kritik_ark
+64,Rezonans arayan,bahcivan,standart,103,taban,26,nadir_tohum zincir_hasat asiri_yukleme,nadir_tohum
+64,Rezonans arayan,bahcivan,standart,103,taban,30,canavar_kesimi agir_darbe zincir_hasat,canavar_kesimi
+64,Rezonans arayan,bahcivan,standart,103,taban,33,firtina_bilegi genis_savurus kritik_goz,genis_savurus
+64,Rezonans arayan,bahcivan,standart,103,taban,36,bereketli_ogrenim hasat_ritmi cifte_akim,hasat_ritmi
+64,Rezonans arayan,bahcivan,standart,103,taban,40,genis_savurus buyuyen_ay agir_darbe,genis_savurus
+64,Rezonans arayan,bahcivan,standart,103,taban,43,davranisa_adanis firtina_bilegi asiri_yukleme,firtina_bilegi
+64,Rezonans arayan,bahcivan,standart,103,taban,46,bereketli_ogrenim nadir_reaktor artci_patlama,nadir_reaktor
+64,Rezonans arayan,bahcivan,standart,103,taban,50,altin_hedef davranisa_adanis kivilcim,altin_hedef
+65,Rezonans arayan,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+65,Rezonans arayan,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+65,Rezonans arayan,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,hilal_darbesi
+65,Rezonans arayan,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+65,Rezonans arayan,bahcivan,standart,104,taban,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+65,Rezonans arayan,bahcivan,standart,104,taban,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+65,Rezonans arayan,bahcivan,standart,104,taban,23,zincir_hasat genis_savurus cifte_akim,genis_savurus
+65,Rezonans arayan,bahcivan,standart,104,taban,26,altin_hedef hasat_ritmi bereketli_ogrenim,altin_hedef
+65,Rezonans arayan,bahcivan,standart,104,taban,30,tasan_hasar yikim_gucu artci_patlama,tasan_hasar
+65,Rezonans arayan,bahcivan,standart,104,taban,33,hasat_ritmi canavar_kesimi nadir_tohum,canavar_kesimi
+65,Rezonans arayan,bahcivan,standart,104,taban,36,bereketli_ogrenim hasat_ritmi davranisa_adanis,hasat_ritmi
+65,Rezonans arayan,bahcivan,standart,104,taban,40,asiri_yukleme firtina_bilegi artci_patlama,firtina_bilegi
+65,Rezonans arayan,bahcivan,standart,104,taban,43,artci_patlama nadir_tohum cifte_akim,nadir_tohum
+65,Rezonans arayan,bahcivan,standart,104,taban,46,genis_savurus hasat_yankisi artci_patlama,genis_savurus
+65,Rezonans arayan,bahcivan,standart,104,taban,50,agir_darbe asiri_yukleme davranisa_adanis,agir_darbe
+66,Rezonans arayan,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,keskin_bicak
+66,Rezonans arayan,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,hizli_bilek
+66,Rezonans arayan,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,keskin_bicak
+66,Rezonans arayan,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi bereketli_toprak,bereketli_toprak
+66,Rezonans arayan,bahcivan,standart,105,taban,16,kritik_goz nadir_reaktor acgozlu_hasat,acgozlu_hasat
+66,Rezonans arayan,bahcivan,standart,105,taban,20,elektrik_anteni yikim_gucu bilgi_filizi,yikim_gucu
+66,Rezonans arayan,bahcivan,standart,105,taban,23,cifte_akim agir_darbe bilgi_filizi,agir_darbe
+66,Rezonans arayan,bahcivan,standart,105,taban,26,genis_savurus artci_patlama kivilcim,genis_savurus
+66,Rezonans arayan,bahcivan,standart,105,taban,30,davranisa_adanis hizli_bilek nadir_reaktor,hizli_bilek
+66,Rezonans arayan,bahcivan,standart,105,taban,33,genis_savurus bereketli_ogrenim bilgi_filizi,genis_savurus
+66,Rezonans arayan,bahcivan,standart,105,taban,36,firtina_bilegi cifte_akim zincir_hasat,firtina_bilegi
+66,Rezonans arayan,bahcivan,standart,105,taban,40,bereketli_ogrenim nadir_reaktor canavar_kesimi,canavar_kesimi
+66,Rezonans arayan,bahcivan,standart,105,taban,43,bilgi_filizi hasat_ritmi nadir_tohum,nadir_tohum
+66,Rezonans arayan,bahcivan,standart,105,taban,46,davranisa_adanis bereketli_ogrenim yikim_gucu,yikim_gucu
+66,Rezonans arayan,bahcivan,standart,105,taban,50,davranisa_adanis artci_patlama bereketli_ogrenim,artci_patlama
+67,Rezonans arayan,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,hilal_darbesi
+67,Rezonans arayan,bahcivan,standart,106,taban,6,bilgi_filizi elektrik_anteni bereketli_toprak,bereketli_toprak
+67,Rezonans arayan,bahcivan,standart,106,taban,10,bereketli_toprak bilgi_filizi keskin_bicak,keskin_bicak
+67,Rezonans arayan,bahcivan,standart,106,taban,13,agir_darbe tasan_hasar keskin_bicak,keskin_bicak
+67,Rezonans arayan,bahcivan,standart,106,taban,16,bilgi_filizi kritik_ark nadir_reaktor,kritik_ark
+67,Rezonans arayan,bahcivan,standart,106,taban,20,agir_darbe tasan_hasar keskin_bicak,keskin_bicak
+67,Rezonans arayan,bahcivan,standart,106,taban,23,canavar_kesimi acgozlu_hasat bereketli_ogrenim,canavar_kesimi
+67,Rezonans arayan,bahcivan,standart,106,taban,26,agir_darbe yikim_gucu bereketli_ogrenim,agir_darbe
+67,Rezonans arayan,bahcivan,standart,106,taban,30,bereketli_ogrenim buyuyen_ay davranisa_adanis,buyuyen_ay
+67,Rezonans arayan,bahcivan,standart,106,taban,33,hasat_yankisi artci_patlama agir_darbe,agir_darbe
+67,Rezonans arayan,bahcivan,standart,106,taban,36,asiri_yukleme yikim_gucu genis_savurus,genis_savurus
+67,Rezonans arayan,bahcivan,standart,106,taban,40,davranisa_adanis bilgi_filizi hasat_ritmi,hasat_ritmi
+67,Rezonans arayan,bahcivan,standart,106,taban,43,firtina_bilegi kivilcim bilgi_filizi,firtina_bilegi
+67,Rezonans arayan,bahcivan,standart,106,taban,46,elektrik_anteni altin_hedef cifte_akim,altin_hedef
+67,Rezonans arayan,bahcivan,standart,106,taban,50,davranisa_adanis genis_savurus yikim_gucu,genis_savurus
+68,Rezonans arayan,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hilal_darbesi
+68,Rezonans arayan,bahcivan,standart,107,taban,6,elektrik_anteni bereketli_toprak bilgi_filizi,bereketli_toprak
+68,Rezonans arayan,bahcivan,standart,107,taban,10,elektrik_anteni nadir_tohum keskin_bicak,keskin_bicak
+69,Rezonans arayan,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,keskin_bicak
+69,Rezonans arayan,bahcivan,standart,108,taban,6,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+69,Rezonans arayan,bahcivan,standart,108,taban,10,nadir_tohum keskin_bicak bereketli_toprak,keskin_bicak
+69,Rezonans arayan,bahcivan,standart,108,taban,13,bilgi_filizi kritik_ark acgozlu_hasat,acgozlu_hasat
+69,Rezonans arayan,bahcivan,standart,108,taban,16,kivilcim tasan_hasar yikim_gucu,tasan_hasar
+69,Rezonans arayan,bahcivan,standart,108,taban,20,altin_hedef elektrik_anteni agir_darbe,agir_darbe
+69,Rezonans arayan,bahcivan,standart,108,taban,23,firtina_bilegi hizli_bilek davranisa_adanis,hizli_bilek
+69,Rezonans arayan,bahcivan,standart,108,taban,26,asiri_yukleme firtina_bilegi hilal_darbesi,hilal_darbesi
+69,Rezonans arayan,bahcivan,standart,108,taban,30,cifte_akim zincir_hasat nadir_reaktor,nadir_reaktor
+69,Rezonans arayan,bahcivan,standart,108,taban,33,bereketli_ogrenim keskin_bicak altin_hedef,keskin_bicak
+69,Rezonans arayan,bahcivan,standart,108,taban,36,kritik_ark artci_patlama davranisa_adanis,kritik_ark
+69,Rezonans arayan,bahcivan,standart,108,taban,40,bereketli_ogrenim hasat_ritmi hasat_yankisi,hasat_ritmi
+69,Rezonans arayan,bahcivan,standart,108,taban,43,cifte_akim bereketli_ogrenim davranisa_adanis,cifte_akim
+69,Rezonans arayan,bahcivan,standart,108,taban,46,artci_patlama canavar_kesimi bereketli_ogrenim,canavar_kesimi
+69,Rezonans arayan,bahcivan,standart,108,taban,50,bereketli_ogrenim bereketli_toprak genis_savurus,genis_savurus
+70,Rezonans arayan,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+70,Rezonans arayan,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak bilgi_filizi,keskin_bicak
+70,Rezonans arayan,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,hilal_darbesi
+70,Rezonans arayan,bahcivan,standart,109,taban,13,kritik_goz buyuyen_ay bilgi_filizi,buyuyen_ay
+70,Rezonans arayan,bahcivan,standart,109,taban,16,acgozlu_hasat nadir_tohum nadir_reaktor,acgozlu_hasat
+70,Rezonans arayan,bahcivan,standart,109,taban,20,kritik_goz tasan_hasar nadir_tohum,tasan_hasar
+70,Rezonans arayan,bahcivan,standart,109,taban,23,asiri_yukleme cifte_akim zincir_hasat,asiri_yukleme
+70,Rezonans arayan,bahcivan,standart,109,taban,26,yikim_gucu artci_patlama cifte_akim,yikim_gucu
+70,Rezonans arayan,bahcivan,standart,109,taban,30,zincir_hasat dolunay genis_savurus,genis_savurus
+70,Rezonans arayan,bahcivan,standart,109,taban,33,elektrik_anteni altin_hedef firtina_bilegi,firtina_bilegi
+70,Rezonans arayan,bahcivan,standart,109,taban,36,bereketli_ogrenim zincir_hasat nadir_reaktor,nadir_reaktor
+70,Rezonans arayan,bahcivan,standart,109,taban,40,canavar_kesimi artci_patlama nadir_tohum,canavar_kesimi
+70,Rezonans arayan,bahcivan,standart,109,taban,43,davranisa_adanis cifte_akim kivilcim,kivilcim
+70,Rezonans arayan,bahcivan,standart,109,taban,46,cifte_akim bereketli_toprak kivilcim,bereketli_toprak
+70,Rezonans arayan,bahcivan,standart,109,taban,50,bilgi_filizi davranisa_adanis hasat_ritmi,hasat_ritmi
+71,Rezonans arayan,bahcivan,standart,110,taban,3,elektrik_anteni nadir_tohum bilgi_filizi,nadir_tohum
+71,Rezonans arayan,bahcivan,standart,110,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+71,Rezonans arayan,bahcivan,standart,110,taban,10,keskin_bicak hilal_darbesi bilgi_filizi,keskin_bicak
+71,Rezonans arayan,bahcivan,standart,110,taban,13,altin_hedef nadir_tohum kritik_ark,kritik_ark
+71,Rezonans arayan,bahcivan,standart,110,taban,16,hasat_yankisi bilgi_filizi kivilcim,kivilcim
+71,Rezonans arayan,bahcivan,standart,110,taban,20,tasan_hasar agir_darbe altin_hedef,tasan_hasar
+71,Rezonans arayan,bahcivan,standart,110,taban,23,artci_patlama asiri_yukleme altin_hedef,altin_hedef
+71,Rezonans arayan,bahcivan,standart,110,taban,26,artci_patlama zincir_hasat davranisa_adanis,artci_patlama
+71,Rezonans arayan,bahcivan,standart,110,taban,30,firtina_bilegi asiri_yukleme zincir_hasat,firtina_bilegi
+71,Rezonans arayan,bahcivan,standart,110,taban,33,hilal_darbesi genis_savurus kritik_goz,genis_savurus
+71,Rezonans arayan,bahcivan,standart,110,taban,36,yikim_gucu bereketli_ogrenim genis_savurus,genis_savurus
+71,Rezonans arayan,bahcivan,standart,110,taban,40,davranisa_adanis bereketli_ogrenim kritik_goz,kritik_goz
+71,Rezonans arayan,bahcivan,standart,110,taban,43,hasat_ritmi agir_darbe bereketli_ogrenim,agir_darbe
+71,Rezonans arayan,bahcivan,standart,110,taban,46,bereketli_ogrenim zincir_hasat nadir_reaktor,nadir_reaktor
+71,Rezonans arayan,bahcivan,standart,110,taban,50,canavar_kesimi bereketli_toprak asiri_yukleme,canavar_kesimi
+72,Rezonans arayan,bahcivan,standart,111,taban,3,bilgi_filizi bereketli_toprak keskin_bicak,keskin_bicak
+72,Rezonans arayan,bahcivan,standart,111,taban,6,hilal_darbesi bilgi_filizi hizli_bilek,hilal_darbesi
+72,Rezonans arayan,bahcivan,standart,111,taban,10,nadir_tohum hizli_bilek bereketli_toprak,hizli_bilek
+72,Rezonans arayan,bahcivan,standart,111,taban,13,hizli_bilek agir_darbe nadir_tohum,hizli_bilek
+72,Rezonans arayan,bahcivan,standart,111,taban,16,hasat_yankisi agir_darbe altin_hedef,agir_darbe
+72,Rezonans arayan,bahcivan,standart,111,taban,20,yikim_gucu kritik_goz hasat_yankisi,kritik_goz
+72,Rezonans arayan,bahcivan,standart,111,taban,23,hasat_ritmi davranisa_adanis firtina_bilegi,firtina_bilegi
+72,Rezonans arayan,bahcivan,standart,111,taban,26,artci_patlama hasat_ritmi cifte_akim,hasat_ritmi
+72,Rezonans arayan,bahcivan,standart,111,taban,30,kivilcim buyuyen_ay davranisa_adanis,buyuyen_ay
+72,Rezonans arayan,bahcivan,standart,111,taban,33,dolunay canavar_kesimi acgozlu_hasat,canavar_kesimi
+72,Rezonans arayan,bahcivan,standart,111,taban,36,bereketli_ogrenim kritik_goz tasan_hasar,tasan_hasar
+72,Rezonans arayan,bahcivan,standart,111,taban,40,acgozlu_hasat kritik_goz davranisa_adanis,acgozlu_hasat
+72,Rezonans arayan,bahcivan,standart,111,taban,43,dolunay kritik_goz davranisa_adanis,dolunay
+72,Rezonans arayan,bahcivan,standart,111,taban,46,cifte_akim yikim_gucu altin_hedef,altin_hedef
+72,Rezonans arayan,bahcivan,standart,111,taban,50,asiri_yukleme davranisa_adanis bereketli_ogrenim,asiri_yukleme
+73,Rezonans arayan,bahcivan,standart,112,taban,3,keskin_bicak hilal_darbesi bilgi_filizi,keskin_bicak
+73,Rezonans arayan,bahcivan,standart,112,taban,6,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+73,Rezonans arayan,bahcivan,standart,112,taban,10,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+73,Rezonans arayan,bahcivan,standart,112,taban,13,kivilcim kritik_ark nadir_tohum,kritik_ark
+73,Rezonans arayan,bahcivan,standart,112,taban,16,kivilcim acgozlu_hasat nadir_reaktor,acgozlu_hasat
+73,Rezonans arayan,bahcivan,standart,112,taban,20,agir_darbe buyuyen_ay kivilcim,buyuyen_ay
+73,Rezonans arayan,bahcivan,standart,112,taban,23,dolunay asiri_yukleme zincir_hasat,dolunay
+73,Rezonans arayan,bahcivan,standart,112,taban,26,bereketli_ogrenim canavar_kesimi genis_savurus,genis_savurus
+73,Rezonans arayan,bahcivan,standart,112,taban,30,artci_patlama zincir_hasat asiri_yukleme,asiri_yukleme
+73,Rezonans arayan,bahcivan,standart,112,taban,33,bereketli_ogrenim artci_patlama genis_savurus,genis_savurus
+73,Rezonans arayan,bahcivan,standart,112,taban,36,zincir_hasat davranisa_adanis bereketli_ogrenim,zincir_hasat
+73,Rezonans arayan,bahcivan,standart,112,taban,40,canavar_kesimi kivilcim bereketli_ogrenim,canavar_kesimi
+73,Rezonans arayan,bahcivan,standart,112,taban,43,cifte_akim agir_darbe artci_patlama,agir_darbe
+73,Rezonans arayan,bahcivan,standart,112,taban,46,kivilcim cifte_akim davranisa_adanis,kivilcim
+73,Rezonans arayan,bahcivan,standart,112,taban,50,davranisa_adanis bereketli_ogrenim kivilcim,kivilcim
+74,Rezonans arayan,bahcivan,standart,113,taban,3,hilal_darbesi keskin_bicak nadir_tohum,keskin_bicak
+74,Rezonans arayan,bahcivan,standart,113,taban,6,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+74,Rezonans arayan,bahcivan,standart,113,taban,10,keskin_bicak bilgi_filizi hizli_bilek,keskin_bicak
+74,Rezonans arayan,bahcivan,standart,113,taban,13,altin_hedef tasan_hasar hasat_yankisi,tasan_hasar
+74,Rezonans arayan,bahcivan,standart,113,taban,16,yikim_gucu hasat_yankisi kritik_ark,kritik_ark
+74,Rezonans arayan,bahcivan,standart,113,taban,20,hilal_darbesi kritik_goz nadir_reaktor,hilal_darbesi
+74,Rezonans arayan,bahcivan,standart,113,taban,23,nadir_tohum cifte_akim asiri_yukleme,nadir_tohum
+74,Rezonans arayan,bahcivan,standart,113,taban,26,artci_patlama firtina_bilegi acgozlu_hasat,acgozlu_hasat
+74,Rezonans arayan,bahcivan,standart,113,taban,30,hasat_ritmi bereketli_ogrenim firtina_bilegi,firtina_bilegi
+74,Rezonans arayan,bahcivan,standart,113,taban,33,bereketli_toprak davranisa_adanis kivilcim,bereketli_toprak
+74,Rezonans arayan,bahcivan,standart,113,taban,36,bereketli_ogrenim hasat_ritmi asiri_yukleme,hasat_ritmi
+74,Rezonans arayan,bahcivan,standart,113,taban,40,genis_savurus davranisa_adanis artci_patlama,genis_savurus
+74,Rezonans arayan,bahcivan,standart,113,taban,43,davranisa_adanis buyuyen_ay cifte_akim,buyuyen_ay
+74,Rezonans arayan,bahcivan,standart,113,taban,46,asiri_yukleme canavar_kesimi yikim_gucu,canavar_kesimi
+74,Rezonans arayan,bahcivan,standart,113,taban,50,kivilcim davranisa_adanis genis_savurus,genis_savurus
+75,Rezonans arayan,bahcivan,standart,114,taban,3,bereketli_toprak nadir_tohum elektrik_anteni,bereketli_toprak
+75,Rezonans arayan,bahcivan,standart,114,taban,6,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+75,Rezonans arayan,bahcivan,standart,114,taban,10,nadir_tohum bilgi_filizi hizli_bilek,hizli_bilek
+75,Rezonans arayan,bahcivan,standart,114,taban,13,kritik_goz acgozlu_hasat tasan_hasar,acgozlu_hasat
+75,Rezonans arayan,bahcivan,standart,114,taban,16,hasat_yankisi kivilcim hizli_bilek,hizli_bilek
+75,Rezonans arayan,bahcivan,standart,114,taban,20,kritik_ark kritik_goz altin_hedef,kritik_ark
+75,Rezonans arayan,bahcivan,standart,114,taban,23,cifte_akim hasat_yankisi hilal_darbesi,hilal_darbesi
+75,Rezonans arayan,bahcivan,standart,114,taban,26,hasat_yankisi artci_patlama hasat_ritmi,hasat_ritmi
+75,Rezonans arayan,bahcivan,standart,114,taban,30,altin_hedef asiri_yukleme nadir_reaktor,altin_hedef
+75,Rezonans arayan,bahcivan,standart,114,taban,33,artci_patlama davranisa_adanis asiri_yukleme,asiri_yukleme
+75,Rezonans arayan,bahcivan,standart,114,taban,36,artci_patlama bereketli_ogrenim genis_savurus,genis_savurus
+75,Rezonans arayan,bahcivan,standart,114,taban,40,artci_patlama bereketli_ogrenim davranisa_adanis,artci_patlama
+75,Rezonans arayan,bahcivan,standart,114,taban,43,bilgi_filizi canavar_kesimi cifte_akim,canavar_kesimi
+75,Rezonans arayan,bahcivan,standart,114,taban,46,bereketli_ogrenim tasan_hasar hasat_yankisi,tasan_hasar
+75,Rezonans arayan,bahcivan,standart,114,taban,50,firtina_bilegi genis_savurus agir_darbe,genis_savurus
+76,Rezonans arayan,bahcivan,standart,115,taban,3,nadir_tohum keskin_bicak elektrik_anteni,keskin_bicak
+76,Rezonans arayan,bahcivan,standart,115,taban,6,hizli_bilek hilal_darbesi nadir_tohum,hilal_darbesi
+76,Rezonans arayan,bahcivan,standart,115,taban,10,bereketli_toprak keskin_bicak hizli_bilek,keskin_bicak
+76,Rezonans arayan,bahcivan,standart,115,taban,13,altin_hedef bilgi_filizi agir_darbe,agir_darbe
+76,Rezonans arayan,bahcivan,standart,115,taban,16,buyuyen_ay nadir_tohum acgozlu_hasat,buyuyen_ay
+76,Rezonans arayan,bahcivan,standart,115,taban,20,agir_darbe hasat_yankisi kivilcim,agir_darbe
+76,Rezonans arayan,bahcivan,standart,115,taban,23,hasat_ritmi yikim_gucu tasan_hasar,tasan_hasar
+76,Rezonans arayan,bahcivan,standart,115,taban,26,artci_patlama davranisa_adanis bereketli_ogrenim,artci_patlama
+76,Rezonans arayan,bahcivan,standart,115,taban,30,davranisa_adanis dolunay kritik_ark,dolunay
+76,Rezonans arayan,bahcivan,standart,115,taban,33,bereketli_ogrenim acgozlu_hasat nadir_reaktor,acgozlu_hasat
+76,Rezonans arayan,bahcivan,standart,115,taban,36,hizli_bilek genis_savurus bereketli_ogrenim,genis_savurus
+76,Rezonans arayan,bahcivan,standart,115,taban,40,genis_savurus zincir_hasat bereketli_ogrenim,genis_savurus
+76,Rezonans arayan,bahcivan,standart,115,taban,43,nadir_tohum asiri_yukleme altin_hedef,nadir_tohum
+76,Rezonans arayan,bahcivan,standart,115,taban,46,davranisa_adanis kritik_goz hasat_ritmi,kritik_goz
+76,Rezonans arayan,bahcivan,standart,115,taban,50,hasat_ritmi kritik_ark zincir_hasat,kritik_ark
+77,Rezonans arayan,bahcivan,standart,116,taban,3,nadir_tohum bereketli_toprak hilal_darbesi,hilal_darbesi
+77,Rezonans arayan,bahcivan,standart,116,taban,6,bilgi_filizi bereketli_toprak elektrik_anteni,bereketli_toprak
+77,Rezonans arayan,bahcivan,standart,116,taban,10,hizli_bilek bilgi_filizi keskin_bicak,keskin_bicak
+77,Rezonans arayan,bahcivan,standart,116,taban,13,acgozlu_hasat elektrik_anteni altin_hedef,acgozlu_hasat
+78,Rezonans arayan,bahcivan,standart,117,taban,3,hilal_darbesi nadir_tohum bereketli_toprak,hilal_darbesi
+78,Rezonans arayan,bahcivan,standart,117,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+78,Rezonans arayan,bahcivan,standart,117,taban,10,hizli_bilek bereketli_toprak bilgi_filizi,hizli_bilek
+78,Rezonans arayan,bahcivan,standart,117,taban,13,keskin_bicak kritik_goz buyuyen_ay,keskin_bicak
+78,Rezonans arayan,bahcivan,standart,117,taban,16,buyuyen_ay agir_darbe tasan_hasar,buyuyen_ay
+78,Rezonans arayan,bahcivan,standart,117,taban,20,elektrik_anteni kritik_ark kritik_goz,kritik_ark
+78,Rezonans arayan,bahcivan,standart,117,taban,23,genis_savurus hasat_ritmi cifte_akim,genis_savurus
+78,Rezonans arayan,bahcivan,standart,117,taban,26,keskin_bicak agir_darbe hasat_ritmi,keskin_bicak
+78,Rezonans arayan,bahcivan,standart,117,taban,30,canavar_kesimi firtina_bilegi genis_savurus,genis_savurus
+78,Rezonans arayan,bahcivan,standart,117,taban,33,bereketli_ogrenim artci_patlama cifte_akim,artci_patlama
+78,Rezonans arayan,bahcivan,standart,117,taban,36,cifte_akim asiri_yukleme bilgi_filizi,bilgi_filizi
+78,Rezonans arayan,bahcivan,standart,117,taban,40,nadir_reaktor davranisa_adanis acgozlu_hasat,acgozlu_hasat
+78,Rezonans arayan,bahcivan,standart,117,taban,43,davranisa_adanis hasat_ritmi asiri_yukleme,hasat_ritmi
+78,Rezonans arayan,bahcivan,standart,117,taban,46,dolunay elektrik_anteni canavar_kesimi,canavar_kesimi
+78,Rezonans arayan,bahcivan,standart,117,taban,50,nadir_tohum altin_hedef bereketli_ogrenim,nadir_tohum
+79,Rezonans arayan,bahcivan,standart,118,taban,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+79,Rezonans arayan,bahcivan,standart,118,taban,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+79,Rezonans arayan,bahcivan,standart,118,taban,10,elektrik_anteni keskin_bicak hizli_bilek,keskin_bicak
+79,Rezonans arayan,bahcivan,standart,118,taban,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+79,Rezonans arayan,bahcivan,standart,118,taban,16,hasat_yankisi tasan_hasar agir_darbe,tasan_hasar
+79,Rezonans arayan,bahcivan,standart,118,taban,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+79,Rezonans arayan,bahcivan,standart,118,taban,23,cifte_akim kivilcim genis_savurus,genis_savurus
+79,Rezonans arayan,bahcivan,standart,118,taban,26,dolunay zincir_hasat asiri_yukleme,dolunay
+79,Rezonans arayan,bahcivan,standart,118,taban,30,artci_patlama davranisa_adanis firtina_bilegi,firtina_bilegi
+79,Rezonans arayan,bahcivan,standart,118,taban,33,altin_hedef zincir_hasat genis_savurus,genis_savurus
+79,Rezonans arayan,bahcivan,standart,118,taban,36,hasat_ritmi kritik_goz kivilcim,kritik_goz
+79,Rezonans arayan,bahcivan,standart,118,taban,40,nadir_reaktor bereketli_ogrenim hizli_bilek,hizli_bilek
+79,Rezonans arayan,bahcivan,standart,118,taban,43,asiri_yukleme kivilcim hasat_ritmi,hasat_ritmi
+79,Rezonans arayan,bahcivan,standart,118,taban,46,cifte_akim davranisa_adanis artci_patlama,cifte_akim
+79,Rezonans arayan,bahcivan,standart,118,taban,50,artci_patlama agir_darbe bereketli_ogrenim,agir_darbe
+80,Rezonans arayan,bahcivan,standart,119,taban,3,hizli_bilek bereketli_toprak bilgi_filizi,hizli_bilek
+80,Rezonans arayan,bahcivan,standart,119,taban,6,keskin_bicak hizli_bilek bilgi_filizi,keskin_bicak
+80,Rezonans arayan,bahcivan,standart,119,taban,10,keskin_bicak hizli_bilek bilgi_filizi,keskin_bicak
+80,Rezonans arayan,bahcivan,standart,119,taban,13,altin_hedef tasan_hasar kritik_goz,tasan_hasar
+80,Rezonans arayan,bahcivan,standart,119,taban,16,kivilcim nadir_reaktor agir_darbe,agir_darbe
+80,Rezonans arayan,bahcivan,standart,119,taban,20,yikim_gucu agir_darbe kritik_ark,kritik_ark
+80,Rezonans arayan,bahcivan,standart,119,taban,23,genis_savurus hasat_ritmi asiri_yukleme,genis_savurus
+80,Rezonans arayan,bahcivan,standart,119,taban,26,kivilcim canavar_kesimi firtina_bilegi,canavar_kesimi
+80,Rezonans arayan,bahcivan,standart,119,taban,30,agir_darbe hizli_bilek artci_patlama,hizli_bilek
+80,Rezonans arayan,bahcivan,standart,119,taban,33,kivilcim kritik_goz asiri_yukleme,kritik_goz
+80,Rezonans arayan,bahcivan,standart,119,taban,36,altin_hedef asiri_yukleme hasat_ritmi,altin_hedef
+80,Rezonans arayan,bahcivan,standart,119,taban,40,artci_patlama cifte_akim asiri_yukleme,asiri_yukleme
+80,Rezonans arayan,bahcivan,standart,119,taban,43,hasat_ritmi bereketli_ogrenim bereketli_toprak,bereketli_toprak
+80,Rezonans arayan,bahcivan,standart,119,taban,46,genis_savurus davranisa_adanis cifte_akim,genis_savurus
+80,Rezonans arayan,bahcivan,standart,119,taban,50,bereketli_ogrenim hasat_ritmi kivilcim,hasat_ritmi
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,20,agir_darbe kivilcim kritik_goz,kritik_goz
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+81,Rezonansı yok sayan,bahcivan,standart,100,taban,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+82,Rezonansı yok sayan,bahcivan,standart,101,taban,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+82,Rezonansı yok sayan,bahcivan,standart,101,taban,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+82,Rezonansı yok sayan,bahcivan,standart,101,taban,10,hizli_bilek bilgi_filizi elektrik_anteni,hizli_bilek
+83,Rezonansı yok sayan,bahcivan,standart,102,taban,3,bilgi_filizi hizli_bilek hilal_darbesi,hilal_darbesi
+83,Rezonansı yok sayan,bahcivan,standart,102,taban,6,keskin_bicak nadir_tohum bereketli_toprak,keskin_bicak
+83,Rezonansı yok sayan,bahcivan,standart,102,taban,10,bilgi_filizi keskin_bicak nadir_tohum,keskin_bicak
+83,Rezonansı yok sayan,bahcivan,standart,102,taban,13,bilgi_filizi elektrik_anteni kivilcim,kivilcim
+84,Rezonansı yok sayan,bahcivan,standart,103,taban,3,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+84,Rezonansı yok sayan,bahcivan,standart,103,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+84,Rezonansı yok sayan,bahcivan,standart,103,taban,10,bilgi_filizi hilal_darbesi nadir_tohum,hilal_darbesi
+84,Rezonansı yok sayan,bahcivan,standart,103,taban,13,altin_hedef bereketli_toprak nadir_reaktor,bereketli_toprak
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,10,hizli_bilek hilal_darbesi elektrik_anteni,hilal_darbesi
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,20,agir_darbe buyuyen_ay altin_hedef,buyuyen_ay
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,23,dolunay genis_savurus hasat_ritmi,genis_savurus
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,26,altin_hedef bereketli_ogrenim davranisa_adanis,altin_hedef
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,30,genis_savurus yikim_gucu artci_patlama,genis_savurus
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,33,bereketli_ogrenim firtina_bilegi nadir_tohum,firtina_bilegi
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,36,davranisa_adanis bereketli_ogrenim zincir_hasat,zincir_hasat
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,40,asiri_yukleme artci_patlama cifte_akim,asiri_yukleme
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,43,artci_patlama nadir_tohum cifte_akim,nadir_tohum
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,46,canavar_kesimi tasan_hasar artci_patlama,canavar_kesimi
+85,Rezonansı yok sayan,bahcivan,standart,104,taban,50,agir_darbe dolunay davranisa_adanis,dolunay
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,3,bereketli_toprak hilal_darbesi keskin_bicak,keskin_bicak
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,6,elektrik_anteni nadir_tohum hizli_bilek,hizli_bilek
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,10,keskin_bicak hizli_bilek hilal_darbesi,keskin_bicak
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,13,nadir_reaktor hasat_yankisi bereketli_toprak,bereketli_toprak
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,16,kritik_goz nadir_reaktor acgozlu_hasat,acgozlu_hasat
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,20,hilal_darbesi yikim_gucu elektrik_anteni,hilal_darbesi
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,23,cifte_akim kritik_goz bilgi_filizi,kritik_goz
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,26,genis_savurus artci_patlama kivilcim,genis_savurus
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,30,davranisa_adanis hizli_bilek tasan_hasar,tasan_hasar
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,33,genis_savurus bereketli_ogrenim nadir_tohum,genis_savurus
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,36,firtina_bilegi cifte_akim zincir_hasat,firtina_bilegi
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,40,bereketli_ogrenim artci_patlama canavar_kesimi,canavar_kesimi
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,43,bilgi_filizi hasat_ritmi nadir_tohum,nadir_tohum
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,46,davranisa_adanis bereketli_ogrenim buyuyen_ay,buyuyen_ay
+86,Rezonansı yok sayan,bahcivan,standart,105,taban,50,zincir_hasat artci_patlama davranisa_adanis,zincir_hasat
+87,Rezonansı yok sayan,bahcivan,standart,106,taban,3,nadir_tohum elektrik_anteni hilal_darbesi,hilal_darbesi
+87,Rezonansı yok sayan,bahcivan,standart,106,taban,6,bilgi_filizi elektrik_anteni nadir_tohum,nadir_tohum
+87,Rezonansı yok sayan,bahcivan,standart,106,taban,10,bereketli_toprak bilgi_filizi keskin_bicak,keskin_bicak
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,3,hizli_bilek nadir_tohum hilal_darbesi,hilal_darbesi
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,6,elektrik_anteni bereketli_toprak bilgi_filizi,bereketli_toprak
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,10,elektrik_anteni nadir_tohum keskin_bicak,keskin_bicak
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,13,kritik_ark altin_hedef yikim_gucu,kritik_ark
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,16,hasat_yankisi nadir_tohum kritik_goz,kritik_goz
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,20,acgozlu_hasat keskin_bicak kivilcim,keskin_bicak
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,23,bereketli_ogrenim canavar_kesimi nadir_reaktor,canavar_kesimi
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,26,acgozlu_hasat artci_patlama asiri_yukleme,acgozlu_hasat
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,30,artci_patlama cifte_akim genis_savurus,genis_savurus
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,33,genis_savurus artci_patlama asiri_yukleme,genis_savurus
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,36,cifte_akim firtina_bilegi asiri_yukleme,firtina_bilegi
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,40,nadir_reaktor tasan_hasar artci_patlama,tasan_hasar
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,43,agir_darbe artci_patlama altin_hedef,agir_darbe
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,46,artci_patlama zincir_hasat bereketli_ogrenim,artci_patlama
+88,Rezonansı yok sayan,bahcivan,standart,107,taban,50,nadir_reaktor hasat_ritmi hasat_yankisi,hasat_ritmi
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,3,hilal_darbesi elektrik_anteni keskin_bicak,keskin_bicak
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,6,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,10,nadir_tohum keskin_bicak bereketli_toprak,keskin_bicak
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,13,bilgi_filizi kritik_ark acgozlu_hasat,acgozlu_hasat
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,16,kivilcim tasan_hasar yikim_gucu,tasan_hasar
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,20,altin_hedef elektrik_anteni agir_darbe,agir_darbe
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,23,firtina_bilegi hizli_bilek davranisa_adanis,hizli_bilek
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,26,asiri_yukleme firtina_bilegi elektrik_anteni,firtina_bilegi
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,30,cifte_akim zincir_hasat nadir_reaktor,nadir_reaktor
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,33,davranisa_adanis keskin_bicak kritik_goz,keskin_bicak
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,36,yikim_gucu artci_patlama davranisa_adanis,yikim_gucu
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,40,bereketli_ogrenim hasat_ritmi kritik_ark,kritik_ark
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,43,bereketli_ogrenim davranisa_adanis zincir_hasat,zincir_hasat
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,46,cifte_akim canavar_kesimi bereketli_ogrenim,canavar_kesimi
+89,Rezonansı yok sayan,bahcivan,standart,108,taban,50,davranisa_adanis nadir_tohum genis_savurus,genis_savurus
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,3,keskin_bicak bilgi_filizi hilal_darbesi,keskin_bicak
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,6,hizli_bilek keskin_bicak bilgi_filizi,keskin_bicak
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,10,bereketli_toprak hilal_darbesi hizli_bilek,hilal_darbesi
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,13,kritik_goz buyuyen_ay bilgi_filizi,buyuyen_ay
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,16,acgozlu_hasat bereketli_toprak nadir_reaktor,acgozlu_hasat
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,20,kritik_goz tasan_hasar nadir_tohum,tasan_hasar
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,23,asiri_yukleme cifte_akim zincir_hasat,asiri_yukleme
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,26,altin_hedef artci_patlama firtina_bilegi,firtina_bilegi
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,30,zincir_hasat dolunay nadir_reaktor,dolunay
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,33,bilgi_filizi agir_darbe artci_patlama,agir_darbe
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,36,hasat_ritmi davranisa_adanis hasat_yankisi,hasat_ritmi
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,40,genis_savurus hasat_yankisi nadir_tohum,genis_savurus
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,43,cifte_akim canavar_kesimi kivilcim,canavar_kesimi
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,46,artci_patlama bereketli_toprak elektrik_anteni,bereketli_toprak
+90,Rezonansı yok sayan,bahcivan,standart,109,taban,50,nadir_tohum bereketli_ogrenim genis_savurus,genis_savurus
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,3,elektrik_anteni nadir_tohum bilgi_filizi,nadir_tohum
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,6,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,10,keskin_bicak hilal_darbesi bilgi_filizi,keskin_bicak
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,13,altin_hedef nadir_tohum kritik_ark,kritik_ark
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,16,hasat_yankisi bilgi_filizi kivilcim,kivilcim
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,20,tasan_hasar agir_darbe altin_hedef,tasan_hasar
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,23,artci_patlama asiri_yukleme altin_hedef,altin_hedef
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,26,artci_patlama zincir_hasat davranisa_adanis,artci_patlama
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,30,firtina_bilegi asiri_yukleme zincir_hasat,firtina_bilegi
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,33,hilal_darbesi genis_savurus kritik_goz,genis_savurus
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,36,yikim_gucu bereketli_ogrenim genis_savurus,genis_savurus
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,40,davranisa_adanis bereketli_ogrenim kritik_goz,kritik_goz
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,43,hasat_ritmi agir_darbe bereketli_ogrenim,agir_darbe
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,46,bereketli_ogrenim zincir_hasat nadir_reaktor,nadir_reaktor
+91,Rezonansı yok sayan,bahcivan,standart,110,taban,50,canavar_kesimi bereketli_toprak asiri_yukleme,canavar_kesimi
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,3,bilgi_filizi bereketli_toprak keskin_bicak,keskin_bicak
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,6,hilal_darbesi bilgi_filizi hizli_bilek,hilal_darbesi
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,10,nadir_tohum hizli_bilek bereketli_toprak,hizli_bilek
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,13,hizli_bilek agir_darbe nadir_tohum,hizli_bilek
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,16,hasat_yankisi agir_darbe altin_hedef,agir_darbe
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,20,yikim_gucu kritik_goz hasat_yankisi,kritik_goz
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,23,hasat_ritmi davranisa_adanis firtina_bilegi,firtina_bilegi
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,26,artci_patlama hasat_ritmi cifte_akim,hasat_ritmi
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,30,kivilcim buyuyen_ay davranisa_adanis,buyuyen_ay
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,33,dolunay canavar_kesimi acgozlu_hasat,canavar_kesimi
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,36,bereketli_ogrenim kritik_goz tasan_hasar,tasan_hasar
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,40,acgozlu_hasat kritik_goz davranisa_adanis,acgozlu_hasat
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,43,dolunay kritik_goz davranisa_adanis,dolunay
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,46,cifte_akim yikim_gucu altin_hedef,altin_hedef
+92,Rezonansı yok sayan,bahcivan,standart,111,taban,50,asiri_yukleme davranisa_adanis bereketli_ogrenim,asiri_yukleme
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,3,keskin_bicak hilal_darbesi bilgi_filizi,keskin_bicak
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,6,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,10,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,13,kivilcim kritik_ark bereketli_toprak,kritik_ark
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,16,kivilcim acgozlu_hasat nadir_reaktor,acgozlu_hasat
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,20,agir_darbe buyuyen_ay kivilcim,buyuyen_ay
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,23,dolunay asiri_yukleme zincir_hasat,dolunay
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,26,bereketli_ogrenim canavar_kesimi genis_savurus,genis_savurus
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,30,firtina_bilegi zincir_hasat asiri_yukleme,firtina_bilegi
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,33,davranisa_adanis cifte_akim genis_savurus,genis_savurus
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,36,asiri_yukleme zincir_hasat davranisa_adanis,asiri_yukleme
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,40,canavar_kesimi agir_darbe davranisa_adanis,canavar_kesimi
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,43,bereketli_ogrenim agir_darbe cifte_akim,agir_darbe
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,46,kivilcim bereketli_ogrenim zincir_hasat,kivilcim
+93,Rezonansı yok sayan,bahcivan,standart,112,taban,50,zincir_hasat davranisa_adanis agir_darbe,agir_darbe
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,3,hilal_darbesi keskin_bicak nadir_tohum,keskin_bicak
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,6,hizli_bilek keskin_bicak bereketli_toprak,keskin_bicak
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,10,keskin_bicak bilgi_filizi hizli_bilek,keskin_bicak
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,13,altin_hedef tasan_hasar hasat_yankisi,tasan_hasar
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,16,yikim_gucu hasat_yankisi kritik_ark,kritik_ark
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,20,hilal_darbesi kritik_goz nadir_reaktor,hilal_darbesi
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,23,nadir_tohum cifte_akim asiri_yukleme,nadir_tohum
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,26,artci_patlama firtina_bilegi acgozlu_hasat,acgozlu_hasat
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,30,hasat_ritmi bereketli_ogrenim firtina_bilegi,firtina_bilegi
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,33,bereketli_toprak davranisa_adanis kivilcim,bereketli_toprak
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,36,bereketli_ogrenim hasat_ritmi asiri_yukleme,hasat_ritmi
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,40,genis_savurus davranisa_adanis artci_patlama,genis_savurus
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,43,davranisa_adanis buyuyen_ay cifte_akim,buyuyen_ay
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,46,asiri_yukleme canavar_kesimi yikim_gucu,canavar_kesimi
+94,Rezonansı yok sayan,bahcivan,standart,113,taban,50,kivilcim davranisa_adanis genis_savurus,genis_savurus
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,3,bereketli_toprak nadir_tohum elektrik_anteni,bereketli_toprak
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,6,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,10,nadir_tohum bilgi_filizi hizli_bilek,hizli_bilek
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,13,kritik_goz acgozlu_hasat tasan_hasar,acgozlu_hasat
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,16,hasat_yankisi kivilcim hizli_bilek,hizli_bilek
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,20,kritik_ark kritik_goz altin_hedef,kritik_ark
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,23,cifte_akim hasat_yankisi hilal_darbesi,hilal_darbesi
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,26,hasat_yankisi artci_patlama hasat_ritmi,hasat_ritmi
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,30,altin_hedef asiri_yukleme nadir_reaktor,altin_hedef
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,33,artci_patlama davranisa_adanis asiri_yukleme,asiri_yukleme
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,36,artci_patlama bereketli_ogrenim genis_savurus,genis_savurus
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,40,artci_patlama bereketli_ogrenim davranisa_adanis,artci_patlama
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,43,bilgi_filizi canavar_kesimi cifte_akim,canavar_kesimi
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,46,bereketli_ogrenim tasan_hasar hasat_yankisi,tasan_hasar
+95,Rezonansı yok sayan,bahcivan,standart,114,taban,50,firtina_bilegi genis_savurus agir_darbe,genis_savurus
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,3,nadir_tohum keskin_bicak elektrik_anteni,keskin_bicak
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,6,hizli_bilek hilal_darbesi nadir_tohum,hilal_darbesi
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,10,bereketli_toprak keskin_bicak hizli_bilek,keskin_bicak
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,13,altin_hedef bilgi_filizi agir_darbe,agir_darbe
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,16,buyuyen_ay bereketli_toprak acgozlu_hasat,buyuyen_ay
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,20,agir_darbe hasat_yankisi kivilcim,agir_darbe
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,23,hasat_ritmi yikim_gucu tasan_hasar,tasan_hasar
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,26,artci_patlama davranisa_adanis bereketli_ogrenim,artci_patlama
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,30,davranisa_adanis dolunay kritik_ark,dolunay
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,33,bereketli_ogrenim acgozlu_hasat nadir_reaktor,acgozlu_hasat
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,36,hizli_bilek genis_savurus bereketli_ogrenim,genis_savurus
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,40,genis_savurus zincir_hasat bereketli_ogrenim,genis_savurus
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,43,nadir_tohum asiri_yukleme altin_hedef,nadir_tohum
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,46,davranisa_adanis kritik_goz hasat_ritmi,kritik_goz
+96,Rezonansı yok sayan,bahcivan,standart,115,taban,50,hasat_ritmi kritik_ark zincir_hasat,kritik_ark
+97,Rezonansı yok sayan,bahcivan,standart,116,taban,3,nadir_tohum bereketli_toprak hilal_darbesi,hilal_darbesi
+97,Rezonansı yok sayan,bahcivan,standart,116,taban,6,bilgi_filizi bereketli_toprak elektrik_anteni,bereketli_toprak
+97,Rezonansı yok sayan,bahcivan,standart,116,taban,10,hizli_bilek bilgi_filizi keskin_bicak,keskin_bicak
+97,Rezonansı yok sayan,bahcivan,standart,116,taban,13,acgozlu_hasat elektrik_anteni altin_hedef,acgozlu_hasat
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,3,hilal_darbesi nadir_tohum bereketli_toprak,hilal_darbesi
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,6,elektrik_anteni nadir_tohum bereketli_toprak,bereketli_toprak
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,10,hizli_bilek bereketli_toprak bilgi_filizi,hizli_bilek
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,13,keskin_bicak kritik_goz buyuyen_ay,keskin_bicak
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,16,buyuyen_ay agir_darbe tasan_hasar,buyuyen_ay
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,20,elektrik_anteni kritik_ark kritik_goz,kritik_ark
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,23,genis_savurus hasat_ritmi cifte_akim,genis_savurus
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,26,keskin_bicak agir_darbe hasat_ritmi,keskin_bicak
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,30,canavar_kesimi firtina_bilegi genis_savurus,genis_savurus
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,33,bereketli_ogrenim artci_patlama cifte_akim,artci_patlama
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,36,firtina_bilegi asiri_yukleme nadir_tohum,firtina_bilegi
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,40,nadir_reaktor zincir_hasat tasan_hasar,tasan_hasar
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,43,davranisa_adanis hasat_ritmi asiri_yukleme,hasat_ritmi
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,46,dolunay elektrik_anteni canavar_kesimi,canavar_kesimi
+98,Rezonansı yok sayan,bahcivan,standart,117,taban,50,bereketli_toprak altin_hedef davranisa_adanis,bereketli_toprak
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,10,elektrik_anteni keskin_bicak hizli_bilek,keskin_bicak
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,16,hasat_yankisi tasan_hasar agir_darbe,tasan_hasar
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,23,cifte_akim kivilcim genis_savurus,genis_savurus
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,26,dolunay zincir_hasat asiri_yukleme,dolunay
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,30,artci_patlama davranisa_adanis firtina_bilegi,firtina_bilegi
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,33,altin_hedef zincir_hasat genis_savurus,genis_savurus
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,36,hasat_ritmi kritik_goz kivilcim,kritik_goz
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,40,nadir_reaktor bereketli_ogrenim hizli_bilek,hizli_bilek
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,43,asiri_yukleme kivilcim hasat_ritmi,hasat_ritmi
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,46,cifte_akim davranisa_adanis artci_patlama,cifte_akim
+99,Rezonansı yok sayan,bahcivan,standart,118,taban,50,artci_patlama kritik_goz bereketli_ogrenim,kritik_goz
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,3,hizli_bilek bereketli_toprak bilgi_filizi,hizli_bilek
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,6,keskin_bicak hizli_bilek bilgi_filizi,keskin_bicak
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,10,keskin_bicak hizli_bilek bilgi_filizi,keskin_bicak
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,13,altin_hedef tasan_hasar kritik_goz,tasan_hasar
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,16,kivilcim nadir_reaktor agir_darbe,agir_darbe
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,20,yikim_gucu agir_darbe kritik_ark,kritik_ark
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,23,genis_savurus hasat_ritmi asiri_yukleme,genis_savurus
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,26,kivilcim canavar_kesimi firtina_bilegi,canavar_kesimi
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,30,kritik_goz hizli_bilek artci_patlama,hizli_bilek
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,33,agir_darbe kritik_goz asiri_yukleme,kritik_goz
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,36,altin_hedef asiri_yukleme hasat_ritmi,altin_hedef
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,40,artci_patlama cifte_akim asiri_yukleme,asiri_yukleme
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,43,hasat_ritmi bereketli_ogrenim bereketli_toprak,bereketli_toprak
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,46,genis_savurus davranisa_adanis cifte_akim,genis_savurus
+100,Rezonansı yok sayan,bahcivan,standart,119,taban,50,bereketli_ogrenim hasat_ritmi kivilcim,hasat_ritmi
+101,Hasar-alan,tuccar,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+101,Hasar-alan,tuccar,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+101,Hasar-alan,tuccar,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+101,Hasar-alan,tuccar,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+101,Hasar-alan,tuccar,standart,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+101,Hasar-alan,tuccar,standart,100,seçim,20,agir_darbe kivilcim kritik_goz,kritik_goz
+101,Hasar-alan,tuccar,standart,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+101,Hasar-alan,tuccar,standart,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+101,Hasar-alan,tuccar,standart,100,seçim,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+101,Hasar-alan,tuccar,standart,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+101,Hasar-alan,tuccar,standart,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+101,Hasar-alan,tuccar,standart,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+101,Hasar-alan,tuccar,standart,100,seçim,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+101,Hasar-alan,tuccar,standart,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+101,Hasar-alan,tuccar,standart,100,seçim,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+102,Davranış yönü,tuccar,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+102,Davranış yönü,tuccar,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+102,Davranış yönü,tuccar,standart,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+102,Davranış yönü,tuccar,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+102,Davranış yönü,tuccar,standart,100,seçim,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+102,Davranış yönü,tuccar,standart,100,seçim,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+102,Davranış yönü,tuccar,standart,100,seçim,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+102,Davranış yönü,tuccar,standart,100,seçim,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+102,Davranış yönü,tuccar,standart,100,seçim,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+102,Davranış yönü,tuccar,standart,100,seçim,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+102,Davranış yönü,tuccar,standart,100,seçim,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+102,Davranış yönü,tuccar,standart,100,seçim,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+102,Davranış yönü,tuccar,standart,100,seçim,43,zincir_hasat kritik_goz bereketli_ogrenim,zincir_hasat
+102,Davranış yönü,tuccar,standart,100,seçim,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+102,Davranış yönü,tuccar,standart,100,seçim,50,nadir_tohum davranisa_adanis tasan_hasar,nadir_tohum
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,20,kritik_goz kivilcim agir_darbe,kritik_goz
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,30,asiri_yukleme elektrik_anteni bilgi_filizi,bilgi_filizi
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,43,asiri_yukleme buyuyen_ay bereketli_ogrenim,buyuyen_ay
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+103,Hasar-alan,secici_yetistirici,standart,100,seçim,50,kivilcim asiri_yukleme cifte_akim,kivilcim
+104,Davranış yönü,secici_yetistirici,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+104,Davranış yönü,secici_yetistirici,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+104,Davranış yönü,secici_yetistirici,standart,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+104,Davranış yönü,secici_yetistirici,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+105,Hasar-alan,kasif,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+105,Hasar-alan,kasif,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+105,Hasar-alan,kasif,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+106,Davranış yönü,kasif,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+106,Davranış yönü,kasif,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+107,Hasar-alan,gozu_kara,standart,100,seçim,3,elektrik_anteni keskin_bicak hilal_darbesi hizli_bilek,keskin_bicak
+107,Hasar-alan,gozu_kara,standart,100,seçim,6,nadir_tohum hizli_bilek bereketli_toprak hilal_darbesi,hilal_darbesi
+107,Hasar-alan,gozu_kara,standart,100,seçim,10,nadir_tohum keskin_bicak elektrik_anteni bilgi_filizi,keskin_bicak
+107,Hasar-alan,gozu_kara,standart,100,seçim,13,hizli_bilek kritik_ark nadir_reaktor kritik_goz,kritik_ark
+107,Hasar-alan,gozu_kara,standart,100,seçim,16,nadir_reaktor keskin_bicak buyuyen_ay tasan_hasar,keskin_bicak
+107,Hasar-alan,gozu_kara,standart,100,seçim,20,kritik_goz agir_darbe buyuyen_ay kivilcim,buyuyen_ay
+107,Hasar-alan,gozu_kara,standart,100,seçim,23,cifte_akim kivilcim firtina_bilegi agir_darbe,firtina_bilegi
+107,Hasar-alan,gozu_kara,standart,100,seçim,26,yikim_gucu genis_savurus davranisa_adanis acgozlu_hasat,genis_savurus
+107,Hasar-alan,gozu_kara,standart,100,seçim,30,elektrik_anteni nadir_tohum asiri_yukleme altin_hedef,nadir_tohum
+107,Hasar-alan,gozu_kara,standart,100,seçim,33,zincir_hasat nadir_reaktor hasat_yankisi genis_savurus,genis_savurus
+107,Hasar-alan,gozu_kara,standart,100,seçim,36,davranisa_adanis hizli_bilek hasat_ritmi cifte_akim,hizli_bilek
+107,Hasar-alan,gozu_kara,standart,100,seçim,40,bereketli_ogrenim altin_hedef cifte_akim dolunay,dolunay
+107,Hasar-alan,gozu_kara,standart,100,seçim,43,bereketli_ogrenim asiri_yukleme yikim_gucu cifte_akim,yikim_gucu
+107,Hasar-alan,gozu_kara,standart,100,seçim,46,asiri_yukleme nadir_tohum bilgi_filizi davranisa_adanis,nadir_tohum
+108,Davranış yönü,gozu_kara,standart,100,seçim,3,elektrik_anteni keskin_bicak hilal_darbesi hizli_bilek,hizli_bilek
+108,Davranış yönü,gozu_kara,standart,100,seçim,6,nadir_tohum hizli_bilek bereketli_toprak hilal_darbesi,hizli_bilek
+108,Davranış yönü,gozu_kara,standart,100,seçim,10,bilgi_filizi keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+108,Davranış yönü,gozu_kara,standart,100,seçim,13,hizli_bilek kritik_ark nadir_reaktor kritik_goz,nadir_reaktor
+108,Davranış yönü,gozu_kara,standart,100,seçim,16,tasan_hasar keskin_bicak yikim_gucu hasat_yankisi,yikim_gucu
+108,Davranış yönü,gozu_kara,standart,100,seçim,20,hilal_darbesi elektrik_anteni altin_hedef kivilcim,kivilcim
+108,Davranış yönü,gozu_kara,standart,100,seçim,23,artci_patlama elektrik_anteni firtina_bilegi kivilcim,kivilcim
+108,Davranış yönü,gozu_kara,standart,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim acgozlu_hasat,genis_savurus
+108,Davranış yönü,gozu_kara,standart,100,seçim,30,bilgi_filizi bereketli_toprak asiri_yukleme kritik_goz,asiri_yukleme
+108,Davranış yönü,gozu_kara,standart,100,seçim,33,bereketli_ogrenim hasat_yankisi altin_hedef genis_savurus,hasat_yankisi
+108,Davranış yönü,gozu_kara,standart,100,seçim,36,hasat_ritmi keskin_bicak artci_patlama firtina_bilegi,artci_patlama
+108,Davranış yönü,gozu_kara,standart,100,seçim,40,cifte_akim kritik_goz firtina_bilegi davranisa_adanis,cifte_akim
+108,Davranış yönü,gozu_kara,standart,100,seçim,43,hasat_ritmi zincir_hasat kritik_goz firtina_bilegi,zincir_hasat
+108,Davranış yönü,gozu_kara,standart,100,seçim,46,davranisa_adanis hizli_bilek nadir_tohum bereketli_ogrenim,hizli_bilek
+108,Davranış yönü,gozu_kara,standart,100,seçim,50,bilgi_filizi davranisa_adanis acgozlu_hasat tasan_hasar,bilgi_filizi
+109,Hasar-alan,elektrikci,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+109,Hasar-alan,elektrikci,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+109,Hasar-alan,elektrikci,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+109,Hasar-alan,elektrikci,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+110,Davranış yönü,elektrikci,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+110,Davranış yönü,elektrikci,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+110,Davranış yönü,elektrikci,standart,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+110,Davranış yönü,elektrikci,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+111,Hasar-alan,fidelerin_ustasi,standart,100,seçim,20,agir_darbe kivilcim kritik_goz,kritik_goz
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,43,zincir_hasat kritik_goz bereketli_ogrenim,zincir_hasat
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+112,Davranış yönü,fidelerin_ustasi,standart,100,seçim,50,nadir_tohum davranisa_adanis tasan_hasar,nadir_tohum
+113,Hasar-alan,alim,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+113,Hasar-alan,alim,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+113,Hasar-alan,alim,standart,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+113,Hasar-alan,alim,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+113,Hasar-alan,alim,standart,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+113,Hasar-alan,alim,standart,100,seçim,20,agir_darbe kivilcim kritik_goz,kritik_goz
+113,Hasar-alan,alim,standart,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+113,Hasar-alan,alim,standart,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+113,Hasar-alan,alim,standart,100,seçim,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+113,Hasar-alan,alim,standart,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+113,Hasar-alan,alim,standart,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+113,Hasar-alan,alim,standart,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+113,Hasar-alan,alim,standart,100,seçim,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+113,Hasar-alan,alim,standart,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+113,Hasar-alan,alim,standart,100,seçim,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+114,Davranış yönü,alim,standart,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+114,Davranış yönü,alim,standart,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+114,Davranış yönü,alim,standart,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+114,Davranış yönü,alim,standart,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,20,kritik_goz kivilcim agir_darbe,kritik_goz
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,43,asiri_yukleme buyuyen_ay bereketli_ogrenim,buyuyen_ay
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+115,Hasar-alan,bahcivan,dar_kesim,100,seçim,50,kivilcim asiri_yukleme cifte_akim,kivilcim
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,43,zincir_hasat kritik_goz bereketli_ogrenim,zincir_hasat
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+116,Davranış yönü,bahcivan,dar_kesim,100,seçim,50,nadir_tohum davranisa_adanis tasan_hasar,nadir_tohum
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,20,agir_darbe kivilcim kritik_goz,kritik_goz
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+117,Hasar-alan,bahcivan,seri_orak,100,seçim,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,33,genis_savurus davranisa_adanis yikim_gucu,yikim_gucu
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,40,hasat_ritmi agir_darbe canavar_kesimi,canavar_kesimi
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,43,zincir_hasat kritik_goz bereketli_ogrenim,zincir_hasat
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+118,Davranış yönü,bahcivan,seri_orak,100,seçim,50,nadir_tohum davranisa_adanis tasan_hasar,nadir_tohum
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hilal_darbesi
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,10,nadir_tohum elektrik_anteni keskin_bicak,keskin_bicak
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,kritik_ark
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,16,nadir_reaktor keskin_bicak tasan_hasar,keskin_bicak
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,20,kritik_goz kivilcim agir_darbe,kritik_goz
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,23,firtina_bilegi artci_patlama kivilcim,firtina_bilegi
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,26,altin_hedef genis_savurus bereketli_ogrenim,genis_savurus
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,30,asiri_yukleme elektrik_anteni nadir_tohum,nadir_tohum
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,33,genis_savurus zincir_hasat tasan_hasar,genis_savurus
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,36,davranisa_adanis hizli_bilek cifte_akim,hizli_bilek
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,40,hasat_ritmi altin_hedef cifte_akim,altin_hedef
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,43,asiri_yukleme yikim_gucu bereketli_ogrenim,yikim_gucu
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,46,davranisa_adanis asiri_yukleme nadir_tohum,nadir_tohum
+119,Hasar-alan,bahcivan,genis_orak,100,seçim,50,kivilcim asiri_yukleme artci_patlama,kivilcim
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,3,keskin_bicak elektrik_anteni hilal_darbesi,keskin_bicak
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,6,nadir_tohum hilal_darbesi hizli_bilek,hizli_bilek
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,10,bilgi_filizi elektrik_anteni keskin_bicak,keskin_bicak
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,13,hizli_bilek nadir_reaktor kritik_ark,nadir_reaktor
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,16,tasan_hasar keskin_bicak hasat_yankisi,hasat_yankisi
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,20,hilal_darbesi kivilcim elektrik_anteni,kivilcim
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,23,firtina_bilegi cifte_akim bilgi_filizi,cifte_akim
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,26,kritik_goz genis_savurus bereketli_ogrenim,genis_savurus
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,30,asiri_yukleme nadir_tohum bereketli_toprak,asiri_yukleme
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,33,genis_savurus davranisa_adanis kritik_ark,genis_savurus
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,36,bereketli_ogrenim keskin_bicak firtina_bilegi,firtina_bilegi
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,40,hasat_ritmi agir_darbe artci_patlama,artci_patlama
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,43,zincir_hasat agir_darbe bereketli_ogrenim,zincir_hasat
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,46,bereketli_ogrenim davranisa_adanis hizli_bilek,hizli_bilek
+120,Davranış yönü,bahcivan,genis_orak,100,seçim,50,nadir_tohum davranisa_adanis kritik_ark,nadir_tohum

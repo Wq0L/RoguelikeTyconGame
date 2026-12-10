@@ -16,7 +16,7 @@ using Debug = UnityEngine.Debug;
 // 1/30 sn oyun süresidir ve kare sonunda kameranın çizdiği doku okunur → klipler gerçek hızda, görüntüler kare hassasiyetinde.
 // Çalıştırma: $env:STEAM_SHOTS="s1,s4,c1"; $env:STEAM_OUT="<klasör>"; Tools/run-isolated-verification.ps1 -Method SteamMediaCapture.RunBatch -Full
 [InitializeOnLoad]
-public static class SteamMediaCapture
+public static partial class SteamMediaCapture
 {
     const string Key = "SteamMediaCapture";
     const float Fps = 30f;
@@ -41,6 +41,11 @@ public static class SteamMediaCapture
         public bool textFree;                // arayüzde harfli yazılar gizlenir (sayılar kalır)
         public float sky = -1f;              // 3 Aralık: gökyüzü basamağı 0..1 (0 camgöbeği … 1 kırmızı doruk); <0 oyunun kendi rengi. Kullanıcı: mağazada hep 0 (kırmızılık oyunda sürpriz)
         public bool stopWhenCleared;         // canlı bitki kalmayınca 12 kare sonra kayıt biter
+        // Fragman (10 Aralık 2026): kare hızı, ekranda fare imleci ve Eri'nin gezegen balonu (yazısız arayüzde de görünsün).
+        public int fps = 30;
+        public bool cursor;                  // sahte fare imleci (SteamTrailerShots: yol ya da hasat alanını izler)
+        public bool cursorOnAim;             // imleç hasat alanının merkezinde (oyundaki gibi fare orada)
+        public bool keepMascot;              // yazısız arayüzde Eri'nin balonu ("Mmm…") gizlenmez
     }
 
     static SteamMediaCapture() { EditorApplication.update += Tick; }
@@ -150,6 +155,8 @@ public static class SteamMediaCapture
             readback = new Texture2D(shot.width, shot.height, TextureFormat.RGB24, false);
         }
         cam.targetTexture = target;
+        Time.captureDeltaTime = 1f / shot.fps;
+        ResetTrailerCursor();
         foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => c.isRootCanvas && c.renderMode != RenderMode.WorldSpace))
         {
             if (shot.ui) { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = cam.nearClipPlane + .05f; }
@@ -193,6 +200,7 @@ public static class SteamMediaCapture
                 }
             }
             shot.onFrame?.Invoke(frame);
+            UpdateTrailerCursor(frame);
             if (shot.stopWhenCleared && frame >= 30 && shot.length > frame + 12)
             {
                 int alive = AliveCount();
@@ -312,6 +320,7 @@ public static class SteamMediaCapture
         foreach (TMPro.TMP_Text text in UnityEngine.Object.FindObjectsByType<TMPro.TMP_Text>(FindObjectsSortMode.None))
         {
             if (!text.enabled || text.canvas == null || text.canvas.renderMode == RenderMode.WorldSpace) continue;
+            if (shot.keepMascot && (text.canvas.rootCanvas.name.StartsWith("Mascot Presentation") || text.GetComponentInParent<DialogueBox>(true) != null)) continue;
             if (mirrors.ContainsValue(text) || hudKeep.Any(k => k != null && text.transform.IsChildOf(k))) continue;
             string plain = System.Text.RegularExpressions.Regex.Replace(text.text ?? "", "<[^>]*>", "");
             if (!Letters.IsMatch(plain)) continue;
@@ -349,7 +358,7 @@ public static class SteamMediaCapture
         {
             string file = Path.Combine(outDir, shot.id + "_master.mp4");
             encoder = Process.Start(new ProcessStartInfo(Ffmpeg,
-                $"-y -loglevel error -f rawvideo -pix_fmt rgb24 -s {target.width}x{target.height} -r {Fps} -i - -vf vflip -c:v libx264 -preset medium -crf 12 -pix_fmt yuv444p \"{file}\"")
+                $"-y -loglevel error -f rawvideo -pix_fmt rgb24 -s {target.width}x{target.height} -r {shot.fps} -i - -vf vflip -c:v libx264 -preset {(shot.fps > 30 ? "fast" : "medium")} -crf 12 -pix_fmt yuv444p \"{file}\"")
             { UseShellExecute = false, RedirectStandardInput = true, CreateNoWindow = true });
         }
         byte[] raw = readback.GetRawTextureData();
@@ -877,6 +886,7 @@ public static class SteamMediaCapture
             },
             onFrame = f => GameSettings.GridCoordinates = f >= 15
         });
+        AddTrailerShots(list);
         return list;
     }
 

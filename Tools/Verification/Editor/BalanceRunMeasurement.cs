@@ -62,6 +62,9 @@ public static class BalanceRunMeasurement
         // "sabit" = round başında en çok üretim noktasını kapsayan yere konur ve kıpırdamaz; "gezen" = sınırlı hızla en yakın canlı
         // bitkiye gider. İkisinde de vuruş imlecin o anki yerinde ve zamanlayıcıyla atılır (oyundaki gibi boş savuruş da sayılır).
         public string AimMode;
+        // Kırılma Ölçer (Aralık 2026): saksı yerleşiminde rezonansa hiç bakmaz (IgnoreResonance) ya da puan rezonansını ayrıca tartar
+        // (ScoreResonanceWeight × (Rare puan çarpanı − 1)). Bot kartın düşeceği hücreyi seçemez (karo rastgele düşer) ve saksı taşımaz.
+        public bool IgnoreResonance; public float ScoreResonanceWeight;
         public bool Early(int round) => EarlyOnlyUntil <= 0 || round <= EarlyOnlyUntil;
         public float Bias_(Cat c, int round) => Early(round) && Bias.TryGetValue(c, out float b) ? b : 0f;
     }
@@ -179,12 +182,86 @@ public static class BalanceRunMeasurement
         p.FixedRewardOrder = true;
         return p;
     }
+    // Kırılma Ölçer (Aralık 2026): rezonansı arayan ve yok sayan iki politika. İkisi de Hasar-alan'ın ağacını, temel güç
+    // tercihini ve ödül sırasını kullanır; fark karo kartı tercihinde ve saksı yerleşimindedir. "Arayan" puan karolarını (Energy,
+    // Crystal) öne alır, puan ve büyük saksı düğümlerini erken alır ve yeni saksıyı en güçlü puan rezonansının kurulacağı yere koyar.
+    // "Yok sayan" kartı yalnız nadirliğe göre seçer, yerleşimde rezonansa bakmaz.
+    static Policy ResonanceSeeker()
+    {
+        Policy p = DamageArea();
+        p.Name = "Rezonans arayan"; p.ResonancePlacement = true; p.ScoreResonanceWeight = 20f;
+        p.Bias[Cat.Score] = -4; p.Bias[Cat.PlanterUnlock] = -3; p.Bias[Cat.Rarity] = -2;
+        p.CardWeight = new Dictionary<TileModifierType, float> { [TileModifierType.Energy] = 3f, [TileModifierType.Crystal] = 2f, [TileModifierType.Damage] = 1.2f };
+        return p;
+    }
+    static Policy ResonanceIgnorer()
+    {
+        Policy p = DamageArea();
+        p.Name = "Rezonansı yok sayan"; p.IgnoreResonance = true;
+        p.CardWeight = new Dictionary<TileModifierType, float>();
+        return p;
+    }
+
+    // Kol kapatma (RunConfig.Off): bir kol ailesini politikadan çıkarır. Ağaç düğümleri hiç alınmaz (Bias 9999), kart ağırlığı
+    // neredeyse sıfır olur (üç teklifin hepsi o aileden ise yine biri alınır), Sınama ödülleri tercih sırasının sonuna gider (başka
+    // seçenek yoksa alınır). Asset'lere dokunmaz. Doğal olarak oluşan rezonans "rezonans" kapatmasında da sürer: yalnız yerleşim kapanır.
+    static void KnockOut(Policy p, RunConfig c, string lever)
+    {
+        void Never(params Cat[] cats) { foreach (var cat in cats) p.Bias[cat] = 9999f; }
+        void NoCard(params TileModifierType[] types) { foreach (var t in types) p.CardWeight[t] = .001f; }
+        void Last(params string[] ids) { p.RewardOrder = p.RewardOrder.Where(r => !ids.Contains(r)).Concat(ids).ToArray(); p.FixedRewardOrder = true; }
+        switch (lever)
+        {
+            case "hareket": Never(Cat.Speed, Cat.Area); Last("hizli_bilek", "firtina_bilegi", "genis_savurus"); break;
+            case "hasar": Never(Cat.Damage, Cat.Crit); NoCard(TileModifierType.Damage); Last("keskin_bicak", "canavar_kesimi", "altin_hedef", "kritik_goz", "agir_darbe", "acgozlu_hasat"); break;
+            case "saksiTipi": Never(Cat.PlanterUnlock); break;
+            case "hasatRekoru": Never(Cat.Score); break;
+            case "nadirlik": Never(Cat.Rarity); NoCard(TileModifierType.Crystal); Last("nadir_tohum"); break;
+            case "enerji": NoCard(TileModifierType.Energy); break;
+            case "uretim": Never(Cat.Production); NoCard(TileModifierType.Fertile); Last("bereketli_toprak"); break;
+            case "davranis":
+                Never(Cat.BehaviorUnlock); NoCard(TileModifierType.Explosive, TileModifierType.Electric, TileModifierType.Tornado, TileModifierType.Boomerang);
+                p.TakesFirstBehavior = false; p.WantBehavior = null;
+                Last("kivilcim", "yikim_gucu", "artci_patlama", "cifte_akim", "zincir_hasat", "nadir_reaktor", "asiri_yukleme"); break;
+            case "rezonans": p.IgnoreResonance = true; p.ResonancePlacement = false; p.ScoreResonanceWeight = 0f; break;
+            case "gecOdul": Last(LateRewards); break;   // Bölüm 3.8 ödülleri yalnız başka seçenek kalmazsa
+            case "sinama": c.NoRewards = true; break;
+            default: throw new Exception("unknown lever " + lever);
+        }
+    }
+    static readonly string[] Levers = { "hareket", "hasar", "saksiTipi", "hasatRekoru", "nadirlik", "enerji", "uretim", "davranis", "rezonans", "gecOdul", "sinama" };
+
+    // Kırılma Ölçer (Aralık 2026): Bölüm 3.8'in geç oyun ödülleri (hilal ve anten aileleri, ödül hasarı etkileri) politikaların
+    // tercih sırasında yoktu; bot onları yalnız başka seçenek kalmadığında alıyordu. Her politika kendi temasına uyan aileyi kendi ilk
+    // üç tercihinden hemen sonra, kalanları en sona alır. Bedelli ödüller (Davranışa Adanış, Bereketli Öğrenim) yine sırada yoktur
+    // (Bölüm 3.7.4 kuralı: yalnız başka seçenek kalmadıysa).
+    static readonly string[] LateRewards = { "hilal_darbesi", "buyuyen_ay", "dolunay", "elektrik_anteni", "iletken_hat", "kapali_devre",
+                                             "acgozlu_hasat", "kritik_ark", "tasan_hasar", "hasat_yankisi", "nadir_reaktor", "asiri_yukleme" };
+    static Policy WithLateRewards(Policy p)
+    {
+        string[] themed = p.Name switch
+        {
+            "Hasar-alan" or "Rezonans arayan" or "Rezonansı yok sayan" or "Hasar-değerli hedef" or "Hız-alan" or "Hız-alan + Ritim" or "Dengeli" =>
+                new[] { "hilal_darbesi", "buyuyen_ay", "dolunay", "acgozlu_hasat", "kritik_ark", "tasan_hasar" },
+            "Elektrik yolu" => new[] { "elektrik_anteni", "iletken_hat", "kapali_devre", "nadir_reaktor" },
+            "Patlama yolu" => new[] { "nadir_reaktor", "asiri_yukleme", "hasat_yankisi" },
+            "Davranış yönü" or "Davranış-rezonans" or "Uyumsuz" => new[] { "nadir_reaktor", "asiri_yukleme", "hasat_yankisi" },
+            _ => Array.Empty<string>()
+        };
+        var order = p.RewardOrder.Where(r => !LateRewards.Contains(r)).ToList();
+        order.InsertRange(Math.Min(3, order.Count), themed);
+        order.AddRange(LateRewards.Where(r => !themed.Contains(r)));
+        p.RewardOrder = order.ToArray();
+        return p;
+    }
+
     static Policy Balanced() => new Policy { Name = "Dengeli", RewardOrder = new[] { "hizli_bilek", "keskin_bicak", "genis_savurus", "bereketli_toprak", "nadir_tohum", "firtina_bilegi", "canavar_kesimi", "kritik_goz", "bilgi_filizi", "kivilcim", "yikim_gucu", "agir_darbe", "altin_hedef" } };
     static Policy Newbie() => new Policy { Name = "Yeni", Naive = true, PlanterShare = .5f };
 
     static Policy ByName(string name)
     {
-        foreach (var p in new[] { Speed(), Damage(), Behavior(), Economy(), Balanced(), Newbie(), ExplosionPath(), ElectricPath(), RhythmPath(), DamageArea(), BehaviorDirection(), XpStress(), BaseXpStress(), Mismatch() }) if (p.Name == name) return p;
+        foreach (var p in new[] { Speed(), Damage(), Behavior(), Economy(), Balanced(), Newbie(), ExplosionPath(), ElectricPath(), RhythmPath(), DamageArea(), BehaviorDirection(), XpStress(), BaseXpStress(), Mismatch(),
+                                  ResonanceSeeker(), ResonanceIgnorer() }) if (p.Name == name) return WithLateRewards(p);
         throw new Exception("policy " + name);
     }
 
@@ -234,6 +311,7 @@ public static class BalanceRunMeasurement
         public float[] Durations;      // round süresi tablosu adayı (fromRound, saniye, fromRound, saniye, …)
         public int StartGold = -1;     // ≥0: başlangıç altını adayı
         public int Bounty = -1;        // ≥0: bereket anı round'u adayı (0: kapalı)
+        public string[] Off;           // Kırılma Ölçer: kapatılan kol aileleri (KnockOut). Yalnız politika; asset'ler değişmez
     }
     // Bölüm 3.7.8 zincir laboratuvarının B kolları (izinli aralığın uçları ve ayrı ayrı şans / hasar).
     static readonly (string, float[], float[])[] ChainArms =
@@ -283,7 +361,7 @@ public static class BalanceRunMeasurement
                  double wallLimit = 0, string xp = null, float tail = -1f, int additive = -1,
                  string aim = null, bool noTargets = false, float[] hp = null, long[] quota = null, long[] bossTargets = null,
                  float[] chainChance = null, float[] chainDamage = null, (string, float[], float[])[] labChain = null,
-                 string variant = null, (float, float)[] support = null, float[] durations = null, int startGold = -1, int bounty = -1)
+                 string variant = null, (float, float)[] support = null, float[] durations = null, int startGold = -1, int bounty = -1, string[] off = null)
         {
             for (int s = 0; s < seeds; s++)
                 list.Add(new RunConfig { Profile = profile, Farmer = farmer, Scythe = scythe, PolicyName = policy, Seed = firstSeed + s, MaxRound = maxRound, Label = label, FirstBuys = first, NoPurchases = none,
@@ -292,7 +370,7 @@ public static class BalanceRunMeasurement
                                          WallLimitSec = wallLimit, XpArm = xp, TailGrowth = tail, AdditiveXp = additive,
                                          Aim = aim, NoTargets = noTargets, Hp = hp, Quota = quota, Boss = bossTargets,
                                          ChainChance = chainChance, ChainDamage = chainDamage, LabChain = labChain,
-                                         Variant = variant, Support = support, Durations = durations, StartGold = startGold, Bounty = bounty });
+                                         Variant = variant, Support = support, Durations = durations, StartGold = startGold, Bounty = bounty, Off = off });
         }
         const string A8 = "Run50_AlphaDengeV1";
         switch (set)
@@ -466,6 +544,75 @@ public static class BalanceRunMeasurement
             case "erkenUzunA": Eight(G1, "A", 50, wall: 3600); break;
             case "erkenUzunC": Eight(E1, "C", 50, variant: "C", wall: 3600); break;
             case "erkenUzunD": Eight(E1, "D", 50, variant: "D", wall: 3600); break;
+            // ---------------- Kırılma Ölçer (Aralık 2026, Docs/Kirilma-Tasarimi.md §7) ----------------
+            // Çözümleme: Tools/Balance/KirilmaOlcer/analyze.py (yüzdelikler, M, puan kaynakları, alarm tablosu, kol payları).
+            // Araç denemesi (kısa): yeni sütunlar, iki rezonans politikası, bir kol kapatma.
+            case "kirilmaSmoke":
+                Add("Hasar-alan", "bahcivan", "standart", 1, 10, G1, "smoke", xp: "vadesinde");
+                Add("Elektrik yolu", "bahcivan", "standart", 1, 10, G1, "smoke", xp: "vadesinde");
+                Add("Hasar-alan", "bahcivan", "standart", 1, 6, G1, "smoke · gezen", xp: "vadesinde", aim: "gezen");
+                Add("Rezonans arayan", "bahcivan", "standart", 1, 6, G1, "smoke", xp: "vadesinde");
+                Add("Rezonansı yok sayan", "bahcivan", "standart", 1, 6, G1, "smoke", xp: "vadesinde");
+                Add("Davranış yönü", "kasif", "seri_orak", 1, 6, G1, "seçim", xp: "vadesinde");
+                Add("Hasar-alan", "bahcivan", "standart", 1, 6, G1, "smoke · kapalı: gecOdul", xp: "vadesinde", off: new[] { "gecOdul" });
+                break;
+            // Taban: güncel profil (Run50_GecOyunV1), gerçek hedefler, R50. Bölüm 3.8 ödülleri politikaların sırasında (WithLateRewards);
+            // eski karşılaştırma koşulları (Zincir Hasat'ı almayan eş) yok; XP düğümleri vadesinde. Bahçıvan + Standart tırpan.
+            //   "taban"         : karışık nüfus (dört yön × 10 tohum: 100–109), ışınlanan nişan (her vuruşta en iyi konum: üst sınır)
+            //   "taban · gezen" : aynı nüfus, gezen imleç (5 hücre/sn, en yakın canlı bitki: insana daha yakın) × 5 tohum
+            //   "taban"         : Rezonans arayan / yok sayan × 20 tohum (100–119)
+            //   "seçim"         : diğer yedi çiftçi (Standart tırpanla) ve diğer üç tırpan (Bahçıvan'la), Hasar-alan + Davranış yönü, tohum 100
+            case "kirilmaTaban":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                {
+                    Add(pol, "bahcivan", "standart", 10, 50, G1, "taban", xp: "vadesinde", wallLimit: 1800);
+                    Add(pol, "bahcivan", "standart", 5, 50, G1, "taban · gezen", xp: "vadesinde", wallLimit: 1800, aim: "gezen");
+                }
+                Add("Rezonans arayan", "bahcivan", "standart", 20, 50, G1, "taban", xp: "vadesinde", wallLimit: 1800);
+                Add("Rezonansı yok sayan", "bahcivan", "standart", 20, 50, G1, "taban", xp: "vadesinde", wallLimit: 1800);
+                foreach (var farmer in new[] { "tuccar", "secici_yetistirici", "kasif", "gozu_kara", "elektrikci", "fidelerin_ustasi", "alim" })
+                {
+                    Add("Hasar-alan", farmer, "standart", 1, 50, G1, "seçim", xp: "vadesinde", wallLimit: 1800);
+                    Add("Davranış yönü", farmer, "standart", 1, 50, G1, "seçim", xp: "vadesinde", wallLimit: 1800);
+                }
+                foreach (var scythe in new[] { "dar_kesim", "seri_orak", "genis_orak" })
+                {
+                    Add("Hasar-alan", "bahcivan", scythe, 1, 50, G1, "seçim", xp: "vadesinde", wallLimit: 1800);
+                    Add("Davranış yönü", "bahcivan", scythe, 1, 50, G1, "seçim", xp: "vadesinde", wallLimit: 1800);
+                }
+                break;
+            // ---- 5 Aralık, GPT incelemesinden sonra (Docs/Denge-Defteri.md) ----
+            // Erken oyun teşhisi: taban nüfusunun aynı 40 run'ı (aynı tohum, aynı koşul) R16'ya kadar, saksı alışverişi kaydıyla (_buys.csv).
+            // Satırlar kirilmaTaban'ın R1–R16 satırlarıyla birebir aynı olmalı (kayıt oynanışı değiştirmez).
+            case "kirilmaErken":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                    Add(pol, "bahcivan", "standart", 10, 16, G1, "taban", xp: "vadesinde", wallLimit: 1800);
+                break;
+            // Bedelli ödül çatalı: taban nüfusunun aynı tohumları; bot ödülü teklif edildiği ilk anda alır. Taban run'ı (bot hiç almaz)
+            // aynı tohumla teklif anına kadar birebir aynıdır: fark o andan sonraki karardır ("alan eş" ↔ "almayan eş").
+            case "kirilmaCatal":
+                foreach (var reward in new[] { "davranisa_adanis", "bereketli_ogrenim" })
+                    foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                        Add(pol, "bahcivan", "standart", 10, 50, G1, "al: " + reward, xp: "vadesinde", wallLimit: 1800, rewards: new[] { reward });
+                break;
+            // Aile kolu: Bölüm 3.8'in hilal ve anten aileleri teklif edildikçe alınır (aile içi sırayla). Erişim sıklığı (teklif kayıtları) ve
+            // kurulunca güç (aynı tohumlu taban run'ına göre) ayrı okunur. Dört yön × 5 tohum (100–104).
+            case "kirilmaAile":
+                foreach (var (family, ids) in new[] { ("hilal", new[] { "hilal_darbesi", "buyuyen_ay", "dolunay" }), ("anten", new[] { "elektrik_anteni", "iletken_hat", "kapali_devre" }) })
+                    foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                        Add(pol, "bahcivan", "standart", 5, 50, G1, "aile: " + family, xp: "vadesinde", wallLimit: 1800, rewards: ids);
+                break;
+            // Kol kapatma: her kol ailesi ayrı kapalı. HEDEFSİZ (run R50'ye kadar sürer, güç eğrisi bütün fazlarda ölçülür; M çözümleyicide
+            // kirilmaTaban'ın gerçek kota tablosundan hesaplanır). Karşılaştırma kolu "kapalı: -" aynı tohumlarla, hedefsiz.
+            // Dört yön × 2 tohum (100–101) = 8 run / kol.
+            case "kirilmaKol":
+                foreach (var lever in new[] { "-" }.Concat(Levers))
+                {
+                    var off = lever == "-" ? null : new[] { lever };
+                    foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                        Add(pol, "bahcivan", "standart", 2, 50, G1, "kapalı: " + lever, xp: "vadesinde", wallLimit: 1800, noTargets: true, off: off);
+                }
+                break;
             default: throw new Exception("unknown run set " + set);
         }
         return list;
@@ -533,6 +680,13 @@ public static class BalanceRunMeasurement
     public static void RunErkenUzunA() => Begin("erkenUzunA");
     public static void RunErkenUzunC() => Begin("erkenUzunC");
     public static void RunErkenUzunD() => Begin("erkenUzunD");
+    // Kırılma Ölçer
+    public static void RunKirilmaSmoke() => Begin("kirilmaSmoke");
+    public static void RunKirilmaTaban() => Begin("kirilmaTaban");
+    public static void RunKirilmaKol() => Begin("kirilmaKol");
+    public static void RunKirilmaErken() => Begin("kirilmaErken");
+    public static void RunKirilmaCatal() => Begin("kirilmaCatal");
+    public static void RunKirilmaAile() => Begin("kirilmaAile");
 
     static BalanceRunMeasurement() { EditorApplication.update += Tick; }
 
@@ -554,7 +708,7 @@ public static class BalanceRunMeasurement
     // ---------------------------------------------------------------- yürütme
     static string setName; static List<RunConfig> configs; static int runIndex = -1;
     static double nextAt, stepSince, runStartedAt; static string lastSignature, lastProgress;
-    static readonly StringBuilder csv = new(), nodeCsv = new(), rewardCsv = new(), summary = new(), finalCsv = new();
+    static readonly StringBuilder csv = new(), nodeCsv = new(), rewardCsv = new(), summary = new(), finalCsv = new(), buyCsv = new();
     static RunBot bot; static Policy policy; static RunConfig config; static RunProfileSO runProfile;
     static bool sceneReady; static int stuckGuard;
     static void SetP(object o, string n, object v) => o.GetType().GetProperty(n).GetSetMethod(true).Invoke(o, new[] { v });
@@ -831,6 +985,7 @@ public static class BalanceRunMeasurement
                 nodeCsv.AppendLine("run,policy,farmer,scythe,seed,label,round,node,level,cost,currency,category");
                 finalCsv.AppendLine(RunBot.FinalHeader);
                 rewardCsv.AppendLine("run,policy,farmer,scythe,seed,label,round,offered,chosen");
+                buyCsv.AppendLine(BuyHeader);
                 MetaSave.UseMemoryOnly();
             }
             if (EditorApplication.timeSinceStartup < nextAt) { EditorApplication.QueuePlayerLoopUpdate(); return; }
@@ -863,6 +1018,7 @@ public static class BalanceRunMeasurement
         File.WriteAllText($"Logs/BalanceRuns_{setName}_nodes.csv", nodeCsv.ToString(), new UTF8Encoding(false));
         File.WriteAllText($"Logs/BalanceRuns_{setName}_rewards.csv", rewardCsv.ToString(), new UTF8Encoding(false));
         File.WriteAllText($"Logs/BalanceRuns_{setName}_final.csv", finalCsv.ToString(), new UTF8Encoding(false));
+        File.WriteAllText($"Logs/BalanceRuns_{setName}_buys.csv", buyCsv.ToString(), new UTF8Encoding(false));
     }
 
     static void Finish(Exception ex)
@@ -940,6 +1096,7 @@ public static class BalanceRunMeasurement
         if (config.Never != null) foreach (Cat c in config.Never) policy.Bias[c] = 9999f;
         if (config.RewardOrder != null) { policy.RewardOrder = config.RewardOrder.Concat(policy.RewardOrder.Where(r => !config.RewardOrder.Contains(r))).ToArray(); policy.FixedRewardOrder = true; }
         ApplyXpArm(policy, config);
+        if (config.Off != null) foreach (var lever in config.Off) KnockOut(policy, config, lever);
         if (config.Aim == "davranis") policy.BehaviorAim = true;
         else if (config.Aim == "sabit" || config.Aim == "gezen") policy.AimMode = config.Aim;
         else if (config.Aim != null) throw new Exception("unknown aim policy " + config.Aim);
@@ -1266,9 +1423,12 @@ public static class BalanceRunMeasurement
             s += RarityPower[(int)cell.CurrentModifier.rarity] * w * (1 + .25 * cell.Level);
             counts.TryGetValue(cell.CurrentModifier.modifierType, out int n); counts[cell.CurrentModifier.modifierType] = n + 1;
         }
+        if (policy.IgnoreResonance) return s;
         var mods = new List<StatModifier>(); var active = new List<ActiveResonance>();
         ResonanceManager.Evaluate(ResonanceManager.DefaultRules, counts, mods, active);
-        return s + active.Count * (policy.ResonancePlacement ? 6 : 3);
+        double scoreResonance = policy.ScoreResonanceWeight > 0f
+            ? policy.ScoreResonanceWeight * (ResonanceManager.Multiplier(active, StatType.HarvestScoreMultiplier, PlantRarity.Rare) - 1f) : 0;
+        return s + active.Count * (policy.ResonancePlacement ? 6 : 3) + scoreResonance;
     }
 
     // Boş yerleşimler; allowReplace: tamamen bölgenin içinde kalan daha küçük saksılar satılarak açılan yerler de.
@@ -1313,34 +1473,57 @@ public static class BalanceRunMeasurement
         return fill < .55f ? 1f : fill < .72f ? .5f : .2f;   // ilk hazırlıkta ölçüm yok (-1): önce saksı
     }
 
+    // Kırılma Ölçer (Aralık 2026): saksı alışverişinin kaydı (_buys.csv). Her mağaza ziyaretinde her saksı boyu için bir satır:
+    // fiyat, bu ziyarette saksıya ayrılan bütçe (ziyaret başı), kasadaki para (ziyaret başı), ziyaret sonunda boş yer sayısı ve (4+
+    // hücrede) küçük saksı satılarak açılabilecek yer sayısı, alınan adet ve son alınamama nedeni. Yalnız gözlem: kayıt rastgele sayı
+    // tüketmez, botun kararını değiştirmez (yer sayımı Spots ile, satın alma yolundaki aynı hesap).
+    const string BuyHeader = "run,policy,farmer,scythe,seed,label,round,planter,unlocked,price,currency,budget,bank,freeSpots,replaceSpots,bought,reason";
     static void BuyPlanters(float share, int limit = 80)
     {
         var budget = new Dictionary<ResourceType, int>();
         // Demir / taşla alınan büyük saksılar nicelik değil nitelik (nadir bitki): payı doluluğa bağlı değil.
         foreach (ResourceType t in Enum.GetValues(typeof(ResourceType)))
             budget[t] = Mathf.FloorToInt(Bank.GetResourceAmount(t) * (t == ResourceType.Gold || policy.Naive ? share : policy.PlanterShare));
+        var budget0 = new Dictionary<ResourceType, int>(budget);
+        var bank0 = new Dictionary<ResourceType, int>();
+        foreach (ResourceType t in Enum.GetValues(typeof(ResourceType))) bank0[t] = Bank.GetResourceAmount(t);
+        var boughtBy = new Dictionary<PlanterSO, int>(); var reasonBy = new Dictionary<PlanterSO, string>();
         // Açılış: ilk hazırlıkta en az iki saksıya yetecek kadar altın her politikada saksıya gider.
         for (int guard = 0; guard < limit; guard++)
         {
             bool bought = false;
             foreach (var planter in Planters)
             {
-                if (!planter.IsUnlocked || planter.prefab == null) continue;
+                if (!planter.IsUnlocked || planter.prefab == null) { reasonBy[planter] = "kilitli"; continue; }
                 int price = planter.Price; ResourceType type = planter.PriceType;
-                if (price > budget[type] || !Bank.CanAfford(type, price)) continue;
-                if (policy.Naive && naive.NextDouble() < .35) continue;   // yeni oyuncu: her fırsatta saksı almaz
+                if (price > budget[type] || !Bank.CanAfford(type, price)) { reasonBy[planter] = !Bank.CanAfford(type, price) ? "para" : "bütçe"; continue; }
+                if (policy.Naive && naive.NextDouble() < .35) { reasonBy[planter] = "atladı"; continue; }   // yeni oyuncu: her fırsatta saksı almaz
                 var spots = Spots(planter, false);
                 // Büyük saksı (4+ hücre) için yer yoksa içindeki küçük saksıları satıp yer açar; yeni oyuncu bunu yapmaz.
                 if (spots.Count == 0 && !policy.Naive && planter.sizeX * planter.sizeZ >= 4) spots = Spots(planter, true);
-                if (spots.Count == 0) continue;
+                if (spots.Count == 0) { reasonBy[planter] = "yer"; continue; }
                 Spot spot = policy.Naive ? spots[naive.Next(spots.Count)] : spots.OrderByDescending(s => s.Score - s.Sell.Count * .5).First();
                 foreach (var brain in spot.Sell) brain.RemoveSelf();
                 Place(planter, spot);
                 budget[type] -= price; bought = true; bot.PlantersBought++;
+                boughtBy.TryGetValue(planter, out int n); boughtBy[planter] = n + 1; reasonBy[planter] = "alındı";
                 if (ShopRound >= 1) bot.NoteBuy(true);
                 break;
             }
             if (!bought) break;
+        }
+        int round = RM.IsPreparingFirstRound ? 0 : RM.CurrentRound;
+        foreach (var planter in Planters)
+        {
+            if (planter.prefab == null) continue;
+            bool unlocked = planter.IsUnlocked;
+            int free = unlocked ? Spots(planter, false).Count : 0;
+            int replace = unlocked && planter.sizeX * planter.sizeZ >= 4 ? Spots(planter, true).Count : 0;
+            ResourceType type = planter.PriceType;
+            boughtBy.TryGetValue(planter, out int count);
+            reasonBy.TryGetValue(planter, out string reason);
+            buyCsv.AppendLine($"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{round},{planter.sizeX}x{planter.sizeZ},{(unlocked ? 1 : 0)}," +
+                              $"{planter.Price},{type},{budget0[type]},{bank0[type]},{free},{replace},{count},{reason ?? "-"}");
         }
     }
 
@@ -1437,16 +1620,34 @@ public static class BalanceRunMeasurement
         if (policy.Naive) pick = offer[naive.Next(offer.Count)];
         else
         {
-            string[] order = policy.FixedRewardOrder || policy.Early(RM.CurrentRound) ? policy.RewardOrder : Balanced().RewardOrder;
+            string[] order = policy.FixedRewardOrder || policy.Early(RM.CurrentRound) ? policy.RewardOrder : WithLateRewards(Balanced()).RewardOrder;
             if (RM.CurrentRound <= policy.XpEarlyUntil) pick = offer.FirstOrDefault(r => r.id == "bilgi_filizi");
             if (pick == null) foreach (string id in order) { pick = offer.FirstOrDefault(r => r.id == id); if (pick != null) break; }
             // Bedelli ödüller (Bölüm 3.7.4) politikaların sırasında yoktur: bot onları yalnız başka seçenek kalmadıysa alır.
             pick ??= offer.FirstOrDefault(r => !r.HasCost) ?? offer[0];
         }
-        if (!boss.Choose(pick)) throw new Exception("reward not taken: " + pick.id);
+        // Yerleşim isteyen ödül (Elektrik Anteni): bot konumu kendisi seçer (Kırılma Ölçer, Aralık 2026: konumsuz istek reddedilir ve
+        // run "reward not taken" ile dururdu; bot anteni yalnız başka seçenek kalmadığında alır, bu yüzden eski setlerde görülmemişti).
+        int placement = boss.NeedsPlacement(pick) ? BestPlacement(pick) : RunEffectSO.NoPlacement;
+        if (!boss.Choose(pick, placement)) throw new Exception("reward not taken: " + pick.id);
         if (pick.IsBreakthrough) bot.Breakthroughs.Add(pick.id + "@R" + RM.CurrentRound);
         rewardCsv.AppendLine(Row(offered, pick.id));
         string Row(string a, string b) => $"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{RM.CurrentRound},{a},{b}";
+    }
+
+    // Yerleşim isteyen ödülün konumu: erişim alanında en çok saksı hücresi olan konum (eşitlikte listedeki ilk konum).
+    static int BestPlacement(BossRewardSO reward)
+    {
+        var effects = RunEffects.Instance; var slots = new List<int>(); var cells = new List<GridPosition>();
+        reward.effect.CollectPlacements(effects, slots);
+        int best = RunEffectSO.NoPlacement, bestScore = -1;
+        foreach (int slot in slots)
+        {
+            reward.effect.PlacementCells(effects, slot, cells);
+            int score = cells.Count(c => Grid.GetGridObject(c) is GridObject g && g.HasPlanterObject());
+            if (score > bestScore) { bestScore = score; best = slot; }
+        }
+        return best;
     }
 
     // ---------------------------------------------------------------- bot (hasat + ölçüm)
@@ -1486,7 +1687,21 @@ public static class BalanceRunMeasurement
             // Erken Tempo V1 (sona eklendi). cursorTravel: imlecin bu round'da yürüdüğü yol (hücre; yalnız "gezen"). bountySprouts: bereket
             // anında filizlenen bitki. spawnSpeed / harvestValue: bu round'un erken tempo desteği (yoksa 1). statInterval: saldırı aralığı
             // stat'ı (interval sütunu ritim eğrisinden sonraki gerçek aralıktır).
-            "cursorTravel,bountySprouts,spawnSpeed,harvestValue,statInterval";
+            "cursorTravel,bountySprouts,spawnSpeed,harvestValue,statInterval," +
+            // Kırılma Ölçer (Aralık 2026, Docs/Kirilma-Tasarimi.md §7; sona eklendi). NOT: yukarıdaki directMult sütunu bir HASAR
+            // çarpanıdır (uzmanlaşma × başlangıç × Sınama doğrudan hasar), skor çarpanı değildir.
+            // period / periodSec: round'un kota dönemi ve dönemin toplam round süresi. reqScorePerSec: kotanın gerektirdiği puan/sn
+            // (kota ÷ dönem süresi). M: log2(bu round'un puan/sn ÷ gereken puan/sn); kotanın kaç kez ikiye katlandığı.
+            // sc*: bu round'un puanı (oyunun eklediği son değer) nadirliğe, saksı boyuna (hücre sayısı; scNone saksısız) ve öldüren
+            // kaynağa (doğrudan / davranış / Sınama ödülü etkisi) göre. hvS*: saksı boyuna göre puan veren hasat sayısı.
+            // bucketAvg: puan veren hasatlarda saksı kovasının ortalaması (1 + Hasat Rekoru + saksının altındaki Energy; rezonanstan
+            // önce). resAvg: aynı hasatlarda puan rezonansının ortalaması. scResonant: rezonansı > 1 olan hasatların puanı.
+            // Round sonu: hrBonus (karosuz bir saksının kovası − 1: Hasat Rekoru ve diğer global saksı puan payı), energyUnder /
+            // crystalUnder (saksıların altındaki karo), resPlanters (en az bir rezonansı olan saksı), scoreResPlanters (puan rezonansı
+            // olan saksı; Rare için), p1…p6 (saksı sayısı, hücre sayısına göre).
+            "period,periodSec,reqScorePerSec,M,scCommon,scUncommon,scRare,scEpic,scLegendary,scS1,scS2,scS3,scS4,scS6,scNone," +
+            "hvS1,hvS2,hvS3,hvS4,hvS6,bucketAvg,resAvg,scResonant,scDirect,scBehavior,scReward,hrBonus,energyUnder,crystalUnder," +
+            "resPlanters,scoreResPlanters,p1,p2,p3,p4,p6";
         public const string FinalHeader = "run,profile,policy,farmer,scythe,seed,label,outcome,round,score,level,levels,choices,cardsTaken,cardTiles,cardUpgrades,cardBase,cardXpBase,cardWater," +
             "firstBehavior,firstEffective,firstTrigger,firstUpgrade,firstBase,xpSpent,xpGlobal,xpCardGroup,levelCost,storedXp,levelHalted,saturated,invalidNumbers," +
             "maxRoundChoices,maxRoundChoicesRound,maxWaitFrames,totalWaitFrames,remainingShownOk,tailGrowth," +
@@ -1562,6 +1777,12 @@ public static class BalanceRunMeasurement
         readonly List<float> frameMs = new(); long frameStamp; bool frameWasActive; double botMsSum; int gcStart;
         readonly Dictionary<PlanterBrain, float> behaviorChance = new();
         static readonly double TickMs = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        // Kırılma Ölçer: puanın kaynağı (yalnız gözlem; HarvestScoreManager'ın gerçek değerleri, EditorNumericTrace). Hasat önce
+        // AnyHarvested'a (OnHarvest), sonra puana gelir: öldüren kaynak bir sonraki puan kaydına bağlanır.
+        readonly long[] scoreByRarity = new long[5], scoreBySize = new long[7], scoreByKill = new long[3];
+        readonly int[] harvestBySize = new int[7];
+        long scoreResonant; double bucketSum, resonanceSum; int scoreHarvests, pendingKill = -1;
+        static readonly List<StatModifier> NoLocal = new();
 
         static int[] ChainNow()
         {
@@ -1604,6 +1825,7 @@ public static class BalanceRunMeasurement
             RoundManager.Instance.OnRoundChanged += OnRoundStart;
             RoundManager.Instance.OnRoundEnded += OnRoundEnd;
             ProgressionManager.Instance.OnLevelUp += OnLevel;
+            EditorNumericTrace.HarvestScoreObserved += OnScore;
             triggers0 = Triggers();   // sayaç statiktir (sahne değişiminde sıfırlanmaz): run başındaki değer taban alınır
             saturatedRun0 = NumericSafety.TotalSaturated; invalidRun0 = NumericSafety.TotalInvalid;
         }
@@ -1691,6 +1913,23 @@ public static class BalanceRunMeasurement
             if (ResourceManager.Instance != null) ResourceManager.Instance.OnHarvestResourceAdded -= OnIncome;
             if (RoundManager.Instance != null) { RoundManager.Instance.OnRoundChanged -= OnRoundStart; RoundManager.Instance.OnRoundEnded -= OnRoundEnd; }
             if (ProgressionManager.Instance != null) ProgressionManager.Instance.OnLevelUp -= OnLevel;
+            EditorNumericTrace.HarvestScoreObserved -= OnScore;
+        }
+
+        // Kırılma Ölçer: bir hasadın puanı (oyunun eklediği son değer) ve kaynağı.
+        void OnScore(EditorNumericTrace.HarvestScore s)
+        {
+            int kill = pendingKill; pendingKill = -1;
+            if (!roundOpen) return;
+            scoreByRarity[Mathf.Clamp((int)s.Rarity, 0, 4)] += s.Final;
+            if (kill >= 0) scoreByKill[kill] += s.Final;
+            var planter = s.Planter;
+            int size = planter != null ? Mathf.Clamp(planter.OccupiedGrids.Count, 0, 6) : 0;
+            scoreBySize[size] += s.Final; harvestBySize[size]++;
+            float resonance = planter != null ? ResonanceManager.Multiplier(planter.ActiveResonances, StatType.HarvestScoreMultiplier, s.Rarity) : 1f;
+            bucketSum += resonance > 0f ? s.PlanterMultiplier / resonance : s.PlanterMultiplier;
+            resonanceSum += resonance; scoreHarvests++;
+            if (resonance > 1.0001f) scoreResonant += s.Final;
         }
 
         void OnIncome(ResourceType type, int amount, Vector3 _) { income.TryGetValue(type, out long v); income[type] = v + amount; }
@@ -1722,11 +1961,14 @@ public static class BalanceRunMeasurement
             chainKillHp = behaviorKillHp = botMsSum = 0; frameWasActive = false; lastHit = null;
             var chainNow = ChainNow(); for (int i = 0; i < chain0.Length; i++) chain0[i] = chainNow[i];
             gcStart = GC.CollectionCount(0);
+            Array.Clear(scoreByRarity, 0, 5); Array.Clear(scoreBySize, 0, 7); Array.Clear(scoreByKill, 0, 3); Array.Clear(harvestBySize, 0, 7);
+            scoreResonant = 0; bucketSum = resonanceSum = 0; scoreHarvests = 0; pendingKill = -1;
         }
 
         void OnHarvest(PlantHealth h)
         {
             if (!roundOpen || h.Data == null) return;
+            pendingKill = h.KilledBy == DamageType.Direct ? 0 : h.KilledBy == DamageType.Reward ? 2 : 1;   // Kırılma Ölçer: puanın kaynağı
             kills[(int)h.KilledBy]++;
             if (BehaviorEchoes.IsExecuting) echoKillsRound++;   // artçı / ikinci dalganın gerçek hasadı
             // Bölüm 3.7.6: öldüren vuruşun bağlamı — zincirden doğan davranış (nesil ≥ 1) ya da normal davranış (nesil 0).
@@ -1842,6 +2084,7 @@ public static class BalanceRunMeasurement
             int bounty = EarlyTempo.BountyFiredRound == lastRound && bountyAtRoundStart != lastRound ? EarlyTempo.LastBountySprouts : 0;
             var support = EarlyTempo.Active != null ? EarlyTempo.Active.For(lastRound) : new EarlyTempoSO.RoundSupport { spawnSpeed = 1f, harvestValue = 1f };
             sb.Append($",{N(cursorTravel, "0.#")},{bounty},{N(support.spawnSpeed, "0.###")},{N(support.harvestValue, "0.####")},{N(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player), "0.###")}");
+            AppendBreakColumns(sb, rm, planters, duration > 0 ? (score - score0) / duration : 0);
             csv.AppendLine(sb.ToString());
             LabLine = $"hasat {total} (doğrudan {kills[0]} · patlama {kills[1]} · elektrik {kills[4]} · kasırga {kills[2]} · bumerang {kills[3]}; yankı hasadı {echoKillsRound}) | skor {score - score0} | " +
                       $"vuruş {attacks} · vuruş başına hedef {N(attacks > 0 ? hitTargets / (double)attacks : 0)} | doluluk {N(fillSamples > 0 ? fillSum / fillSamples : 0, "0.###")} (round sonu {N(lastFill, "0.###")}) | " +
@@ -1849,6 +2092,43 @@ public static class BalanceRunMeasurement
             TiersBought = 0; PlantersBought = 0;
             long V(ResourceType t) => income.TryGetValue(t, out long v) ? v : 0;
         }
+
+        // Kırılma Ölçer sütunları (Header'daki açıklama). Puan sütunları round boyunca OnScore'da toplanır; geri kalanı round sonu.
+        void AppendBreakColumns(StringBuilder sb, RoundManager rm, List<PlanterBrain> planters, double scorePerSec)
+        {
+            var calendar = rm.Calendar;
+            int period = calendar.PeriodOf(lastRound);
+            double periodSec = 0;
+            for (int r = calendar.PeriodStart(period); r <= calendar.PeriodEnd(period); r++) periodSec += rm.RoundSecondsFor(r);
+            double required = periodSec > 0 && rm.QuotaTarget > 0 ? rm.QuotaTarget / periodSec : double.NaN;
+            double m = scorePerSec > 0 && required > 0 ? Math.Log(scorePerSec / required, 2) : double.NaN;
+            sb.Append($",{period},{N(periodSec, "0")},{N(required, "0.####")},{N(m, "0.###")}");
+            for (int r = 0; r < 5; r++) sb.Append(',').Append(scoreByRarity[r]);
+            foreach (int size in Sizes) sb.Append(',').Append(scoreBySize[size]);
+            sb.Append(',').Append(scoreBySize[0]);
+            foreach (int size in Sizes) sb.Append(',').Append(harvestBySize[size]);
+            sb.Append($",{N(scoreHarvests > 0 ? bucketSum / scoreHarvests : double.NaN, "0.###")},{N(scoreHarvests > 0 ? resonanceSum / scoreHarvests : double.NaN, "0.###")},{scoreResonant}");
+            sb.Append($",{scoreByKill[0]},{scoreByKill[1]},{scoreByKill[2]}");
+            int energy = 0, crystal = 0, resonant = 0, scoreResonantPlanters = 0; var bySize = new int[7];
+            foreach (var p in planters)
+            {
+                bySize[Mathf.Clamp(p.OccupiedGrids.Count, 0, 6)]++;
+                foreach (var g in p.OccupiedGrids)
+                {
+                    var type = g?.GetGroundCellCached()?.CurrentModifier?.modifierType;
+                    if (type == TileModifierType.Energy) energy++;
+                    else if (type == TileModifierType.Crystal) crystal++;
+                }
+                if (p.ActiveResonances.Count > 0) resonant++;
+                if (ResonanceManager.Multiplier(p.ActiveResonances, StatType.HarvestScoreMultiplier, PlantRarity.Rare) > 1.0001f) scoreResonantPlanters++;
+            }
+            double hr = planters.Count > 0
+                ? StatCalculator.ForPlanter(planters[0].EditorData, StatType.HarvestScoreMultiplier, StatManager.Instance.GlobalModifiers, NoLocal, false) - 1.0
+                : double.NaN;
+            sb.Append($",{N(hr, "0.###")},{energy},{crystal},{resonant},{scoreResonantPlanters}");
+            foreach (int size in Sizes) sb.Append(',').Append(bySize[size]);
+        }
+        static readonly int[] Sizes = { 1, 2, 3, 4, 6 };
 
         // Round sonunda bekleyen kart ekranı sayısı (round içinde kazanılan level sayısı).
         static int CardScreensPending() => F<int>(RoundManager.Instance, "pendingCardSelections");
@@ -1934,10 +2214,15 @@ public static class BalanceRunMeasurement
             {
                 // İmleç politikası: imleç her karede kendi kuralıyla yer alır; vuruş zamanlayıcıyla, imlecin o anki yerinde atılır.
                 MoveCursor(grid, radius);
+                if (DirectAttackPause.Tick(Time.deltaTime)) return;
                 if (!PlayerController.AdvanceAttackTimer(ref timer, Time.deltaTime, interval)) return;
                 AttackAtCursor(grid, radius);
                 return;
             }
+            // Doğrudan saldırı duraklaması (Bölüm 3.8, Dolunay): oyundaki gibi yalnız saldırı zamanlayıcısı bekler (PlayerController.
+            // HandleAutoAttack). Bot PlayerController'ı kapatıp saldırıyı kendisi attığı için duraklamayı da kendisi sayar (Kırılma Ölçer,
+            // Aralık 2026: eskiden atlanıyordu, Dolunay alan bot run'ı gerçekte olduğundan güçlü ölçülürdü).
+            if (DirectAttackPause.Tick(Time.deltaTime)) return;
             if (!PlayerController.AdvanceAttackTimer(ref timer, Time.deltaTime, interval)) return;
 
             int bestAim = -1; double bestScore = 0;

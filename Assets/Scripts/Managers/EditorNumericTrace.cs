@@ -83,9 +83,15 @@ public static class EditorNumericTrace
         // Çarpanlardan sonra yuvarlanan ödül ve başlangıç seçiminin ölçeğinden sonra toplam skora eklenen.
         public readonly int Award, Final;
         public readonly long TotalAfter;
+        // Puanı veren saksı (yoksa null). Kırılma Ölçer (Aralık 2026) puanı saksı boyuna ve rezonansa göre ayırmak için okur.
+        public readonly PlanterBrain Planter;
 
-        public HarvestScore(PlantRarity rarity, float playerMultiplier, float planterMultiplier, int award, int final, long totalAfter)
-        { Rarity = rarity; PlayerMultiplier = playerMultiplier; PlanterMultiplier = planterMultiplier; Award = award; Final = final; TotalAfter = totalAfter; }
+        public HarvestScore(PlantRarity rarity, float playerMultiplier, float planterMultiplier, int award, int final, long totalAfter,
+            PlanterBrain planter = null)
+        {
+            Rarity = rarity; PlayerMultiplier = playerMultiplier; PlanterMultiplier = planterMultiplier; Award = award; Final = final;
+            TotalAfter = totalAfter; Planter = planter;
+        }
     }
 
     private static Action<DirectHit>[] directObservers = Array.Empty<Action<DirectHit>>();

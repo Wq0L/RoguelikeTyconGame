@@ -76,3 +76,21 @@ crashlytics-build.properties
 
 # Local font authoring dependency (reinstall with pip when needed).
 /Tools/.font-deps/
+
+# Büyük medya repoya girmez (10 Aralık 2026: GitHub push boyut sorunu; tek dosya sınırı 100 MB). Fragman, klip ve ham çekimler repo
+# dışında durur: Desktop/Games/Erigone-Medya (Docs/Fragman-Altyapisi.md). Kurallar yalnız output/ ve Docs/ altında: oyunun kendi
+# medyası (Assets/StreamingAssets/Intro/ErigoneIntro.webm, sesler) etkilenmez. Önceden commit'lenmiş dosyalar izlenmeye devam eder.
+/output/**/*.mp4
+/output/**/*.mov
+/output/**/*.webm
+/output/**/*.mkv
+/output/**/*.avi
+/output/**/*.gif
+/output/**/*.zip
+/Docs/**/*.mp4
+/Docs/**/*.mov
+/Docs/**/*.webm
+/Docs/**/*.mkv
+/Docs/**/*.avi
+/Docs/**/*.gif
+/Docs/**/*.zip

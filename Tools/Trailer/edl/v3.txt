@@ -1,0 +1,57 @@
+# Fragman v3 kesme listesi (yalnız müzik): çekim  kaynakta_başlangıç_sn  vuruş  [hız]      (145 BPM: 1 vuruş = 0,414 sn)
+# Kullanıcı (v2 sonrası): "efso; oyun sesi olmasın, müzik olsun; oyun sonu ekranı, grid, map, UI göster; tarla hep aynı boy olmasın".
+
+# --- A · kanca: farklı boy tarlalarda pat pat pat ---
+b1close    0.25  1
+t1hook     0.22  1
+b2elec     0.25  1
+b11small   0.25  1         # 5×5
+b7dense7   0.25  1         # 7×7
+b12huge    0.35  1         # 11×11
+b5wide     0.25  1         # 9×9
+t15clear   0.95  1
+
+# --- B · küçük başla, tarla büyüsün ---
+t2start    1.20  3         # 3×3, 2 saksı, imleç
+t16grow    0.45  1         # 3 → 5
+t16grow    2.15  1         # 5 → 7
+t16grow    3.85  1         # 7 → 9
+t16grow    5.55  2         # 9 → 11, saksılar iner
+
+# --- C · sistemler ---
+b10crit    0.05  2         # kritik sayılar
+t3card     0.10  1         # level → kartlar
+t3card     1.30  1
+t3card     2.85  1         # tık
+t3card     3.30  1         # yeni kartlar
+t4tiles    1.00  1         # parseller düşer
+b9hud      0.25  2         # zincir → altın sayaca
+t5shop     1.00  1
+t5shop     2.55  1         # SATIN AL
+t5land     0.30  1
+t6fast     0.15  5         # ağaç: tak tak tak
+t17map     0.05  1         # hazırlık ekranı + harita
+t17map     1.55  1         # önizleme
+t7mid      2.70  1
+t9eri      0.50  2         # Eri: "Mmm…"
+
+# --- D · Sınamalar, kapris, ödül ---
+t10frost   0.40  1
+b3frost    0.25  2
+t11sand    0.40  1
+b4sand     0.25  2
+t20sprout  2.30  1         # İstilacı Filiz
+t13tornado 1.60  2
+t18reward  0.05  1         # Sınama ödülü
+t18reward  2.95  1         # TAKE
+
+# --- E · doruk ---
+t14climax  4.30  2
+b6wide2    0.28  0.5
+b1close    0.28  0.5
+b12huge    0.55  0.5
+b2elec     0.28  0.5
+t15clear   1.30  3  1.2
+
+# --- F · zafer ---
+t19win     0.05  3
