@@ -1,0 +1,1701 @@
+run,policy,farmer,scythe,seed,label,round,reward,slot,side,lane,cells,planterCells,sizeSum,basicPick,awarePick
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,3,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,2,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,3,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,2,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,3,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,2,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,3,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,2,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,3,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,2,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,7,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,9,0,1
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,3,0,0
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,3,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,7,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,9,0,1
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,3,0,0
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,3,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,7,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,9,0,1
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,3,0,0
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,3,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,7,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,9,0,1
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,3,0,0
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,3,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,7,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,9,0,1
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,3,0,0
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,3,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,3,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,5,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,3,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,5,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,3,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,5,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,3,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,5,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,3,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,5,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,1,1
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,1,1
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,1,1
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,1,1
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,1,1
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,0,0,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,1
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,1,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,2,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,6,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,0,0,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,1
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,1,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,2,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,6,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,0,0,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,1
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,1,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,2,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,6,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,0,0,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,1
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,1,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,2,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,6,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,0,0,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,1
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,1,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,2,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,6,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,3,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,1,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,3,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,3,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,1,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,1,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,3,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,1,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,3,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,3,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,1,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,1,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,3,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,1,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,3,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,3,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,1,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,1,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,3,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,1,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,3,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,3,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,1,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,1,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,3,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,1,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,3,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,3,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,1,1,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,1
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,1,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,1
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,0,0,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,3,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,1
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,0,0,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,3,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,1
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,0,0,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,3,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,1
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,0,0,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,3,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,1,1
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,0,0,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,6,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,3,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,1,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,4,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,7,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,5,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,6,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,5,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,7,0,0
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,9,0,1
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,7,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,5,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,6,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,5,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,7,0,0
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,9,0,1
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,7,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,5,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,6,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,5,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,7,0,0
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,9,0,1
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,7,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,5,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,6,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,5,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,7,0,0
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,9,0,1
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,1,2,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,6,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,7,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,5,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,3,6,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,3,6,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,3,5,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,7,0,0
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,9,0,1
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,5,1,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,1
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,3,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,5,1,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,1
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,3,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,5,1,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,1
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,3,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,5,1,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,1
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,3,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,3,5,1,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,1
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,3,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,5,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,1
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,1
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,1
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,1
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,1
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,0,0,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,5,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,3,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,0
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,3,6,1,1
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,3,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,2,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,0,0,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,3,6,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,3,6,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,2,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,4,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,5,0,0
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,1
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,1
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,1
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,1
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,1,2,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,2,3,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,3,6,0,1
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,1,2,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,1
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,1
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,1
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,1
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,5,1,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,3,5,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,5,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,2,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,1,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,5,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,3,4,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,2,0,0
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,3,6,0,1
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,3,6,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,2,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,6,1,1
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,3,6,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,3,6,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,2,3,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,3,5,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,0,0,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,1,2,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,2,4,0,0
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,2,3,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,1
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,0,0,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,1
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,0,0,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,1
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,0,0,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,1
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,0,0,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,3,0,3,3:3|4:3|5:3,1,1,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,103,1,3,7:3|6:3|5:3,0,0,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,4,0,4,3:4|4:4|5:4,3,5,1,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,104,1,4,7:4|6:4|5:4,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,5,0,5,3:5|4:5|5:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,105,1,5,7:5|6:5|5:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,6,0,6,3:6|4:6|5:6,3,5,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,106,1,6,7:6|6:6|5:6,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,7,0,7,3:7|4:7|5:7,3,6,0,1
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,107,1,7,7:7|6:7|5:7,1,2,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,203,2,3,3:3|3:4|3:5,2,2,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,303,3,3,3:7|3:6|3:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,204,2,4,4:3|4:4|4:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,304,3,4,4:7|4:6|4:5,3,5,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,205,2,5,5:3|5:4|5:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,305,3,5,5:7|5:6|5:5,3,6,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,206,2,6,6:3|6:4|6:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,306,3,6,6:7|6:6|6:5,2,4,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,207,2,7,7:3|7:4|7:5,0,0,0,0
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,elektrik_anteni,307,3,7,7:7|7:6|7:5,0,0,0,0

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kırılma Ölçer · Denge laboratuvarı</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192c27;--accent:#127255;--gold:#a45915;--paper:#f4f5ef;--line:#dce2d9;--muted:#54665f}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:24px 3vw 60px}
+header,nav,.row,.controls,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}
+small,label,.muted,footer{font-size:13px;color:var(--muted)}label{font-weight:600}
+.controls>label{display:grid;gap:5px;flex:1;min-width:130px}
+button,.upload,select,input{border:1px solid #b9c9bf;border-radius:9px;font:inherit;color:var(--ink);background:white;padding:9px 12px;max-width:100%;min-width:0}
+button,.upload,select{cursor:pointer}
+input[type=checkbox],input[type=range]{accent-color:var(--accent)}
+.upload,nav button.active{background:#124d3d;color:white;border-color:#124d3d}
+nav{margin:20px 0;gap:6px}nav button{font-weight:600;border:0;background:transparent}
+button:hover,.upload:hover{box-shadow:0 0 0 2px #85b39f}section,.cards article{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin:14px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.cards article{margin:0}.cards b{display:block;font-size:25px;letter-spacing:-.7px;margin:4px 0}
+#status,#fieldNote{padding-top:10px}
+#problem{padding:14px;color:#8a361b;background:#ffe6ce;border-radius:10px}
+.chart{display:block;width:100%;min-width:675px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:12px 0}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:12px}
+tr.focus{background:#fff3dc}tr:hover{background:#edf6ef}
+.up{color:var(--accent)}.down{color:#ab4619}
+aside{border-radius:10px;background:#e8f4eb;padding:12px 15px;margin:12px 0}
+.rules{margin-top:14px}.rules p,details p{margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.legend{display:flex;gap:18px;font-size:13px;flex-wrap:wrap}
+#layout{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:25px}
+#farm{display:grid;gap:4px;align-content:center}
+#farm button,#farm span{aspect-ratio:1;display:grid;align-content:center;border-radius:10px;font-size:12px;text-align:center;padding:2px}
+#farm span{background:#f0f0e9}#farm b{font-size:16px}
+#farm .source{background:#174d3e;color:white}#farm .near{background:#b4e8ce}#farm .far{background:#ffe0a4}
+#layout input{width:100%;display:block}footer{margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:720px){#layout{grid-template-columns:1fr}section{padding:14px}.cards{grid-template-columns:1fr 1fr}.cards article{padding:10px}.cards b{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header><div><small>ERIGONE &nbsp; / &nbsp; Denge laboratuvarı</small><h1>Kırılma Ölçer</h1></div>
+<div class="controls"><button id="reset">Örnekleri aç</button>
+<label class="upload">CSV yükle<input id="upload" type="file" accept=".csv" multiple hidden></label></div></header>
+<nav><button class="active" id="powerTab">Güç eğrisi</button><button id="pilotTab">10 rezonans</button><button id="pathTab">Kademeli açılım</button><button id="oddsTab">Rezonans olasılığı</button><button id="farmTab">Yerleşim deneyi</button></nav>
+<p id="problem" role="alert" hidden></p>
+<div id="powerPanel">
+<section>
+<div class="controls">
+<label>Taban<select id="base"></select></label><label>Deneme<select id="test"></select></label>
+<label>Bot<select id="bot"></select></label>
+<label>Süre<select id="limit"><option value="50">Tam run · R50</option><option value="20">İlk 20 round</option></select></label>
+</div>
+<p id="status" class="muted"></p>
+<small>Geçişler tüm eşleşmelerden, dönem puanları her iki kolda da o döneme ulaşanlardan hesaplanır. Örnekler tam oyun bot kayıtlarıdır.</small>
+<details class="rules"><summary>Deney ayarları ve veri seçimi</summary>
+<p>Unity'nin ana BalanceRuns CSV dosyalarını birlikte seç. Aynı etiketli farklı tohum grupları birleşir. İki profil aynı etiketi kullanıyorsa aşağıdaki seçeneği işaretleyip yeniden yükle.</p>
+<label><input type="checkbox" id="split"> Dosya adına göre ayır</label>
+<div class="controls">
+<label>Kırılma eşiği (× kota)<input type="number" id="threshold" min="1" step=".5" value="8"></label>
+<label>Hedef (%)<input id="goal" type="number" min="0" max="100" value="10"></label>
+<label>Pencere<select id="window"><option value="strict">Tamamı R30–40 içinde</option><option value="end">Dönem sonu R30–40</option></select></label>
+</div>
+<p>Dört kollu deneyde tabana hiçbir etkinin açık olmadığı kaydı, denemeye ikisinin birlikte açık olduğu kaydı seç. A ve B için tek etki açık kayıtları kullan.</p>
+<div class="controls"><label>Yalnız A<select id="soloA"></select></label><label>Yalnız B<select id="soloB"></select></label></div>
+<p>Bedel deneyi için tabana alternatif ödülü, denemeye bedelli ödülü ve aşağıya aynı ödülün bedelsiz halini seç. A ve B kapalı kalsın.</p>
+<label>Aynı ödül, bedel kapalı <select id="free"></select></label>
+<p class="muted" id="files"></p>
+</details>
+</section>
+<div id="results">
+<div class="cards" id="cards"></div>
+<aside id="distance"></aside>
+<section><div class="row"><h2>Kotaya göre güç</h2><div class="legend"><span style="color:#66768a">━ Taban</span><span class="up">━ Deneme</span><span class="muted">Deneme P10–P90</span></div></div>
+<div class="scroll" id="plot"></div><p class="muted">İki kolda da döneme ulaşanların medyanı. Dikey eksende her basamak iki kat güçtür. 1×, kotanın tam karşılığıdır.</p>
+<aside id="finding"></aside>
+<div class="row"><h2>Dönemden döneme sıçramalar</h2>
+<div class="legend"><span class="up">■ Üretim</span><span style="color:#a45915">■ Kota baskısı</span></div></div>
+<div class="scroll" id="bars"></div>
+<div class="scroll" id="jumps"></div>
+<p class="muted">Deneme kolunda her run’ın önceki döneme oranının medyanı. Güç, üretilen puan/sn. Baskı, istenen puan/sn. Net 1× altındaysa kota daha hızlı büyüdü. “Eşitleme”, önceki kota payını korumak için gözlenen üretime gereken çarpandır. Denge önerisi yapmadan farkı ölçer.</p></section>
+<section><h2>Değişikliğin etkisi</h2><div class="scroll" id="effects"></div>
+<p class="muted">ΔM, aynı koşullarda deneme ve taban kota oranlarının log₂ farkının medyanı. Sıfır puanlı ölçümler log hesabı dışında. Geçişler tüm başlangıçları içerir. Yeni geçen ve yeni kalan sayıları tabana göredir.</p>
+<p id="interaction" class="muted"></p></section>
+<section><h2>Güç farkı nereden geliyor?</h2><div class="scroll" id="parts"></div>
+<p class="muted">Her dönemde deneme ÷ taban katsayılarının geometrik ortalaması. Kota etkisi = hasat/sn × puan/hasat ÷ gereken puan/sn. Her iki kolda da pozitif hasat ve puan gerekir. Bu tablonun ortalaması üstteki medyandan farklı olabilir.</p></section>
+<section><h2>Kota mı, Sınama mı sınırlıyor?</h2><div class="scroll" id="margin"></div>
+<p class="muted">Deneme kolunda döneme ulaşan her başlangıç için iki oranın küçüğünü alıyoruz. Ortanca değer, iki hedefi birlikte kaç katına çıkarınca kayıtlı sonuçların yaklaşık yarısının geçebildiğini gösterir. Önceki kararlar sabit. Bu değer bir zorluk önerisi değildir.</p></section>
+<section><h2>Ödül çeşitliliği</h2><div class="scroll" id="diversity"></div>
+<p class="muted">İki kolda da dönemi oynayan botlarda etkin boss ödülü kombinasyonu sayısı (e üzeri Shannon entropisi). Aynı ödüller farklı sırada alınsa da yığınlar eşitse tek kombinasyondur. Karo ve saksı seçimi bu ölçüye dahil değildir.</p></section>
+<section><h2>Botlara göre sonuç</h2><div class="scroll" id="profiles"></div>
+<p class="muted">Akışlar ve botlar aynı tohumları paylaşabilir. Bu sonuçlar bot örneklemine aittir.</p></section>
+<section id="sweep"><h2>Deneme kollarını tara</h2><p>Tek katsayının farklı değerlerini ayrı etiketlerle ölç. Aynı başlangıçlarda hedefe en yakın ölçülmüş kolu bul.</p>
+<div class="controls"><label>En düşük R20 geçişi (%)<input type="number" id="floor" min="0" max="100" value="0"></label><button id="rank">Tam run kollarını karşılaştır</button></div>
+<div id="ranking" class="scroll"></div></section>
+</div></div>
+<div id="pilotPanel" hidden>
+<section><h2>Tek bir saksının tarlaya katkısı</h2>
+<p>Unity · R30 · Rezonans arayan · Tohum 110</p>
+<aside id="controlNote"></aside>
+<div class="scroll" id="probe"></div>
+<p class="muted">Etkin tur, ilk 50 turun kaçında tarifin tur başında en az bir saksıda kurulu olduğunu gösterir. Üç R30 denemesinde tarifler farklı saksılara kondu. Her eşte karolar ve diğer tarifler sabit. Yüzdeler, tarifi açınca gerçekleşen göreli değişimdir. XP ve altının sonraki yatırımları dahil değildir.</p>
+<p class="muted">¹ Her doğan bitki bir kez hasat edilirse beklenen puan. Nadir Fidanlık ayrıca üretim aralığını kısaltır. Elektrik Bilgisi yalnızca elektrik öldürürse işler. Hedefteki XP bonusuyla en yükseği geçerlidir.</p></section>
+<section><div class="row"><h2>Tarif için yer çıkıyor mu?</h2><label>Dağılım tohumu <input id="pilotSeed" type="number" value="110" min="0" max="4294967295"></label></div>
+<p id="sampleNote"></p><div class="scroll" id="access"></div>
+<p class="muted">Her hücre ilgili turda en az bir uygun düz üçlü bulunan tarlaların yüzdesidir. Kaydedilmiş alan açılışları ve yeni karo adetleri sabit kalır. Her yeni karo açık ailelerin ağırlıklarıyla çekilir. İlk davranış garantisi, oyuncu seçimi, yer açma maliyeti, nadirlik ve hasat bu hesapta yer almaz. Bu tablodaki oranlar gerçek kurulum veya kazanma oranı değildir. Bu sekme yüklenen CSV’lerden bağımsızdır.</p></section>
+</div>
+<div id="pathPanel" hidden>
+<section>
+<div class="row"><h2>3×3’ten 11×11’e</h2><label>Taban kaydı <select id="timeline"></select></label></div>
+<div class="controls rules">
+<label>Seçim modeli<select id="policyChoice"><option value="recorded">Kayıtlı Su adetleri</option><option value="random">Rastgele kart</option><option value="focus">Aileyi görünce al</option></select></label>
+<label>Çift aranacak aile<select id="pairFamily"></select></label></div>
+<p class="muted rules">Botun alan açılışı ve tur başına yeni karo adedi korunur. Konumlar 4.000 kez yeniden dağıtılır. Eski karolar yerinde kalır. İki alternatif model üç normal aday ve açık aile ağırlıklarını kullanır. Özel ilk teklif hariçtir. Bu modellerde adetler ortalamadır.</p>
+<div class="scroll" id="progression"></div>
+<p class="muted">Yatay veya dikey bitişik çiftler sayılır. Yalnız Su, Enerji, Hasar, Kristal ve İkiz tek aileli çift rezonansı kurar. Saksı, satın alma, yükseltme ve puan tepkileri yeniden oynatılmaz. Bu sekme paketlenmiş R50 taban grubunu kullanır.</p>
+</section>
+<section><h2>Teklif, tetiklenme ve etki</h2>
+<div class="controls rules">
+<label>Dönem<select id="stage"></select></label>
+<label>Karo<select id="family"></select></label>
+<label>Karo seviyesi<select id="tileLevel"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>Davranış çarpanı<select id="procBoost"><option value="1">×1</option><option value="1.35">×1,35</option><option value="1.8225">×1,35²</option><option value="2.460375">×1,35³</option></select></label></div>
+<p id="rollTitle" class="muted rules"></p><aside id="rollResult"></aside><div class="scroll" id="rollTable"></div>
+<p class="muted">Açılma ve Kart Sezgisi, mağaza alımlarından çıkarılır. Teklif, o havuzla yapılacak üç bağımsız normal çekiliş içindir. İlk özel davranış teklifi ve atlamalar hariçtir. Etki tek karo içindir. Seviye ve davranış çarpanı deneme değerleridir. Birçok karo aynı saksıdayken son değeri Unity hesaplar. Kristal, nadirlik ağırlığına eklenir.</p>
+</section></div>
+<div id="oddsPanel" hidden>
+<section><h2>Rastgele karolar ve saksı fırsatları</h2>
+<p>Seçilmiş karo sayılarını gir. Diğer hücreler tarif dışı veya boş kabul edilir.</p>
+<div class="controls rules">
+<label>Açık alan<select id="side"><option>11</option><option>9</option><option>7</option><option>5</option><option>3</option></select></label>
+<label>Tarif<select id="recipe"></select></label><label>Gereksinim<select id="tier"></select></label>
+<label><span id="aLabel"></span><input type="number" id="countA" min="0" value="2"></label>
+<label id="secondary"><span id="bLabel"></span><input type="number" id="countB" min="0" value="1"></label>
+<label>Örnekleme tohumu<input type="number" id="sampleSeed" value="119"></label>
+</div></section>
+<div id="oddsOutput"><section><h2>Tarla baştan bu boyutta açık olsaydı</h2>
+<div class="scroll" id="oddsTable"></div>
+<p class="muted">Sabit bir saksı ve beklenen konum sayısı için yerine koymadan seçim hesabı kullanılır. ≈ işaretli oranlar aynı tarlada çakışan yerleri birlikte sayan 4.000 dağılımın tahminidir. Döndürme serbest. Kademeli açılım, kart teklifleri, ücret ve dolu saksılar bu senaryoya dahil değildir.</p></section>
+<section id="realFields"><h2>Kayıtlı tarlalarda karşılığı</h2><p id="active"></p><div id="realRows" class="scroll"></div>
+<p class="muted">Seçili tarifi kayıtlı açık hücrelerde arar. Karo adetleri ve alan her kaydın kendisinden gelir. Boş alan sayımı mevcut saksıları korur. Alım bütçesi ve saksı kilitleri kontrol edilmez.</p></section></div></div>
+<div id="farmPanel" hidden>
+<section><div class="controls"><label>Karar anı<select id="snapshot"></select></label>
+<label>Etki alanı<select id="mode"><option value="B">B · Bitişik saksılar</option><option value="C">C · B ve ikinci halka</option></select></label></div>
+<p id="fieldNote" class="muted"></p></section>
+<section id="layout"><div id="farm"></div>
+<div><h2>Bir kaynak saksı seç</h2>
+<p class="muted">Koyu yeşil kaynak, açık yeşil kenar komşuları, sarı iki adım uzaktaki saksılar. Aynı saksının tüm hücreleri aynı numarayı taşır.</p>
+<div class="rules"><label>Komşu puan bonusu <b id="bValue"></b><input id="boostB" type="range" min="0" max="300" value="50" step="5"></label>
+<label id="cControl">İkinci halka bonusu <b id="cValue"></b><input id="boostC" type="range" min="0" max="300" value="25" step="5"></label></div>
+<aside id="estimate"></aside>
+<p id="reach"></p>
+<label>Bu round için hedef puan artışı (%)<input id="desired" type="number" min="0" max="1000" value="20"></label>
+<p id="solve" class="muted"></p>
+<p class="muted rules">Sabit hasatlarla varsayımsal puan hesabı. Her hedef saksı bir kez sayılır. Kart, boss ve üretim davranışı değişmez. Gerçek run etkisi için Unity’de karşılaştırmalı ölçüm gerekir.</p>
+</div></section>
+<section><h2>Yerleşimi okumak ne kazandırıyor?</h2>
+<p class="muted">Her tarlada bir kaynak seçiliyor. Planlı seçim, ulaşabildiği saksı sayısını B ve C bonuslarıyla ağırlıklandırır. Eşit seçeneklerin ortalaması alınır. Rastgele seçim her saksıya eşit şans verir. Kaynak seçilirken puanlar kullanılmaz.</p>
+<div class="cards" id="fieldStats"></div>
+<p class="muted">Her kayıt için aynı hasatlar üzerinden karşılaştırma yapılır. Bu denemede her saksı kaynak olabilir. Gerçek tarife erişim, yeni hasatlar ve sonraki round’lar hesaba katılmaz.</p></section></div>
+<footer>Yerel ölçüm · Dosyalar bu cihazda işlenir.</footer>
+</main>
+<script id="example" type="application/json">null</script>
+<script src="elek.js"></script>
+<script src="olasilik.js"></script>
+<script src="gelisim.js"></script>
+<script src="rezonans.js"></script>
+<script src="ekran.js"></script>
+</body></html>

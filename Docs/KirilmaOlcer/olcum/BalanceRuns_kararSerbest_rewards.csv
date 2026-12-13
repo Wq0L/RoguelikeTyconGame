@@ -1,0 +1,447 @@
+run,policy,farmer,scythe,seed,label,round,offered,chosen
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,16,altin_hedef tasan_hasar kritik_ark,kritik_ark
+1,Hasar-alan,bahcivan,standart,101,anten serbest #0,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+2,Hasar-alan,bahcivan,standart,101,anten serbest #1,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+3,Hasar-alan,bahcivan,standart,101,anten serbest #2,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+4,Hasar-alan,bahcivan,standart,101,anten serbest #3,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,6,hilal_darbesi bilgi_filizi elektrik_anteni,hilal_darbesi
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+5,Hasar-alan,bahcivan,standart,101,anten serbest #4,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+6,Hasar-alan,bahcivan,standart,104,anten serbest #0,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+7,Hasar-alan,bahcivan,standart,104,anten serbest #1,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+8,Hasar-alan,bahcivan,standart,104,anten serbest #2,20,agir_darbe iletken_hat altin_hedef,agir_darbe
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+9,Hasar-alan,bahcivan,standart,104,anten serbest #3,20,agir_darbe iletken_hat altin_hedef,agir_darbe
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+10,Hasar-alan,bahcivan,standart,104,anten serbest #4,20,agir_darbe iletken_hat altin_hedef,agir_darbe
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,16,agir_darbe kivilcim acgozlu_hasat,kivilcim
+11,Davranış yönü,bahcivan,standart,104,anten serbest #0,20,kritik_goz kritik_ark iletken_hat,kritik_goz
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+12,Davranış yönü,bahcivan,standart,104,anten serbest #1,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+13,Davranış yönü,bahcivan,standart,104,anten serbest #2,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+14,Davranış yönü,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+15,Davranış yönü,bahcivan,standart,104,anten serbest #4,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+16,Patlama yolu,bahcivan,standart,104,anten serbest #0,20,kritik_goz kritik_ark iletken_hat,kritik_goz
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,13,kritik_ark kritik_goz hizli_bilek,hizli_bilek
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+17,Patlama yolu,bahcivan,standart,104,anten serbest #1,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,13,kritik_ark kritik_goz hizli_bilek,hizli_bilek
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+18,Patlama yolu,bahcivan,standart,104,anten serbest #2,20,kritik_goz kritik_ark iletken_hat,kritik_goz
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+19,Patlama yolu,bahcivan,standart,104,anten serbest #3,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,13,kritik_ark agir_darbe hizli_bilek,hizli_bilek
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,16,kritik_goz kivilcim acgozlu_hasat,kivilcim
+20,Patlama yolu,bahcivan,standart,104,anten serbest #4,20,kritik_goz kritik_ark yikim_gucu,yikim_gucu
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+21,Elektrik yolu,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+22,Elektrik yolu,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+23,Elektrik yolu,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+24,Elektrik yolu,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,bereketli_toprak
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+25,Elektrik yolu,bahcivan,standart,104,anten serbest #4,13,kritik_ark kritik_goz hizli_bilek,hizli_bilek
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+26,Rezonans arayan,bahcivan,standart,101,anten serbest #0,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,16,altin_hedef tasan_hasar kritik_ark,kritik_ark
+27,Rezonans arayan,bahcivan,standart,101,anten serbest #1,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+28,Rezonans arayan,bahcivan,standart,101,anten serbest #2,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+29,Rezonans arayan,bahcivan,standart,101,anten serbest #3,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,16,yikim_gucu tasan_hasar kritik_ark,kritik_ark
+30,Rezonans arayan,bahcivan,standart,101,anten serbest #4,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+31,Rezonans arayan,bahcivan,standart,104,anten serbest #0,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+32,Rezonans arayan,bahcivan,standart,104,anten serbest #1,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+33,Rezonans arayan,bahcivan,standart,104,anten serbest #2,20,agir_darbe iletken_hat altin_hedef,agir_darbe
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+34,Rezonans arayan,bahcivan,standart,104,anten serbest #3,20,agir_darbe iletken_hat altin_hedef,agir_darbe
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+35,Rezonans arayan,bahcivan,standart,104,anten serbest #4,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+36,Rezonans arayan,bahcivan,standart,118,anten serbest #0,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+37,Rezonans arayan,bahcivan,standart,118,anten serbest #1,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+38,Rezonans arayan,bahcivan,standart,118,anten serbest #2,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+39,Rezonans arayan,bahcivan,standart,118,anten serbest #3,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+40,Rezonans arayan,bahcivan,standart,118,anten serbest #4,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+41,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #0,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,16,altin_hedef tasan_hasar kritik_ark,kritik_ark
+42,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #1,20,nadir_tohum agir_darbe acgozlu_hasat,acgozlu_hasat
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+43,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #2,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+44,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #3,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,3,hizli_bilek bilgi_filizi nadir_tohum,hizli_bilek
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,6,hilal_darbesi nadir_tohum elektrik_anteni,hilal_darbesi
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,10,hizli_bilek bilgi_filizi elektrik_anteni,elektrik_anteni
+45,Rezonansı yok sayan,bahcivan,standart,101,anten serbest #4,13,buyuyen_ay altin_hedef yikim_gucu,buyuyen_ay
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+46,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #0,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+47,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #1,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+48,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #2,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+49,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #3,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,3,keskin_bicak bilgi_filizi nadir_tohum,keskin_bicak
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,6,bereketli_toprak keskin_bicak hilal_darbesi,keskin_bicak
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,10,hizli_bilek hilal_darbesi elektrik_anteni,elektrik_anteni
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,13,kritik_ark agir_darbe hizli_bilek,kritik_ark
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,16,agir_darbe kivilcim acgozlu_hasat,acgozlu_hasat
+50,Rezonansı yok sayan,bahcivan,standart,104,anten serbest #4,20,agir_darbe yikim_gucu altin_hedef,agir_darbe
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+51,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #0,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+52,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #1,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+53,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #2,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+54,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #3,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+55,Rezonansı yok sayan,bahcivan,standart,118,anten serbest #4,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+56,Hasar-alan,bahcivan,standart,118,anten serbest #0,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+57,Hasar-alan,bahcivan,standart,118,anten serbest #1,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+58,Hasar-alan,bahcivan,standart,118,anten serbest #2,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,16,hasat_yankisi tasan_hasar kritik_goz,tasan_hasar
+59,Hasar-alan,bahcivan,standart,118,anten serbest #3,20,kritik_goz kritik_ark buyuyen_ay,buyuyen_ay
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,3,bilgi_filizi elektrik_anteni hizli_bilek,hizli_bilek
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,6,nadir_tohum hilal_darbesi elektrik_anteni,hilal_darbesi
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,10,elektrik_anteni keskin_bicak hizli_bilek,elektrik_anteni
+60,Hasar-alan,bahcivan,standart,118,anten serbest #4,13,tasan_hasar acgozlu_hasat bereketli_toprak,acgozlu_hasat
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+61,Davranış yönü,bahcivan,standart,116,anten serbest #0,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,16,acgozlu_hasat tasan_hasar hilal_darbesi,hilal_darbesi
+62,Davranış yönü,bahcivan,standart,116,anten serbest #1,20,kritik_ark buyuyen_ay altin_hedef,altin_hedef
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+63,Davranış yönü,bahcivan,standart,116,anten serbest #2,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,16,acgozlu_hasat tasan_hasar hilal_darbesi,hilal_darbesi
+64,Davranış yönü,bahcivan,standart,116,anten serbest #3,20,kritik_ark buyuyen_ay altin_hedef,altin_hedef
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+65,Davranış yönü,bahcivan,standart,116,anten serbest #4,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+66,Davranış yönü,bahcivan,standart,117,anten serbest #0,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,16,iletken_hat agir_darbe tasan_hasar,agir_darbe
+67,Davranış yönü,bahcivan,standart,117,anten serbest #1,20,kivilcim iletken_hat altin_hedef,kivilcim
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+68,Davranış yönü,bahcivan,standart,117,anten serbest #2,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+69,Davranış yönü,bahcivan,standart,117,anten serbest #3,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+70,Davranış yönü,bahcivan,standart,117,anten serbest #4,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,16,acgozlu_hasat tasan_hasar hilal_darbesi,hilal_darbesi
+71,Patlama yolu,bahcivan,standart,116,anten serbest #0,20,kritik_ark buyuyen_ay altin_hedef,altin_hedef
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+72,Patlama yolu,bahcivan,standart,116,anten serbest #1,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+73,Patlama yolu,bahcivan,standart,116,anten serbest #2,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,16,acgozlu_hasat tasan_hasar bilgi_filizi,bilgi_filizi
+74,Patlama yolu,bahcivan,standart,116,anten serbest #3,20,kritik_ark iletken_hat altin_hedef,altin_hedef
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,3,nadir_tohum bereketli_toprak hilal_darbesi,bereketli_toprak
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,6,elektrik_anteni bereketli_toprak hilal_darbesi,bereketli_toprak
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,10,hizli_bilek elektrik_anteni keskin_bicak,elektrik_anteni
+75,Patlama yolu,bahcivan,standart,116,anten serbest #4,13,acgozlu_hasat hilal_darbesi altin_hedef,altin_hedef
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+76,Patlama yolu,bahcivan,standart,117,anten serbest #0,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+77,Patlama yolu,bahcivan,standart,117,anten serbest #1,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,13,keskin_bicak kritik_goz iletken_hat,keskin_bicak
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,16,iletken_hat agir_darbe tasan_hasar,agir_darbe
+78,Patlama yolu,bahcivan,standart,117,anten serbest #2,20,kivilcim iletken_hat altin_hedef,kivilcim
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+79,Patlama yolu,bahcivan,standart,117,anten serbest #3,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+80,Patlama yolu,bahcivan,standart,117,anten serbest #4,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,13,keskin_bicak kritik_goz iletken_hat,iletken_hat
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,16,yikim_gucu kivilcim tasan_hasar,yikim_gucu
+81,Elektrik yolu,bahcivan,standart,117,anten serbest #0,20,hilal_darbesi kritik_ark kritik_goz,kritik_goz
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+82,Elektrik yolu,bahcivan,standart,117,anten serbest #1,13,keskin_bicak kritik_goz iletken_hat,iletken_hat
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+83,Elektrik yolu,bahcivan,standart,117,anten serbest #2,13,keskin_bicak kritik_goz iletken_hat,iletken_hat
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni
+84,Elektrik yolu,bahcivan,standart,117,anten serbest #3,13,keskin_bicak kritik_goz iletken_hat,iletken_hat
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,3,hilal_darbesi nadir_tohum bereketli_toprak,bereketli_toprak
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,6,hilal_darbesi bilgi_filizi nadir_tohum,nadir_tohum
+85,Elektrik yolu,bahcivan,standart,117,anten serbest #4,10,bereketli_toprak hizli_bilek elektrik_anteni,elektrik_anteni

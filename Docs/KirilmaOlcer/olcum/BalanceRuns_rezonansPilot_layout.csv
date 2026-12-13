@@ -1,0 +1,31 @@
+repeat,id,position,size,tiles,coactive
+0,focus,1001,3,Damage Damage,
+0,fame,1005,6,Energy Energy,
+0,bounty,1007,3,Duplicate Duplicate,
+0,wisdom,2001,6,Water Water,
+0,crystal-garden,2003,4,Crystal Crystal,
+0,empowered-harvest,2007,6,Damage Electric,
+0,precious-harvest,4003,6,Energy Energy Crystal,fame
+0,fertile-soil,4006,6,Duplicate Duplicate Fertile,bounty
+0,electric-wisdom,4009,3,Water Water Electric,wisdom
+0,rare-nursery,5001,6,Crystal Crystal Fertile,crystal-garden
+1,focus,2001,6,Damage Damage,
+1,fame,2003,4,Energy Energy,
+1,bounty,2007,6,Duplicate Duplicate,
+1,wisdom,4003,6,Water Water,
+1,crystal-garden,4006,6,Crystal Crystal,
+1,empowered-harvest,4009,3,Damage Electric,
+1,precious-harvest,5001,6,Energy Energy Crystal,fame
+1,fertile-soil,6003,6,Duplicate Duplicate Fertile,bounty
+1,electric-wisdom,6006,4,Water Water Electric,wisdom
+1,rare-nursery,6008,3,Crystal Crystal Fertile,crystal-garden
+2,focus,4003,6,Damage Damage,
+2,fame,4006,6,Energy Energy,
+2,bounty,4009,3,Duplicate Duplicate,
+2,wisdom,5001,6,Water Water,
+2,crystal-garden,6003,6,Crystal Crystal,
+2,empowered-harvest,6006,4,Damage Electric,
+2,precious-harvest,6008,3,Energy Energy Crystal,fame
+2,fertile-soil,7009,3,Duplicate Duplicate Fertile,bounty
+2,electric-wisdom,8002,6,Water Water Electric,wisdom
+2,rare-nursery,8005,6,Crystal Crystal Fertile,crystal-garden

@@ -24,7 +24,7 @@ using Object = UnityEngine.Object;
 // run'ın belirli bir round başındaki durumu (tarla, tile'lar, saksılar, statlar, ödüller) yeni sahnede aynen kurulur ve o round
 // aynı seed ile iki kez oynanır: A = olduğu gibi, B = ilgili kırılma ödülü eklenmiş. Fark yalnız ödüldür.
 [InitializeOnLoad]
-public static class BalanceRunMeasurement
+public static partial class BalanceRunMeasurement
 {
     const string Key = "BalanceRunMeasurement.Set";
     const string SelectionPath = "Assets/Resources/RunProfileSelection.asset";
@@ -312,7 +312,47 @@ public static class BalanceRunMeasurement
         public int StartGold = -1;     // ≥0: başlangıç altını adayı
         public int Bounty = -1;        // ≥0: bereket anı round'u adayı (0: kapalı)
         public string[] Off;           // Kırılma Ölçer: kapatılan kol aileleri (KnockOut). Yalnız politika; asset'ler değişmez
+        // Bütçe deneyi (11 Aralık): sıradaki round R8–R16 iken 1×3 ve 2×2 alımında botun kendi saksı bütçesi (PlanterShare) aranmaz;
+        // kasa yetiyorsa alınır. Fiyat, kaynak, kota, yer kuralı ve diğer saksılar değişmez.
+        public bool RelaxBigPlanterBudget;
+        // Fiyat deneyi (11 Aralık, GPT'nin kurgusu): run'daki İLK 1×3 bu oranda ucuz (0,15 → 70 yerine 60 altın; yukarı yuvarlanır).
+        // Yalnız botun satın alma yolunda uygulanır (asset ve oyunun fiyatı değişmez); sonraki 1×3'ler normal fiyat.
+        public float FirstThreeCellDiscount;
+        // Karar anı çatalı (12 Aralık, GPT'nin kurgusu). Aynı tohumlu run'lar ForceRound'un Sınama ödül ekranına kadar birebir aynıdır.
+        //   ExpectOffer: o ekrandaki teklif tam olarak bu olmalı (kayıtlı run'ın tekrarı mı; değilse run "karar anı tutmadı" ile durur).
+        //   ForceId: o ekranda bu ödül alınır (null: botun kendi seçimi).
+        //   Reseed ≥ 0: seçimden hemen sonra rastgele akış bu numarayla yeniden başlar; iki kolda aynı numara = aynı başlangıç şansı.
+        //   AntennaAware: anten konumu şeritteki saksıların boyuna göre seçilir (Σ saksı hücresi) ve sonraki saksı yerleşiminde antenin
+        //   vurduğu hücreler öne alınır. Anten yoksa etkisiz. Varsayılan bot (diğer setler) değişmez.
+        //   FieldLog: ForceRound'un ödül ekranında tarla kaydı (_field.csv, _slots.csv); o round ve sonrasında hücre başına hasat (_cells.csv).
+        public int ForceRound; public string ForceId, ExpectOffer; public int Reseed = -1; public bool AntennaAware, FieldLog;
+        //   NoLanePriority (12 Aralık, GPT'nin ikinci kurgusu): AntennaAware'in yalnız konum yarısı kalır (anten aynı yere konur), sonraki
+        //   saksılar normal yerleşir (antenin hücrelerine öncelik yok). "Anten + normal yerleşim" kolu.
+        public bool NoLanePriority;
     }
+    // Karar anı çatalı (12 Aralık): taban setlerinde R10 Sınama teklifinde Elektrik Anteni ile Hızlı Bilek'in yan yana geldiği run'lar
+    // (yön politikası, tohum, kayıtlı teklif). İlk 11'i kirilmaTaban (tohum 100–119), son 6'sı kirilmaTaban2 (110–119); "gezen" hariç.
+    static readonly (string policy, int seed, string offer)[] KararAnlari =
+    {
+        ("Hasar-alan", 101, "hizli_bilek bilgi_filizi elektrik_anteni"),
+        ("Hasar-alan", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Davranış yönü", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Patlama yolu", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Elektrik yolu", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Rezonans arayan", 101, "hizli_bilek bilgi_filizi elektrik_anteni"),
+        ("Rezonans arayan", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Rezonans arayan", 118, "elektrik_anteni keskin_bicak hizli_bilek"),
+        ("Rezonansı yok sayan", 101, "hizli_bilek bilgi_filizi elektrik_anteni"),
+        ("Rezonansı yok sayan", 104, "hizli_bilek hilal_darbesi elektrik_anteni"),
+        ("Rezonansı yok sayan", 118, "elektrik_anteni keskin_bicak hizli_bilek"),
+        ("Hasar-alan", 118, "elektrik_anteni keskin_bicak hizli_bilek"),
+        ("Davranış yönü", 116, "hizli_bilek elektrik_anteni keskin_bicak"),
+        ("Davranış yönü", 117, "bereketli_toprak hizli_bilek elektrik_anteni"),
+        ("Patlama yolu", 116, "hizli_bilek elektrik_anteni keskin_bicak"),
+        ("Patlama yolu", 117, "bereketli_toprak hizli_bilek elektrik_anteni"),
+        ("Elektrik yolu", 117, "bereketli_toprak hizli_bilek elektrik_anteni"),
+    };
+    public const int KararReseeds = 5;
     // Bölüm 3.7.8 zincir laboratuvarının B kolları (izinli aralığın uçları ve ayrı ayrı şans / hasar).
     static readonly (string, float[], float[])[] ChainArms =
     {
@@ -361,7 +401,10 @@ public static class BalanceRunMeasurement
                  double wallLimit = 0, string xp = null, float tail = -1f, int additive = -1,
                  string aim = null, bool noTargets = false, float[] hp = null, long[] quota = null, long[] bossTargets = null,
                  float[] chainChance = null, float[] chainDamage = null, (string, float[], float[])[] labChain = null,
-                 string variant = null, (float, float)[] support = null, float[] durations = null, int startGold = -1, int bounty = -1, string[] off = null)
+                 string variant = null, (float, float)[] support = null, float[] durations = null, int startGold = -1, int bounty = -1, string[] off = null,
+                 bool relaxBudget = false, float firstThreeCellDiscount = 0f,
+                 int forceRound = 0, string forceId = null, string expectOffer = null, int reseed = -1, bool antennaAware = false, bool fieldLog = false,
+                 bool noLanePriority = false)
         {
             for (int s = 0; s < seeds; s++)
                 list.Add(new RunConfig { Profile = profile, Farmer = farmer, Scythe = scythe, PolicyName = policy, Seed = firstSeed + s, MaxRound = maxRound, Label = label, FirstBuys = first, NoPurchases = none,
@@ -370,7 +413,10 @@ public static class BalanceRunMeasurement
                                          WallLimitSec = wallLimit, XpArm = xp, TailGrowth = tail, AdditiveXp = additive,
                                          Aim = aim, NoTargets = noTargets, Hp = hp, Quota = quota, Boss = bossTargets,
                                          ChainChance = chainChance, ChainDamage = chainDamage, LabChain = labChain,
-                                         Variant = variant, Support = support, Durations = durations, StartGold = startGold, Bounty = bounty, Off = off });
+                                         Variant = variant, Support = support, Durations = durations, StartGold = startGold, Bounty = bounty, Off = off,
+                                         RelaxBigPlanterBudget = relaxBudget, FirstThreeCellDiscount = firstThreeCellDiscount,
+                                         ForceRound = forceRound, ForceId = forceId, ExpectOffer = expectOffer, Reseed = reseed, AntennaAware = antennaAware, FieldLog = fieldLog,
+                                         NoLanePriority = noLanePriority });
         }
         const string A8 = "Run50_AlphaDengeV1";
         switch (set)
@@ -562,6 +608,27 @@ public static class BalanceRunMeasurement
             //   "taban · gezen" : aynı nüfus, gezen imleç (5 hücre/sn, en yakın canlı bitki: insana daha yakın) × 5 tohum
             //   "taban"         : Rezonans arayan / yok sayan × 20 tohum (100–119)
             //   "seçim"         : diğer yedi çiftçi (Standart tırpanla) ve diğer üç tırpan (Bahçıvan'la), Hasar-alan + Davranış yönü, tohum 100
+            case string batch when batch.StartsWith("rezonansSeri_", StringComparison.Ordinal):
+                foreach (var slot in SeriesSlots(int.Parse(batch.Substring("rezonansSeri_".Length), CultureInfo.InvariantCulture)))
+                    Add(slot.policy, "bahcivan", "standart", 1, 50, G1, slot.label, xp: "vadesinde",
+                        firstSeed: slot.seed, aim: slot.aim, wallLimit: 1800);
+                break;
+            case CursorSet:
+            case EightSet:
+                foreach (var seed in set == CursorSet ? new[] { 10168 } : new[] { 10291, 10168, 10736, 10652, 10717, 10608, 10021, 10264 })
+                foreach (var arm in new[] { "both", "reward", "recipe", "neither" })
+                    Add(seed == 10736 ? "Hasar-alan" : EchoCase(seed) ? "Patlama yolu" : "Rezonans arayan",
+                        "bahcivan", "standart", 1, 40, G1, arm, xp: "vadesinde", firstSeed: seed,
+                        aim: seed == 10168 ? "gezen" : null, wallLimit: 1800);
+                break;
+            case "kristalReaktor":
+                Add("Rezonans arayan", "bahcivan", "standart", 1, 30, G1, "taban", xp: "vadesinde",
+                    firstSeed: 110, wallLimit: 1800, lab: new[] { 30 });
+                break;
+            case "rezonansPilot":
+                Add("Rezonans arayan", "bahcivan", "standart", 1, 50, G1, "taban", xp: "vadesinde",
+                    firstSeed: 110, wallLimit: 1800, lab: new[] { 30 });
+                break;
             case "kirilmaTaban":
                 foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
                 {
@@ -601,6 +668,53 @@ public static class BalanceRunMeasurement
                 foreach (var (family, ids) in new[] { ("hilal", new[] { "hilal_darbesi", "buyuyen_ay", "dolunay" }), ("anten", new[] { "elektrik_anteni", "iletken_hat", "kapali_devre" }) })
                     foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
                         Add(pol, "bahcivan", "standart", 5, 50, G1, "aile: " + family, xp: "vadesinde", wallLimit: 1800, rewards: ids);
+                break;
+            // Bütçe deneyi (11 Aralık, GPT'nin kurgusu): taban nüfusunun aynı 40 run'ı; tek fark R8–R16'da 1×3 ve 2×2 alımında botun saksı
+            // bütçesinin gevşemesi (RelaxBigPlanterBudget). R50'ye kadar. Karşılaştırma: kirilmaTaban (sonuç) ve kirilmaErken (alışveriş kaydı).
+            // Fiyat deneyi (11 Aralık, GPT'nin kurgusu): standart bot bütçesi, aynı 40 run, R50'ye kadar; tek fark run'daki ilk 1×3'ün
+            // %15 ucuz olması. Karşılaştırma: kirilmaTaban (sonuç, ağaç alımları) ve kirilmaErken (alışveriş kaydı).
+            case "kirilmaFiyat":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                    Add(pol, "bahcivan", "standart", 10, 50, G1, "ilk 1x3 -%15", xp: "vadesinde", wallLimit: 1800, firstThreeCellDiscount: .15f);
+                break;
+            // Tekrar (11 Aralık): fiyat deneyinin yeni tohumlarla tekrarı (110–119). İki ayrı set, aynı tohumlar: indirimsiz taban
+            // (etiket "taban") ve ilk 1×3 −%15. Çözümleme: analyze.py deney <kirilmaFiyat2.csv> <kirilmaTaban2.csv> <kirilmaTaban2_buys.csv>.
+            case "kirilmaTaban2":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                    Add(pol, "bahcivan", "standart", 10, 50, G1, "taban", xp: "vadesinde", wallLimit: 1800, firstSeed: 110);
+                break;
+            case "kirilmaFiyat2":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                    Add(pol, "bahcivan", "standart", 10, 50, G1, "ilk 1x3 -%15", xp: "vadesinde", wallLimit: 1800, firstThreeCellDiscount: .15f, firstSeed: 110);
+                break;
+            // Karar anı (12 Aralık): 17 karar anının tarlası, sonuç görülmeden (R10 ödül ekranında kayıt, run orada biter). Tahmin bunun
+            // üstüne yazılır; sonra kararCatal koşturulur.
+            case "kararAn":
+                foreach (var (pol, seed, offer) in KararAnlari)
+                    Add(pol, "bahcivan", "standart", 1, 10, G1, "karar anı", xp: "vadesinde", wallLimit: 900, firstSeed: seed,
+                        forceRound: 10, expectOffer: offer, fieldLog: true);
+                break;
+            // Karar anı çatalı: aynı R10 anından iki yol (Hızlı Bilek ↔ Elektrik Anteni), her yol için 5 yeniden başlatılmış rastgele akış
+            // (iki kolda aynı numaralar). Anten kolu konumunu ve sonraki saksı yerleşimini antene göre yapar. R20'ye kadar (P4–P6).
+            case "kararCatal":
+                foreach (var (pol, seed, offer) in KararAnlari)
+                    foreach (var (arm, id) in new[] { ("bilek", "hizli_bilek"), ("anten", "elektrik_anteni") })
+                        for (int k = 0; k < KararReseeds; k++)
+                            Add(pol, "bahcivan", "standart", 1, 20, G1, $"{arm} #{k}", xp: "vadesinde", wallLimit: 900, firstSeed: seed,
+                                forceRound: 10, forceId: id, expectOffer: offer, reseed: k, antennaAware: true, fieldLog: true);
+                break;
+            // Karar anı çatalı, üçüncü kol (12 Aralık, GPT'nin ikinci kurgusu): aynı 17 an, aynı 5 akış numarası; anten aynı yere konur
+            // ama sonraki saksılar normal yerleşir. kararCatal'ın "bilek" (normal yerleşim; bilek kolu sonradan anten almadı) ve "anten"
+            // (şeride öncelik) kollarıyla birlikte okunur: analyze.py karar <kararCatal.csv> [<kararSerbest.csv>].
+            case "kararSerbest":
+                foreach (var (pol, seed, offer) in KararAnlari)
+                    for (int k = 0; k < KararReseeds; k++)
+                        Add(pol, "bahcivan", "standart", 1, 20, G1, $"anten serbest #{k}", xp: "vadesinde", wallLimit: 900, firstSeed: seed,
+                            forceRound: 10, forceId: "elektrik_anteni", expectOffer: offer, reseed: k, antennaAware: true, fieldLog: true, noLanePriority: true);
+                break;
+            case "kirilmaButce":
+                foreach (var pol in new[] { "Hasar-alan", "Davranış yönü", "Patlama yolu", "Elektrik yolu" })
+                    Add(pol, "bahcivan", "standart", 10, 50, G1, "bütçe gevşek", xp: "vadesinde", wallLimit: 1800, relaxBudget: true);
                 break;
             // Kol kapatma: her kol ailesi ayrı kapalı. HEDEFSİZ (run R50'ye kadar sürer, güç eğrisi bütün fazlarda ölçülür; M çözümleyicide
             // kirilmaTaban'ın gerçek kota tablosundan hesaplanır). Karşılaştırma kolu "kapalı: -" aynı tohumlarla, hedefsiz.
@@ -687,6 +801,13 @@ public static class BalanceRunMeasurement
     public static void RunKirilmaErken() => Begin("kirilmaErken");
     public static void RunKirilmaCatal() => Begin("kirilmaCatal");
     public static void RunKirilmaAile() => Begin("kirilmaAile");
+    public static void RunKirilmaButce() => Begin("kirilmaButce");
+    public static void RunKirilmaFiyat() => Begin("kirilmaFiyat");
+    public static void RunKirilmaTaban2() => Begin("kirilmaTaban2");
+    public static void RunKirilmaFiyat2() => Begin("kirilmaFiyat2");
+    public static void RunKararAn() => Begin("kararAn");
+    public static void RunKararCatal() => Begin("kararCatal");
+    public static void RunKararSerbest() => Begin("kararSerbest");
 
     static BalanceRunMeasurement() { EditorApplication.update += Tick; }
 
@@ -815,7 +936,7 @@ public static class BalanceRunMeasurement
         foreach (var (planter, origin, rotation) in s.Planters)
         {
             Bank.AddResource(planter.PriceType, planter.Price);
-            Place(planter, new Spot { Origin = Grid.GetGridObject(origin), Rotation = rotation });
+            Place(planter, new Spot { Origin = Grid.GetGridObject(origin), Rotation = rotation }, planter.Price);
         }
         // Ödüller saksılardan sonra: bedelli ödülün koşulu (yerleşmiş davranış saksısı) alınırken yeniden aranır.
         foreach (var (reward, stacks) in s.Rewards) for (int i = 0; i < stacks; i++) if (!Grant(reward)) throw new Exception("lab: reward not granted " + reward.id);
@@ -846,7 +967,7 @@ public static class BalanceRunMeasurement
             var g = Grid.GetGridObject(new GridPosition(x, z)); var ground = g?.GetGroundCellCached();
             if (ground == null || ground.IsLocked || g.HasPlanterObject()) continue;
             Bank.AddResource(small.PriceType, small.Price);
-            Place(small, new Spot { Origin = g, Rotation = 0 });
+            Place(small, new Spot { Origin = g, Rotation = 0 }, small.Price);
             added++;
         }
         if (extra.echo != BossRewardEcho.None)
@@ -871,8 +992,21 @@ public static class BalanceRunMeasurement
     static double AfterRun()
     {
         foreach (var s in snapshots)
-            for (int repeat = 0; repeat < LabRepeats; repeat++)
+            for (int repeat = 0; repeat < (setName == "kristalReaktor" ? 5 : LabRepeats); repeat++)
             {
+                if (setName == "kristalReaktor")
+                {
+                    for (int i = 0; i < ReactorArms.Length; i++)
+                        labJobs.Enqueue(new LabJob { Shot = s, Repeat = repeat, Variant = i });
+                    continue;
+                }
+                if (setName == "rezonansPilot")
+                {
+                    // -2 ve -1 aynı kurulumun iki kopyası. Her kalan kolda yalnız bir saksı değişir.
+                    for (int i = -2; i < ResonanceManager.DefaultRules.rules.Count; i++)
+                        labJobs.Enqueue(new LabJob { Shot = s, Repeat = repeat, Variant = i });
+                    continue;
+                }
                 // Kayıtta ödül zaten varsa (bot onu almak zorunda kaldı) A / B karşılaştırması kurulamaz: atlanır ve yazılır.
                 if (config.LabReward != null && s.Rewards.Any(r => r.reward.id == config.LabReward))
                 {
@@ -941,12 +1075,17 @@ public static class BalanceRunMeasurement
             if (lab.Synergy) { note = ApplySynergy(extra); if (lab.WithReward && BossRewardManager.Instance.Stacks(extra) == 0) Grant(extra); }
             labConfig = new RunConfig { Profile = config.Profile, Farmer = config.Farmer, Scythe = config.Scythe, PolicyName = config.PolicyName, Seed = config.Seed, MaxRound = lab.Shot.Round,
                                         Label = $"LAB R{lab.Shot.Round} {(lab.Synergy ? "sinerji " : "")}{(lab.WithReward ? "B +" + config.LabReward + variant : "A ödülsüz")} #{lab.Repeat + 1}" };
+            if (setName == "rezonansPilot") labConfig.Label = ProbeResonances();
+            if (setName == "kristalReaktor") labConfig.Label = SetupReactor();
             if (note != "" && !lab.WithReward && lab.Repeat == 0) summary.AppendLine($"   {labConfig.Label} · {note}");
             bot = new GameObject("Run bot (laboratory)").AddComponent<RunBot>();
             bot.Init(policy, labConfig, runIndex, csv);
             // Aynı zar akışı: iki kol da round'a aynı seed ile ve dolu tarlayla girer (her üretim noktasında bir bitki).
             UnityEngine.Random.InitState(config.Seed * 7919 + 17 + lab.Shot.Round * 131 + lab.Repeat * 977);
-            foreach (var spawner in Object.FindObjectsByType<PlantSpawner>(FindObjectsSortMode.None))
+            var initialSpawners = Object.FindObjectsByType<PlantSpawner>(FindObjectsSortMode.None);
+            if (setName == "rezonansPilot" || setName == "kristalReaktor")
+                initialSpawners = initialSpawners.Where(s => s.GridObject != null).OrderBy(s => Position(s.GridObject)).ToArray();
+            foreach (var spawner in initialSpawners)
                 if (spawner.GridObject != null && !spawner.GridObject.HasPlantObject()) Call(spawner, "TrySpawnPlant");
             SetP(RM, "CurrentRound", lab.Shot.Round - 1); SetF(RM, "awaitingFirstRound", false);
             Time.timeScale = 1f; Time.captureDeltaTime = FrameTime;
@@ -956,6 +1095,7 @@ public static class BalanceRunMeasurement
             return .05;
         }
         if (State == GameStates.Round) return .05;
+        if (setName == "kristalReaktor") SaveReactor();
         summary.AppendLine($"   {labConfig.Label} | {policy.Name} | seed {config.Seed} | {bot.LabLine}");
         Time.captureDeltaTime = 0f;
         WriteCsv();
@@ -981,11 +1121,13 @@ public static class BalanceRunMeasurement
             if (configs == null)
             {
                 setName = set; configs = BuildSet(set); nextAt = EditorApplication.timeSinceStartup + 2;
+                if (IsEight) AudioListener.pause = true;
                 csv.AppendLine(RunBot.Header);
                 nodeCsv.AppendLine("run,policy,farmer,scythe,seed,label,round,node,level,cost,currency,category");
                 finalCsv.AppendLine(RunBot.FinalHeader);
                 rewardCsv.AppendLine("run,policy,farmer,scythe,seed,label,round,offered,chosen");
                 buyCsv.AppendLine(BuyHeader);
+                fieldCsv.AppendLine(FieldHeader); slotCsv.AppendLine(SlotHeader); cellCsv.AppendLine(CellHeader);
                 MetaSave.UseMemoryOnly();
             }
             if (EditorApplication.timeSinceStartup < nextAt) { EditorApplication.QueuePlayerLoopUpdate(); return; }
@@ -1019,6 +1161,12 @@ public static class BalanceRunMeasurement
         File.WriteAllText($"Logs/BalanceRuns_{setName}_rewards.csv", rewardCsv.ToString(), new UTF8Encoding(false));
         File.WriteAllText($"Logs/BalanceRuns_{setName}_final.csv", finalCsv.ToString(), new UTF8Encoding(false));
         File.WriteAllText($"Logs/BalanceRuns_{setName}_buys.csv", buyCsv.ToString(), new UTF8Encoding(false));
+        if (configs != null && configs.Any(c => c.FieldLog))
+        {
+            File.WriteAllText($"Logs/BalanceRuns_{setName}_field.csv", fieldCsv.ToString(), new UTF8Encoding(false));
+            File.WriteAllText($"Logs/BalanceRuns_{setName}_slots.csv", slotCsv.ToString(), new UTF8Encoding(false));
+            File.WriteAllText($"Logs/BalanceRuns_{setName}_cells.csv", cellCsv.ToString(), new UTF8Encoding(false));
+        }
     }
 
     static void Finish(Exception ex)
@@ -1064,7 +1212,10 @@ public static class BalanceRunMeasurement
                 if (RM.CurrentRound >= config.MaxRound && !RM.IsPreparingFirstRound) { EndRun("durduruldu (ölçüm sınırı)"); return AfterRun(); }
                 DoShop();
                 int upcoming = RM.IsPreparingFirstRound ? 1 : RM.CurrentRound + 1;
+                if (setName == "rezonansPilot" || setName.StartsWith("rezonansSeri_", StringComparison.Ordinal))
+                    RecordRecipes(upcoming);
                 if (config.LabRounds != null && config.LabRounds.Contains(upcoming)) snapshots.Add(Capture(upcoming));
+                if (IsEight) PrepareEight(upcoming);
                 Time.timeScale = 1f; Time.captureDeltaTime = FrameTime;
                 RM.StartNextRound();
                 if (State != GameStates.Round && State != GameStates.RunComplete) throw new Exception("round did not start: " + State);
@@ -1436,6 +1587,9 @@ public static class BalanceRunMeasurement
     {
         var result = new List<Spot>();
         int w = GridManager.Instance.GetWidth(), h = GridManager.Instance.GetHeight(), size = planter.sizeX * planter.sizeZ;
+        // Karar anı çatalı (AntennaAware): antenin vurduğu hücreleri kaplayan yer öne alınır (hücre başına +3, TileScore ölçeğinde
+        // bir rezonans kadar). Anten yoksa küme boş, puan değişmez.
+        var reach = config.AntennaAware && !config.NoLanePriority ? AntennaReach() : null;
         foreach (int rotation in planter.sizeX == planter.sizeZ ? new[] { 0 } : new[] { 0, 90 })
             for (int ox = 0; ox < w; ox++) for (int oz = 0; oz < h; oz++)
             {
@@ -1459,7 +1613,8 @@ public static class BalanceRunMeasurement
                 if (sell.Any(b => b.OccupiedGrids.Any(g => !cells.Contains(g)))) continue;
                 if (allowReplace && sell.Count == 0) continue;
                 var origin = Grid.GetGridObject(new GridPosition(ox, oz));
-                result.Add(new Spot { Origin = origin, Rotation = rotation, Cells = cells, Sell = sell.ToList(), Score = TileScore(cells) });
+                result.Add(new Spot { Origin = origin, Rotation = rotation, Cells = cells, Sell = sell.ToList(),
+                                        Score = TileScore(cells) + (reach != null && reach.Count > 0 ? 3.0 * cells.Count(g => reach.Contains(CellKey(g.GetGridPosition()))) : 0) });
             }
         return result;
     }
@@ -1477,7 +1632,9 @@ public static class BalanceRunMeasurement
     // fiyat, bu ziyarette saksıya ayrılan bütçe (ziyaret başı), kasadaki para (ziyaret başı), ziyaret sonunda boş yer sayısı ve (4+
     // hücrede) küçük saksı satılarak açılabilecek yer sayısı, alınan adet ve son alınamama nedeni. Yalnız gözlem: kayıt rastgele sayı
     // tüketmez, botun kararını değiştirmez (yer sayımı Spots ile, satın alma yolundaki aynı hesap).
-    const string BuyHeader = "run,policy,farmer,scythe,seed,label,round,planter,unlocked,price,currency,budget,bank,freeSpots,replaceSpots,bought,reason";
+    // relaxedBought (11 Aralık, sona eklendi): bütçe deneyinde yalnız gevşek bütçe sayesinde alınan adet ("reason" son kontrolün nedenidir,
+    // alım sonraki kontrollerde ezilebilir).
+    const string BuyHeader = "run,policy,farmer,scythe,seed,label,round,planter,unlocked,price,currency,budget,bank,freeSpots,replaceSpots,bought,reason,relaxedBought";
     static void BuyPlanters(float share, int limit = 80)
     {
         var budget = new Dictionary<ResourceType, int>();
@@ -1487,7 +1644,9 @@ public static class BalanceRunMeasurement
         var budget0 = new Dictionary<ResourceType, int>(budget);
         var bank0 = new Dictionary<ResourceType, int>();
         foreach (ResourceType t in Enum.GetValues(typeof(ResourceType))) bank0[t] = Bank.GetResourceAmount(t);
-        var boughtBy = new Dictionary<PlanterSO, int>(); var reasonBy = new Dictionary<PlanterSO, string>();
+        var boughtBy = new Dictionary<PlanterSO, int>(); var reasonBy = new Dictionary<PlanterSO, string>(); var relaxedBy = new Dictionary<PlanterSO, int>();
+        int upcoming = RM.IsPreparingFirstRound ? 1 : RM.CurrentRound + 1;
+        bool relaxWindow = config.RelaxBigPlanterBudget && upcoming >= 8 && upcoming <= 16;
         // Açılış: ilk hazırlıkta en az iki saksıya yetecek kadar altın her politikada saksıya gider.
         for (int guard = 0; guard < limit; guard++)
         {
@@ -1495,8 +1654,11 @@ public static class BalanceRunMeasurement
             foreach (var planter in Planters)
             {
                 if (!planter.IsUnlocked || planter.prefab == null) { reasonBy[planter] = "kilitli"; continue; }
-                int price = planter.Price; ResourceType type = planter.PriceType;
-                if (price > budget[type] || !Bank.CanAfford(type, price)) { reasonBy[planter] = !Bank.CanAfford(type, price) ? "para" : "bütçe"; continue; }
+                int price = PaidPrice(planter); ResourceType type = planter.PriceType;
+                int cells = planter.sizeX * planter.sizeZ;
+                bool relaxed = relaxWindow && (cells == 3 || cells == 4);
+                bool overBudget = price > budget[type];
+                if ((overBudget && !relaxed) || !Bank.CanAfford(type, price)) { reasonBy[planter] = !Bank.CanAfford(type, price) ? "para" : "bütçe"; continue; }
                 if (policy.Naive && naive.NextDouble() < .35) { reasonBy[planter] = "atladı"; continue; }   // yeni oyuncu: her fırsatta saksı almaz
                 var spots = Spots(planter, false);
                 // Büyük saksı (4+ hücre) için yer yoksa içindeki küçük saksıları satıp yer açar; yeni oyuncu bunu yapmaz.
@@ -1504,9 +1666,11 @@ public static class BalanceRunMeasurement
                 if (spots.Count == 0) { reasonBy[planter] = "yer"; continue; }
                 Spot spot = policy.Naive ? spots[naive.Next(spots.Count)] : spots.OrderByDescending(s => s.Score - s.Sell.Count * .5).First();
                 foreach (var brain in spot.Sell) brain.RemoveSelf();
-                Place(planter, spot);
+                Place(planter, spot, price);
                 budget[type] -= price; bought = true; bot.PlantersBought++;
-                boughtBy.TryGetValue(planter, out int n); boughtBy[planter] = n + 1; reasonBy[planter] = "alındı";
+                if (cells == 3) bot.ThreeCellBought++;
+                boughtBy.TryGetValue(planter, out int n); boughtBy[planter] = n + 1; reasonBy[planter] = overBudget ? "alındı-gevşek" : "alındı";
+                if (overBudget) { relaxedBy.TryGetValue(planter, out int r); relaxedBy[planter] = r + 1; }
                 if (ShopRound >= 1) bot.NoteBuy(true);
                 break;
             }
@@ -1522,16 +1686,26 @@ public static class BalanceRunMeasurement
             ResourceType type = planter.PriceType;
             boughtBy.TryGetValue(planter, out int count);
             reasonBy.TryGetValue(planter, out string reason);
+            relaxedBy.TryGetValue(planter, out int relaxedCount);
             buyCsv.AppendLine($"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{round},{planter.sizeX}x{planter.sizeZ},{(unlocked ? 1 : 0)}," +
-                              $"{planter.Price},{type},{budget0[type]},{bank0[type]},{free},{replace},{count},{reason ?? "-"}");
+                              $"{PaidPrice(planter)},{type},{budget0[type]},{bank0[type]},{free},{replace},{count},{reason ?? "-"},{relaxedCount}");
         }
     }
 
     // Mağazanın satın alma yolu: önce kaynak harcanır, sonra PlacementManager yerleştirir (PlanterShopPanelUI.Buy ile aynı sıra).
-    static void Place(PlanterSO planter, Spot spot)
+    // Botun ödediği fiyat: oyunun fiyatı (RunBalanceSO.PriceOf, başlangıç seçimi dahil); fiyat deneyinde ilk 1×3 indirimli.
+    static int PaidPrice(PlanterSO planter)
+    {
+        int price = planter.Price;
+        if (config.FirstThreeCellDiscount > 0f && planter.sizeX * planter.sizeZ == 3 && bot.ThreeCellBought == 0)
+            price = Mathf.CeilToInt(price * (1f - config.FirstThreeCellDiscount) - 1e-4f);
+        return price;
+    }
+
+    static void Place(PlanterSO planter, Spot spot, int price)
     {
         if (State != GameStates.Shop) GameManager.Instance.OpenShop();
-        if (!Bank.SpendResource(planter.PriceType, planter.Price)) throw new Exception("planter not affordable: " + planter.name);
+        if (!Bank.SpendResource(planter.PriceType, price)) throw new Exception("planter not affordable: " + planter.name);
         var placement = PlacementManager.Instance;
         placement.StartPlacement(planter);
         if (State != GameStates.Placing) throw new Exception("placement did not start for " + planter.name);
@@ -1616,8 +1790,15 @@ public static class BalanceRunMeasurement
         // Almayan eş: aynı teklif, kırılma ödülü seçenek dışı (teklifte yalnız o kaldıysa mecburen alınır ve özet satırında görünür).
         if (config.DeclineBreakthroughs && offer.Any(r => !r.IsBreakthrough)) offer = offer.Where(r => !r.IsBreakthrough).ToList();
         if (config.DeclineId != null && offer.Any(r => r.id != config.DeclineId)) offer = offer.Where(r => r.id != config.DeclineId).ToList();
+        // Karar anı çatalı: teklif kayıtlı run'ınkiyle aynı olmalı (tekrar doğrulaması); tarla seçimden önce kaydedilir.
+        bool decision = config.ForceRound > 0 && RM.CurrentRound == config.ForceRound;
+        if (decision && config.ExpectOffer != null && offered != config.ExpectOffer)
+            throw new Exception($"karar anı tutmadı: {policy.Name} tohum {config.Seed} R{RM.CurrentRound} teklif '{offered}', beklenen '{config.ExpectOffer}'");
+        if (decision && config.FieldLog) LogField(offer);
         BossRewardSO pick = null;
-        if (policy.Naive) pick = offer[naive.Next(offer.Count)];
+        if (decision && config.ForceId != null)
+            pick = offer.FirstOrDefault(r => r.id == config.ForceId) ?? throw new Exception("zorlanan ödül teklifte yok: " + config.ForceId);
+        else if (policy.Naive) pick = offer[naive.Next(offer.Count)];
         else
         {
             string[] order = policy.FixedRewardOrder || policy.Early(RM.CurrentRound) ? policy.RewardOrder : WithLateRewards(Balanced()).RewardOrder;
@@ -1632,22 +1813,100 @@ public static class BalanceRunMeasurement
         if (!boss.Choose(pick, placement)) throw new Exception("reward not taken: " + pick.id);
         if (pick.IsBreakthrough) bot.Breakthroughs.Add(pick.id + "@R" + RM.CurrentRound);
         rewardCsv.AppendLine(Row(offered, pick.id));
+        // İki kol seçimden hemen sonra aynı numaralı rastgele akışla sürer (kol farkı seçimden, şans farkı numaradan gelir).
+        if (decision && config.Reseed >= 0) UnityEngine.Random.InitState(config.Seed * 7919 + 104729 + config.Reseed * 7907);
         string Row(string a, string b) => $"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{RM.CurrentRound},{a},{b}";
     }
 
-    // Yerleşim isteyen ödülün konumu: erişim alanında en çok saksı hücresi olan konum (eşitlikte listedeki ilk konum).
-    static int BestPlacement(BossRewardSO reward)
+    // Yerleşim isteyen ödülün konumu. Varsayılan: erişim alanında en çok saksı hücresi olan konum (eşitlikte listedeki ilk konum).
+    // AntennaAware (karar anı çatalı): erişim alanındaki saksıların boyu toplamı (büyük saksı nadir bitki verir); eşitlikte hücre sayısı.
+    static int BestPlacement(BossRewardSO reward) => BestPlacementBy(reward, config.AntennaAware);
+
+    static int BestPlacementBy(BossRewardSO reward, bool aware)
     {
-        var effects = RunEffects.Instance; var slots = new List<int>(); var cells = new List<GridPosition>();
-        reward.effect.CollectPlacements(effects, slots);
-        int best = RunEffectSO.NoPlacement, bestScore = -1;
+        var slots = new List<int>(); var cells = new List<GridPosition>();
+        reward.effect.CollectPlacements(RunEffects.Instance, slots);
+        int best = RunEffectSO.NoPlacement; double bestScore = -1;
         foreach (int slot in slots)
         {
-            reward.effect.PlacementCells(effects, slot, cells);
-            int score = cells.Count(c => Grid.GetGridObject(c) is GridObject g && g.HasPlanterObject());
+            var (count, sizeSum) = SlotValue(reward, slot, cells);
+            double score = aware ? sizeSum + count * .01 : count;
             if (score > bestScore) { bestScore = score; best = slot; }
         }
         return best;
+    }
+
+    // Konumun erişim hücreleri (cells doldurulur), içlerindeki saksı hücresi sayısı ve o saksıların boyu toplamı (hücre başına).
+    static (int count, int sizeSum) SlotValue(BossRewardSO reward, int slot, List<GridPosition> cells)
+    {
+        reward.effect.PlacementCells(RunEffects.Instance, slot, cells);
+        int count = 0, sizeSum = 0;
+        foreach (var c in cells)
+        {
+            if (!(Grid.GetGridObject(c) is GridObject g) || !g.HasPlanterObject()) continue;
+            count++; sizeSum += g.GetPlanterBrain() is PlanterBrain b ? b.OccupiedGrids.Count : 0;
+        }
+        return (count, sizeSum);
+    }
+
+    // Antenlerin o an vurduğu hücreler (anahtar: x << 16 | z). Tarla büyürse şerit yeni kenara taşınır; her çağrıda yeniden çözülür.
+    static HashSet<long> AntennaReach()
+    {
+        var reach = new HashSet<long>();
+        var effects = RunEffects.Instance; var antenna = effects != null ? effects.Find<AntennaEffect>() : null;
+        if (antenna == null || !(antenna.Data is AntennaEffectSO data)) return reach;
+        var cells = new List<GridPosition>();
+        for (int i = 0; i < antenna.Count; i++)
+        {
+            data.PlacementCells(effects, antenna.Slot(i), cells);
+            foreach (var c in cells) reach.Add(CellKey(c));
+        }
+        return reach;
+    }
+
+    static long CellKey(GridPosition c) => ((long)c.x << 16) | (uint)(c.z & 0xFFFF);
+
+    // Karar anı çatalı: karar anındaki tarla (_field.csv: hücre başına saksı ve tile) ve yerleşim isteyen ödülün konumları (_slots.csv:
+    // erişim hücreleri, içlerindeki saksı hücresi ve boy toplamı, varsayılan ve antene göre botun seçeceği konum). Yalnız gözlem.
+    const string FieldHeader = "run,policy,farmer,scythe,seed,label,round,x,z,locked,planter,size,planterName,tile,tileRarity,tileLevel";
+    const string SlotHeader = "run,policy,farmer,scythe,seed,label,round,reward,slot,side,lane,cells,planterCells,sizeSum,basicPick,awarePick";
+    const string CellHeader = "run,policy,farmer,scythe,seed,label,round,x,z,size,harvests,score,antHarvests,antScore";
+    static readonly StringBuilder fieldCsv = new(), slotCsv = new(), cellCsv = new();
+
+    static void LogField(List<BossRewardSO> offer)
+    {
+        string head = $"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{RM.CurrentRound}";
+        int w = GridManager.Instance.GetWidth(), h = GridManager.Instance.GetHeight();
+        var index = new Dictionary<PlanterBrain, int>();
+        for (int x = 0; x < w; x++) for (int z = 0; z < h; z++)
+        {
+            var g = Grid.GetGridObject(new GridPosition(x, z)); var cell = g?.GetGroundCellCached();
+            if (g == null || cell == null) continue;
+            var brain = g.HasPlanterObject() ? g.GetPlanterBrain() : null;
+            int id = -1; string size = "", name = "";
+            if (brain != null)
+            {
+                if (!index.TryGetValue(brain, out id)) index[brain] = id = index.Count;
+                var data = brain.EditorData;
+                size = data != null ? $"{data.sizeX}x{data.sizeZ}" : brain.OccupiedGrids.Count.ToString(CultureInfo.InvariantCulture);
+                name = data != null ? data.name : "";
+            }
+            var mod = cell.CurrentModifier;
+            fieldCsv.AppendLine($"{head},{x},{z},{(cell.IsLocked ? 1 : 0)},{id},{size},{name},{(mod != null ? mod.modifierType.ToString() : "")}," +
+                                $"{(mod != null ? mod.rarity.ToString() : "")},{(mod != null ? cell.Level : 0)}");
+        }
+        var boss = BossRewardManager.Instance; var cells = new List<GridPosition>(); var slots = new List<int>();
+        foreach (var reward in offer.Where(r => boss.NeedsPlacement(r)))
+        {
+            reward.effect.CollectPlacements(RunEffects.Instance, slots);
+            int basic = BestPlacementBy(reward, false), aware = BestPlacementBy(reward, true);
+            foreach (int slot in slots)
+            {
+                var (count, sizeSum) = SlotValue(reward, slot, cells);
+                slotCsv.AppendLine($"{head},{reward.id},{slot},{AntennaSlots.Side(slot)},{AntennaSlots.Lane(slot)},{string.Join("|", cells.Select(c => c.x + ":" + c.z))}," +
+                                   $"{count},{sizeSum},{(slot == basic ? 1 : 0)},{(slot == aware ? 1 : 0)}");
+            }
+        }
     }
 
     // ---------------------------------------------------------------- bot (hasat + ölçüm)
@@ -1715,6 +1974,7 @@ public static class BalanceRunMeasurement
             "firstLevelSec,firstCardSec,firstAffordSec,firstBuySec,firstPlanterSec,firstTreeSec,cards5min,buys5min,wallSec";
 
         public int TiersBought, PlantersBought, CardScreens;
+        public int ThreeCellBought;   // fiyat deneyi: run boyunca alınan 1×3 sayısı (ilk alım indirimli)
         // Erken Tempo V1: ilk olayların aktif saniyesi (-1 = olmadı) ve ilk 5 dakikadaki seçimler.
         public double FirstLevelSec = -1, FirstCardSec = -1, FirstAffordSec = -1, FirstBuySec = -1, FirstPlanterSec = -1, FirstTreeSec = -1;
         public int Cards5, Buys5;
@@ -1782,6 +2042,10 @@ public static class BalanceRunMeasurement
         readonly long[] scoreByRarity = new long[5], scoreBySize = new long[7], scoreByKill = new long[3];
         readonly int[] harvestBySize = new int[7];
         long scoreResonant; double bucketSum, resonanceSum; int scoreHarvests, pendingKill = -1;
+        // Karar anı çatalı (FieldLog): karar round'unda ve sonrasında hücre başına hasat (sayı, puan; antenin hasadı ayrıca). Karar round'u
+        // iki kolda aynıdır (seçim round sonunda): "imleç o hücrelerden ne topluyordu" sorusunun cevabı.
+        readonly Dictionary<long, (int x, int z, int size, int n, long score, int an, long ascore)> cellStats = new();
+        long pendingCell = -1; bool pendingAnt;
         static readonly List<StatModifier> NoLocal = new();
 
         static int[] ChainNow()
@@ -1920,10 +2184,22 @@ public static class BalanceRunMeasurement
         void OnScore(EditorNumericTrace.HarvestScore s)
         {
             int kill = pendingKill; pendingKill = -1;
+            long cellKey = pendingCell; pendingCell = -1;
             if (!roundOpen) return;
+            if (cellKey >= 0 && config.FieldLog && lastRound >= config.ForceRound)
+            {
+                cellStats.TryGetValue(cellKey, out var c);
+                c.x = (int)(cellKey >> 16); c.z = (int)(cellKey & 0xFFFF);
+                if (s.Planter != null) c.size = s.Planter.OccupiedGrids.Count;
+                c.n++; c.score += s.Final;
+                if (pendingAnt) { c.an++; c.ascore += s.Final; }
+                cellStats[cellKey] = c;
+            }
             scoreByRarity[Mathf.Clamp((int)s.Rarity, 0, 4)] += s.Final;
             if (kill >= 0) scoreByKill[kill] += s.Final;
             var planter = s.Planter;
+            if (setName == "kristalReaktor" && kill == 0)
+                ReactorHarvest(planter, s.Rarity, lastRound);
             int size = planter != null ? Mathf.Clamp(planter.OccupiedGrids.Count, 0, 6) : 0;
             scoreBySize[size] += s.Final; harvestBySize[size]++;
             float resonance = planter != null ? ResonanceManager.Multiplier(planter.ActiveResonances, StatType.HarvestScoreMultiplier, s.Rarity) : 1f;
@@ -1963,20 +2239,26 @@ public static class BalanceRunMeasurement
             gcStart = GC.CollectionCount(0);
             Array.Clear(scoreByRarity, 0, 5); Array.Clear(scoreBySize, 0, 7); Array.Clear(scoreByKill, 0, 3); Array.Clear(harvestBySize, 0, 7);
             scoreResonant = 0; bucketSum = resonanceSum = 0; scoreHarvests = 0; pendingKill = -1;
+            cellStats.Clear(); pendingCell = -1;
         }
 
         void OnHarvest(PlantHealth h)
         {
             if (!roundOpen || h.Data == null) return;
             pendingKill = h.KilledBy == DamageType.Direct ? 0 : h.KilledBy == DamageType.Reward ? 2 : 1;   // Kırılma Ölçer: puanın kaynağı
+            var grid = GridManager.Instance.GetGridSystem();
+            GridObject spot = grid.GetGridObject(grid.GetGridPosition(h.transform.position));
+            if (config.FieldLog && spot != null) { pendingCell = CellKey(spot.GetGridPosition()); pendingAnt = h.KillLink.Source == RewardSource.Antenna; }
+            // Ödül etkisinin hasadı (DamageType.Reward, Bölüm 3.8: anten, hilal, ark…): aşağıdaki sayaçlar doğrudan ve davranış hasadı
+            // içindir. 12 Aralık'a kadar burada kills[5] dizisi taşıp istisna atıyordu (ObserverEvents yutuyordu, oynanış sürüyordu) ve
+            // satırın geri kalanı atlanıyordu; şimdi aynı yerden açıkça dönülür: eski sütunlar birebir aynı, istisna yok.
+            if (h.KilledBy == DamageType.Reward) return;
             kills[(int)h.KilledBy]++;
             if (BehaviorEchoes.IsExecuting) echoKillsRound++;   // artçı / ikinci dalganın gerçek hasadı
             // Bölüm 3.7.6: öldüren vuruşun bağlamı — zincirden doğan davranış (nesil ≥ 1) ya da normal davranış (nesil 0).
             if (h.KilledBy != DamageType.Direct && !h.KillLink.Echo) { if (h.KillLink.IsChain) chainKillsRound++; else normalKillsRound++; }
             // Bölüm 3.7.8: kaynak (0 doğrudan · 1 normal davranış · 2 / 3 zincir nesil 1 / 2 · 4 artçı), bekleme süresi, öldüren vuruştan önceki can.
             int source = h.KilledBy == DamageType.Direct ? 0 : h.KillLink.Echo ? 4 : h.KillLink.IsChain ? Math.Min(2, (int)h.KillLink.Generation) + 1 : 1;
-            var grid = GridManager.Instance.GetGridSystem();
-            GridObject spot = grid.GetGridObject(grid.GetGridPosition(h.transform.position));
             if (spot != null && bornAt.TryGetValue(spot, out int born)) { waitBy[source] += (activeFrame - born) * (double)FrameTime; waitByN[source]++; bornAt.Remove(spot); }
             double hpShare = lastHit == h && h.MaxHealth > 0 ? Math.Min(1.0, lastHitHp / (double)h.MaxHealth) : 1.0;
             if (source == 1) { behaviorKillHp += hpShare; behaviorKillN++; }
@@ -2009,6 +2291,9 @@ public static class BalanceRunMeasurement
             LastFill = fillSamples > 0 ? (float)(fillSum / fillSamples) : -1f;
             if (FirstTrigger == 0 && Triggers() > triggers0) FirstTrigger = lastRound;
             WriteRow("");
+            foreach (var c in cellStats.Values)
+                cellCsv.AppendLine($"{runIndex + 1},{policy.Name},{config.Farmer},{config.Scythe},{config.Seed},{config.Label},{lastRound},{c.x},{c.z},{c.size},{c.n},{c.score},{c.an},{c.ascore}");
+            cellStats.Clear();
         }
 
         // Süre sınırında: açık round'un o ana kadarki satırı (sonuç sütunu "kesildi"). Round zaten kapandıysa bir şey yazmaz.
@@ -2085,6 +2370,7 @@ public static class BalanceRunMeasurement
             var support = EarlyTempo.Active != null ? EarlyTempo.Active.For(lastRound) : new EarlyTempoSO.RoundSupport { spawnSpeed = 1f, harvestValue = 1f };
             sb.Append($",{N(cursorTravel, "0.#")},{bounty},{N(support.spawnSpeed, "0.###")},{N(support.harvestValue, "0.####")},{N(stats.GetFinalStat(StatType.AttackSpeed, StatTarget.Player), "0.###")}");
             AppendBreakColumns(sb, rm, planters, duration > 0 ? (score - score0) / duration : 0);
+            if (IsEight) RecordEight(lastRound);
             csv.AppendLine(sb.ToString());
             LabLine = $"hasat {total} (doğrudan {kills[0]} · patlama {kills[1]} · elektrik {kills[4]} · kasırga {kills[2]} · bumerang {kills[3]}; yankı hasadı {echoKillsRound}) | skor {score - score0} | " +
                       $"vuruş {attacks} · vuruş başına hedef {N(attacks > 0 ? hitTargets / (double)attacks : 0)} | doluluk {N(fillSamples > 0 ? fillSum / fillSamples : 0, "0.###")} (round sonu {N(lastFill, "0.###")}) | " +
@@ -2185,6 +2471,7 @@ public static class BalanceRunMeasurement
             if (frameWasActive) frameMs.Add((float)((stamp - frameStamp) * TickMs));
             frameStamp = stamp; frameWasActive = true;
             activeFrame++;
+            if (setName == "kristalReaktor" && lab != null) SampleReactor();
             Work();
             botMsSum += (System.Diagnostics.Stopwatch.GetTimestamp() - stamp) * TickMs;
         }
@@ -2343,7 +2630,9 @@ public static class BalanceRunMeasurement
             {
                 if (sp == null || !Alive(sp.GridObject)) continue;
                 float d = (sp.GridObject.GetGroundCellCached().transform.position - cursor).sqrMagnitude;
-                if (d < near) { near = d; target = sp.GridObject; }
+                // A controlled replay needs a stable tie-breaker, independent of Unity object order.
+                if (d < near || (setName == CursorSet && d == near && target != null && Position(sp.GridObject) < Position(target)))
+                { near = d; target = sp.GridObject; }
             }
             if (target == null || !cellAims.TryGetValue(target, out var options)) return;
             int pick = -1; int pickLive = -1; float pickDist = float.MaxValue;
