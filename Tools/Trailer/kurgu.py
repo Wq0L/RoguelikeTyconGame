@@ -56,9 +56,25 @@ def load_edl(path):
     shots = []
     for line in open(path, encoding="utf-8"):
         line = line.split("#", 1)[0].strip()
-        if line:
+        if line.startswith("!"):
+            # Müzik yönergesi: "!nefes" … "!nefes" arası müzik alçak geçiren süzgeçten geçer ve biraz kısılır ("boğuk" nefes
+            # bölümü); bitişte süzgeç vuruşla açılır (düşüş). Yalnız müziğe uygulanır, görüntüye dokunmaz.
+            shots.append(("!", line[1:].strip(), 0.0, 1.0, ()))
+        elif line:
+            # çekim  başlangıç  vuruş  [hız] [etki …]
+            # başlangıç "0.33@1": kaynakta 0,33. saniyedeki olay (patlamanın tepesi, tık) kesmenin 1. vuruşuna düşer.
+            # etkiler: zoom (kesme %8 yakından başlar, 0,3 sn'de oturur: vuruşa darbe), flash (beyazdan açılış: düşüş anı),
+            #          itme (kesme boyunca %5 yavaş yakınlaşma: sakin sahne)
             p = line.split()
-            shots.append((p[0], float(p[1]), float(p[2]), float(p[3]) if len(p) > 3 else 1.0))
+            rest = p[3:]
+            speed = float(rest[0]) if rest and rest[0].replace(".", "", 1).isdigit() else 1.0
+            effects = tuple(r for r in rest if not r.replace(".", "", 1).isdigit())
+            if "@" in p[1]:
+                hit, at = p[1].split("@")
+                start = float(hit) - float(at) * BEAT * speed
+            else:
+                start = float(p[1])
+            shots.append((p[0], max(0.0, start), float(p[2]), speed, effects))
     return shots
 
 
@@ -78,16 +94,38 @@ def run(edl, name):
     use_sfx = "--efekt" in sys.argv
     preview = "--onizleme" in sys.argv
     end_beats = float(arg("logo", "9"))
-    shots = load_edl(edl)
+    entries = load_edl(edl)
+    shots = [e for e in entries if e[0] != "!"]
+    breaths, open_at = [], None
+    t = 0.0
+    for shot, start, beats, speed, _ in entries:
+        if shot == "!":
+            if start == "nefes":
+                if open_at is None: open_at = t
+                else: breaths.append((open_at, t)); open_at = None
+            continue
+        t += beats * BEAT
     inputs, parts, labels, hits = [], [], [], []
     t = 0.0
-    for i, (shot, start, beats, speed) in enumerate(shots):
+    for i, (shot, start, beats, speed, effects) in enumerate(shots):
         dur = beats * BEAT
         src = dur * speed
         inputs += ["-i", find(folder, shot)]
-        parts.append(
-            f"[{i}:v]trim=start={start:.4f}:duration={src:.4f},setpts=(PTS-STARTPTS)/{speed},"
-            f"scale=1920:1080:flags=lanczos,format=yuv420p,fps=60,setsar=1[v{i}]")
+        base = f"[{i}:v]trim=start={start:.4f}:duration={src:.4f},setpts=(PTS-STARTPTS)/{speed},fps=60"
+        zoom = None
+        if "zoom" in effects:
+            zoom = "1+0.08*pow(max(0,1-t/0.3),2)"   # tırnak içinde virgül kaçışsız (logo kartındaki gibi)
+        elif "itme" in effects:
+            zoom = f"1+0.05*t/{dur:.4f}"
+        flash = f",fade=t=in:st=0:d=0.12:color=white" if "flash" in effects else ""
+        if zoom:
+            # Değişken boy ölçek + sabit tuvale ortalı bindirme (logo kartındaki yol): çıktı her karede 1920×1080 kalır.
+            parts.append(
+                f"color=c=black:s=1920x1080:r=60:d={dur:.4f}[zb{i}];"
+                f"{base},scale=w='trunc(1920*({zoom})/2)*2':h='trunc(1080*({zoom})/2)*2':eval=frame:flags=lanczos[zs{i}];"
+                f"[zb{i}][zs{i}]overlay=(W-w)/2:(H-h)/2:eval=frame:shortest=1,format=yuv420p{flash},setsar=1[v{i}]")
+        else:
+            parts.append(f"{base},scale=1920:1080:flags=lanczos,format=yuv420p{flash},setsar=1[v{i}]")
         labels.append(f"[v{i}]")
         for at, kind in (EVENTS.get(shot, []) if use_sfx else []):
             if start <= at < start + src:
@@ -107,7 +145,9 @@ def run(edl, name):
     parts.append("".join(labels) + f"concat=n={n + 1}:v=1:a=0,fade=t=out:st={total - 0.5:.4f}:d=0.5[vout]")
     m = n + 1
     inputs += ["-t", f"{total:.4f}", "-i", MUSIC]
-    parts.append(f"[{m}:a]volume={0.8 if use_sfx else 1.0},afade=t=out:st={total - 1.6:.4f}:d=1.6[mus]")
+    breath = "".join(f"lowpass=f=650:p=2:enable='between(t,{a:.4f},{b:.4f})',volume=0.72:enable='between(t,{a:.4f},{b:.4f})',"
+                     for a, b in breaths)
+    parts.append(f"[{m}:a]{breath}volume={0.8 if use_sfx else 1.0},afade=t=out:st={total - 1.6:.4f}:d=1.6[mus]")
     mix = ["[mus]"]
     if hits:
         index = {}
@@ -136,7 +176,8 @@ def run(edl, name):
            "-c:v", "h264_nvenc", "-preset", "p7", "-rc", "vbr", "-b:v", "0"] + quality + \
           ["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
-    print(f"{out}  ({total:.2f} sn, {total / BEAT:.1f} vuruş, {n} kesme, {len(hits)} efekt)")
+    print(f"{out}  ({total:.2f} sn, {total / BEAT:.1f} vuruş, {n} kesme, {len(hits)} efekt"
+          + "".join(f", nefes {a:.1f}–{b:.1f} sn" for a, b in breaths) + ")")
 
 
 if __name__ == "__main__":

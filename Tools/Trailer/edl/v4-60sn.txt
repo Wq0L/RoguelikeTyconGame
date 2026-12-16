@@ -1,0 +1,78 @@
+# Fragman v4 · ~60 sn (14 Aralık 2026, kullanıcı: "1 dakikaya uyarla, tempolu; bir tempoyu artır bir azalt").
+# Tek müzik (RoundMusic). Tempo kesme yoğunluğuyla değişir: hızlı kanca → orta hız "nasıl oynanır" → boğuk nefes → düşüş, hızlı
+# Sınamalar → doruk → zafer + logo. 1 vuruş = 0,414 sn. Toplam 132 vuruş + logo 12 = 144 vuruş (36 ölçü, 59,6 sn).
+
+# --- 1 · kanca: hızlı, farklı boy tarlalar (16) ---
+b1close    0.25  1
+t1hook     0.22  1
+b2elec     0.25  1
+b11small   0.25  1         # 5×5
+b7dense7   0.25  1         # 7×7
+b12huge    0.35  1         # 11×11
+b5wide     0.25  1         # 9×9
+b6wide2    0.25  1
+b3frost    0.25  1
+b4sand     0.30  1
+b10crit    0.05  1
+t7mid      2.70  1
+b1close    0.45  0.5
+b2elec     0.50  0.5
+b7dense7   0.50  0.5
+b5wide     0.45  0.5
+t15clear   0.95  2
+
+# --- 2 · nasıl oynanır: orta hız, uzun kesmeler (54) ---
+t2start    1.00  7         # 3×3, 2 saksı, imleçle hasat
+t16grow    0.25  15        # tarla 3×3 → 11×11 büyür, saksılar iner
+t3card     0.45  9         # level → kartlar → seçim → yeni kartlar
+t4tiles    0.95  3         # parseller tarlaya düşer
+t5shop     0.80  6         # saksı seç → SATIN AL
+t5land     0.25  3         # saksı iner
+t6fast     0.15  6         # yetenek ağacı: tak tak tak
+b9hud      0.25  3         # zincir → altın sayaca
+t13tornado 1.60  2
+
+# --- 3 · nefes: müzik boğuk (12) ---
+!nefes
+t9eri      0.45  6         # Eri: "Mmm…"
+t17map     0.05  3         # hazırlık + harita
+t17map     1.55  3         # önizleme
+!nefes
+
+# --- 4 · düşüş: Sınamalar, hızlı (28) ---
+b3frost    0.25  2         # süzgeç açılır: tipi altında zincir
+t11sand    0.40  1
+b4sand     0.25  2
+t20sprout  2.30  2         # İstilacı Filiz
+b10crit    0.05  2
+t18reward  0.05  2         # Sınama ödülü
+t18reward  2.95  2         # TAKE
+b6wide2    0.45  1
+b11small   0.45  1
+t15clear   2.90  1
+b12huge    0.60  1
+t1hook     0.45  1
+b5wide     0.50  1
+b10crit    0.90  1
+b2elec     0.55  1
+b7dense7   0.60  1
+b1close    0.60  1
+b9hud      0.60  1
+t7mid      2.30  2
+t12late    1.80  2
+
+# --- 5 · doruk (16) ---
+t14climax  4.15  3         # tarlanın yarısı zincirle patlar
+b1close    0.28  0.5
+b2elec     0.28  0.5
+b7dense7   0.28  0.5
+b5wide     0.28  0.5
+b12huge    0.36  0.5
+b11small   0.28  0.5
+b6wide2    0.28  0.5
+b4sand     0.30  0.5
+t15clear   1.30  5  1.2    # tarla temizlenir
+t1hook     0.22  2         # açılıştaki patlama, kapanış için
+
+# --- 6 · zafer (6) + logo (--logo=12) ---
+t19win     0.05  6

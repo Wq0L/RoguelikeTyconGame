@@ -53,6 +53,8 @@ public sealed class StartCatalogSO : ScriptableObject
     {
         get
         {
+            // Steam demosu: yalnız demonun çiftçi ve tırpanları, görev yok.
+            if (DemoMode.IsActive && DemoMode.StartCatalog != null) return DemoMode.StartCatalog;
             if (!attempted)
             {
                 loaded = Resources.Load<StartCatalogSO>(ResourcePath);

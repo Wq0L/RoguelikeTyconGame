@@ -77,7 +77,8 @@ public sealed class DialogueDirector : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        UseCatalog(Resources.Load<DialogueCatalogSO>(DialogueCatalogSO.ResourcePath));
+        // Steam demosu: yalnız tutorial ve tepki konuşmaları (hikâye taşları ve konuşmaları demo kataloğunda yok).
+        UseCatalog(DemoMode.DialogueCatalog != null ? DemoMode.DialogueCatalog : Resources.Load<DialogueCatalogSO>(DialogueCatalogSO.ResourcePath));
         BigBox = DialogueBox.Create(transform, true, 60);
         SmallBox = DialogueBox.Create(transform, false, 59);
         BigBox.Finished += OnFinished;
@@ -217,7 +218,7 @@ public sealed class DialogueDirector : MonoBehaviour
         BossRewardManager rewards = BossRewardManager.Instance;
         if (rewards != null && rewards.Taken.Count > 0) DialogueProgress.AddMilestone(DialogueProgress.FirstReward);
         // Tam oyunun zaferi (demo zaferi saymaz).
-        if (state == GameStates.RunComplete && outcome == RunOutcome.Victory && !DemoSceneSettings.IsDemo)
+        if (state == GameStates.RunComplete && outcome == RunOutcome.Victory && !DemoSceneSettings.IsDemo && !DemoMode.IsActive)
             DialogueProgress.AddMilestone(DialogueProgress.Victory);
         // Zaferden sonraki ilk run başı.
         if (state == GameStates.RunSetup && DialogueProgress.Seen(DialogueProgress.Victory))

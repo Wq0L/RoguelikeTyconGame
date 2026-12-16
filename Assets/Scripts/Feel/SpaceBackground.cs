@@ -155,7 +155,7 @@ public class SpaceBackground : MonoBehaviour
         skyBlendStart = -1f;
         if (skyPalette != null && material.shader.name == "ClickerGame/SpaceToonBackground")
         {
-            skyPowerSetting = GameSettings.PowerSky;
+            skyPowerSetting = PowerSkyOn;
             skyKey = SkyKey();
             skyShown = skyFrom = skyTo = SkyTarget(skyKey);
         }
@@ -164,7 +164,9 @@ public class SpaceBackground : MonoBehaviour
         LateUpdate();
     }
 
-    private int SkyKey() => GameSettings.PowerSky && skyPalette.stages.Count > 0 ? skyPalette.StageIndexFor(Power) : -1;
+    // Steam demosu: gökyüzü güce göre renk değiştirmez (kullanıcı kararı, 16 Aralık 2026); ayar menüde de gösterilmez.
+    private static bool PowerSkyOn => GameSettings.PowerSky && !DemoMode.IsActive;
+    private int SkyKey() => PowerSkyOn && skyPalette.stages.Count > 0 ? skyPalette.StageIndexFor(Power) : -1;
 
     private SpaceSkyPaletteSO.SkyColors SkyTarget(int key) => key < 0 ? skyPalette.fixedPalette : skyPalette.stages[key].colors;
 
@@ -173,11 +175,11 @@ public class SpaceBackground : MonoBehaviour
     private void UpdateSky()
     {
         if (skyPalette == null) return;
-        bool settingChanged = skyPowerSetting != GameSettings.PowerSky;
+        bool settingChanged = skyPowerSetting != PowerSkyOn;
         bool canShift = settingChanged || RoundManager.Instance == null || RoundManager.Instance.IsRoundActive;
         if (canShift)
         {
-            skyPowerSetting = GameSettings.PowerSky;
+            skyPowerSetting = PowerSkyOn;
             int key = SkyKey();
             if (key != skyKey)
             {

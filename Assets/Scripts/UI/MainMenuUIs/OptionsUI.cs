@@ -142,7 +142,7 @@ public class OptionsUI : MonoBehaviour
         Step(backgroundEffects, i =>
         {
             GameSettings.BackgroundEffects = i > 0;
-            if (i > 0) GameSettings.PowerSky = i == 2;
+            if (i > 0 && !DemoMode.IsActive) GameSettings.PowerSky = i == 2;   // demoda "güce göre" seçeneği yok
         });
 
         Toggle(sound, on => GameSettings.SoundMuted = !on);
@@ -219,7 +219,10 @@ public class OptionsUI : MonoBehaviour
             for (int i = 0; i < names.Length; i++) shown[i] = QualityName(names[i]);
             quality.Setup(shown, GameSettings.QualityLevel);
         }
-        backgroundEffects?.Setup(Array.ConvertAll(BackgroundKeys, GameText.Get), !GameSettings.BackgroundEffects ? 0 : GameSettings.PowerSky ? 2 : 1);
+        // Steam demosu: yalnız "kapalı / sabit" (gökyüzü güce göre renk değiştirmez).
+        string[] backgroundKeys = DemoMode.IsActive ? new[] { BackgroundKeys[0], BackgroundKeys[1] } : BackgroundKeys;
+        backgroundEffects?.Setup(Array.ConvertAll(backgroundKeys, GameText.Get),
+            !GameSettings.BackgroundEffects ? 0 : GameSettings.PowerSky && !DemoMode.IsActive ? 2 : 1);
 
         sound?.Setup(!GameSettings.SoundMuted);
         masterVolume?.Setup(GameSettings.MasterVolume);

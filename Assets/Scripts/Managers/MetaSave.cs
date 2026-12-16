@@ -72,7 +72,9 @@ public static class MetaSave
     }
 #endif
 
-    public static string FilePath => Path.Combine(directory ?? Application.persistentDataPath, FileName);
+    // Steam demosu kendi dosyasını kullanır (DemoConfig.saveFileName): tam oyunun kaydına dokunmaz.
+    public static string ActiveFileName => DemoMode.IsActive && !string.IsNullOrEmpty(DemoMode.Config.saveFileName) ? DemoMode.Config.saveFileName : FileName;
+    public static string FilePath => Path.Combine(directory ?? Application.persistentDataPath, ActiveFileName);
     public static string BackupPath => FilePath + ".bak";
     private static bool DiskDisabled => memoryOnly || (directory == null && Application.isBatchMode);
 
@@ -200,8 +202,17 @@ public static class MetaSave
     // Henüz oyunda olmayan içerik (comingSoon) hiçbir koşulda açık sayılmaz: seçilemez, kayıttan da yüklenmez.
     // Açık: baştan açık, kayıtta açılmış ya da açtığı görev tamamlanmış (30 Kasım 2026: görev seçenek henüz HENÜZ YOK iken bitmişse
     // seçenek oyuna girince açık sayılır; açılış listesine o an eklenmemiş olabilir).
+    // Steam demosunda demo kataloğundaki seçenekler hep açık (demoda görev yok); katalog dışındakiler hiç açılmaz.
     public static bool IsUnlocked(StartOptionSO option) =>
-        option != null && !option.comingSoon && (option.OpenAtStart || Data.unlocked.Contains(option.id) || IsQuestDone(option.unlockQuest));
+        option != null && !option.comingSoon &&
+        (DemoMode.IsActive ? InDemoCatalog(option)
+                           : option.OpenAtStart || Data.unlocked.Contains(option.id) || IsQuestDone(option.unlockQuest));
+
+    private static bool InDemoCatalog(StartOptionSO option)
+    {
+        StartCatalogSO catalog = DemoMode.StartCatalog;
+        return catalog != null && (option is FarmerSO f ? catalog.farmers.Contains(f) : option is ScytheSO s && catalog.scythes.Contains(s));
+    }
 
     public static void SetSelection(FarmerSO farmer, ScytheSO scythe)
     {

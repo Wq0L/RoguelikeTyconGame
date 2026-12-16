@@ -87,18 +87,23 @@ public sealed class DemoSceneSettings : MonoBehaviour
         Profile.bossTargets.Add(Math.Max(1L, (long)Math.Ceiling(sourceProfile.BossTargetFor(period) * bossTargetMultiplier)));
     }
 
-    public static bool Blocks(UnlockType type) => IsDemo &&
-        ((Instance.lockTornado && type == UnlockType.TileBehavior_Tornado) ||
-         (Instance.lockBoomerang && type == UnlockType.TileBehavior_Boomerang));
-    public static bool Blocks(StatType type) => IsDemo &&
-        ((Instance.lockTornado && type == StatType.TornadoChance) ||
-         (Instance.lockBoomerang && type == StatType.BoomerangChance));
-    public static bool Blocks(TileModifierType type) => IsDemo &&
-        ((Instance.lockTornado && type == TileModifierType.Tornado) ||
-         (Instance.lockBoomerang && type == TileModifierType.Boomerang));
+    // Kilitler iki demodan gelebilir: bu sahnenin ayarı ya da Steam demosu (DemoMode, DemoConfig). İkisi de yoksa kilit yok.
+    private static bool LockTornado => (IsDemo && Instance.lockTornado) || DemoMode.LocksTornado;
+    private static bool LockBoomerang => (IsDemo && Instance.lockBoomerang) || DemoMode.LocksBoomerang;
+    private static bool AnyLock => LockTornado || LockBoomerang;
+
+    public static bool Blocks(UnlockType type) =>
+        (LockTornado && type == UnlockType.TileBehavior_Tornado) ||
+        (LockBoomerang && type == UnlockType.TileBehavior_Boomerang);
+    public static bool Blocks(StatType type) =>
+        (LockTornado && type == StatType.TornadoChance) ||
+        (LockBoomerang && type == StatType.BoomerangChance);
+    public static bool Blocks(TileModifierType type) =>
+        (LockTornado && type == TileModifierType.Tornado) ||
+        (LockBoomerang && type == TileModifierType.Boomerang);
     public static bool Blocks(SkillNodeSO node)
     {
-        if (!IsDemo || node == null) return false;
+        if (node == null || !AnyLock) return false;
         if (Blocks(node.unlockType)) return true;
         foreach (SkillNodeTier tier in node.tiers)
             foreach (StatModifier modifier in tier.effects)
@@ -107,7 +112,7 @@ public sealed class DemoSceneSettings : MonoBehaviour
     }
     public static bool Blocks(BossRewardSO reward)
     {
-        if (!IsDemo || reward == null) return false;
+        if (reward == null || !AnyLock) return false;
         if (reward.condition == BossRewardCondition.AnyPlanterHasConditionStat && Blocks(reward.conditionStat)) return true;
         // Mixed buffs remain useful for the allowed behaviors; their locked chances are forced to zero.
         return reward.modifiersPerStack.Count > 0 && reward.modifiersPerStack.TrueForAll(m => Blocks(m.statType));

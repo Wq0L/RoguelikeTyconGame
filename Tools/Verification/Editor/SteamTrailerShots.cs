@@ -178,6 +178,27 @@ public static partial class SteamMediaCapture
         ExecuteEvents.Execute(button.gameObject, e, ExecuteEvents.pointerClickHandler);
     }
 
+    // Kameraya çizilen arayüz, dünyadaki sıralı sprite'ların (grid koordinat plakaları, sıra 10–12) altında kalıyordu: oyunda arayüz
+    // en üstte (overlay) çizildiği için bu sorun yalnız çekimde var (14 Aralık, v5 özetinde ağaç / kart / zafer ekranında etiketler).
+    // Kök ve kendi sırasını taşıyan tuvaller özgün sıralarının LiftBy üstüne çıkar (aralarındaki sıra korunur); sahte imleç hariç.
+    const int LiftBy = 200;
+    static readonly Dictionary<Canvas, int> liftedFrom = new();
+    static void LiftCanvases()
+    {
+        foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (c == null || c == cursorCanvas || c.renderMode == RenderMode.WorldSpace || !(c.isRootCanvas || c.overrideSorting)) continue;
+            if (!liftedFrom.TryGetValue(c, out int original)) liftedFrom[c] = original = c.sortingOrder;
+            c.sortingOrder = Mathf.Min(32000, original + LiftBy);
+        }
+    }
+
+    static Vector2 ScreenOfWorld(Vector3 world)
+    {
+        Vector3 p = Camera.main.WorldToScreenPoint(world);
+        return new Vector2(p.x, p.y);
+    }
+
     static Vector2 ScreenOf(RectTransform rect)
     {
         if (rect == null) return cursorPos;
@@ -221,6 +242,14 @@ public static partial class SteamMediaCapture
 
     // ------------------------------------------------------------------ çekimler
     static void AddTrailerShots(List<Shot> list)
+    {
+        int first = list.Count;
+        AddTrailerShotsInner(list);
+        // Fragmanda grid koordinatları oyundaki gibi açık (satranç tahtası hissi).
+        for (int i = first; i < list.Count; i++) list[i].coords = true;
+    }
+
+    static void AddTrailerShotsInner(List<Shot> list)
     {
         void Busy(Scenario s, float behaviors)
         {
@@ -490,6 +519,7 @@ public static partial class SteamMediaCapture
                     Camera cam = Camera.main;
                     foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay))
                     { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = cam.nearClipPlane + .05f; }
+                    LiftCanvases();
                 },
                 onFrame = f =>
                 {
@@ -837,6 +867,134 @@ public static partial class SteamMediaCapture
                 setup = () => { Result r = TestEvents.StartEvent(kind, 0f, 7); lines.Add($"{(r.Ok ? "INFO" : "WARN")} {shot.id} event: {r.Message}"); },
                 onFrame = f => { float t = (f + S(4)) / (float)TF; Aim(5 + 1.3f * Mathf.Sin(t * .8f), 5 + 1.1f * Mathf.Cos(t * .55f)); }
             });
+
+        // ---- v5 içerik paketi (14 Aralık, kullanıcı: "saksı yerleşimi, resonance, griddeki modifier'lar, grid UI / map görünsün") ----
+        // C1 · saksı yerleştirme + rezonans: dolu 7×7 tarlada dört boşluk; imleç her boşluğa gider, oyunun yerleştirme yoluyla saksı iner.
+        // Boşlukların altındaki parseller aynı türden: büyük saksı oturunca oyunun kendi rezonans patlaması (RESONANCE) oynar.
+        {
+            var drops = new (int frame, int x, int z, int sx, int sz)[]
+            {
+                (S(.55f), 4, 2, 2, 3), (S(1.35f), 5, 5, 2, 2), (S(2.15f), 3, 4, 1, 3), (S(2.95f), 7, 3, 1, 2),
+            };
+            var holeTiles = new Dictionary<(int, int), TileModifierType>();
+            void Hole(int x0, int z0, int sx, int sz, TileModifierType type)
+            {
+                for (int x = x0; x < x0 + sx; x++) for (int z = z0; z < z0 + sz; z++) holeTiles[(x, z)] = type;
+            }
+            Hole(4, 2, 2, 3, TileModifierType.Fertile); Hole(5, 5, 2, 2, TileModifierType.Explosive);
+            Hole(3, 4, 1, 3, TileModifierType.Crystal); Hole(7, 3, 1, 2, TileModifierType.Electric);
+            list.Add(new Shot
+            {
+                id = "c1place", sky = 0f, fps = TF, width = TW, height = TH, cursor = true, keepResonanceText = true, zoom = .62f, focus = new Vector2(5, 4.5f),
+                warmup = S(4), length = S(4.6f),
+                build = () =>
+                {
+                    Scenario s = ScenarioPresets.New("C1 yerleştir", "", "", "", 7);
+                    s.round = 9; s.seed = 6; s.boss = Scenario.NoBoss; s.autoAttack = false; s.aimFixed = true; s.aimX = 8; s.aimZ = 8; s.plantHealth = 0;
+                    for (int x = 2; x <= 8; x++)
+                        for (int z = 2; z <= 8; z++)
+                            if (!holeTiles.ContainsKey((x, z))) ScenarioPresets.Planter(s, ScenarioPresets.Small(), x, z);
+                    foreach (var kv in holeTiles) ScenarioPresets.Tile(s, kv.Key.Item1, kv.Key.Item2, kv.Value, TileRarity.Epic, 1);
+                    foreach (var (x, z, type) in new[] { (2, 2, TileModifierType.Damage), (8, 7, TileModifierType.Fertile), (2, 8, TileModifierType.Tornado), (8, 2, TileModifierType.Crystal), (6, 8, TileModifierType.Explosive) })
+                        ScenarioPresets.Tile(s, x, z, type, TileRarity.Rare);
+                    return s;
+                },
+                setup = () =>
+                {
+                    CursorKeyAt(0, Screen01(.62f, .2f));
+                    foreach (var d in drops)
+                    {
+                        Vector2 center = new(d.x + (d.sx - 1) * .5f, d.z + (d.sz - 1) * .5f);
+                        CursorKeyAt(d.frame - S(.12f), () => ScreenOfWorld(Cell(center.x, center.y)));
+                        CursorKeyAt(d.frame + S(.15f), () => ScreenOfWorld(Cell(center.x, center.y)));
+                    }
+                },
+                onFrame = f =>
+                {
+                    foreach (var d in drops)
+                    {
+                        if (f != d.frame) continue;
+                        PlanterSO planter = LabCatalog.Planter(ScenarioPresets.LargePlanter(d.sx, d.sz));
+                        Result r = TestField.PlacePlanter(planter, new GridPosition(d.x, d.z), 0, out PlanterBrain _);
+                        if (!r.Ok) lines.Add($"WARN c1place {d.sx}x{d.sz} @{d.x},{d.z}: {r.Message}");
+                    }
+                }
+            });
+        }
+
+        // C2 · kart tarlaya düşer → rezonans: saksıların altına aynı türden parseller sırayla iner (round içinde, oyunun ApplyModifier
+        // yolu); eşik geçilince saksı rezonansla parlar.
+        list.Add(new Shot
+        {
+            id = "c2res", sky = 0f, fps = TF, width = TW, height = TH, keepResonanceText = true, zoom = .5f, focus = new Vector2(5.5f, 5.5f), warmup = S(4), length = S(3.6f),
+            build = () =>
+            {
+                Scenario s = ScenarioPresets.New("C2 rezonans", "", "", "", 7);
+                s.round = 12; s.seed = 8; s.boss = Scenario.NoBoss; s.autoAttack = false; s.aimFixed = true; s.aimX = 2; s.aimZ = 2; s.plantHealth = 0;
+                ScenarioPresets.Planter(s, ScenarioPresets.LargePlanter(2, 3), 5, 4);
+                ScenarioPresets.Planter(s, ScenarioPresets.LargePlanter(2, 2), 3, 5);
+                for (int x = 2; x <= 8; x++)
+                    for (int z = 2; z <= 8; z++)
+                        if (!((x == 5 || x == 6) && z >= 4 && z <= 6) && !((x == 3 || x == 4) && (z == 5 || z == 6))) ScenarioPresets.Planter(s, ScenarioPresets.Small(), x, z);
+                return s;
+            },
+            onFrame = f =>
+            {
+                var steps = new (float t, int x, int z, TileModifierType type)[]
+                {
+                    (.3f, 5, 4, TileModifierType.Explosive), (.6f, 6, 4, TileModifierType.Explosive), (.9f, 5, 5, TileModifierType.Explosive),
+                    (1.2f, 6, 5, TileModifierType.Explosive), (1.8f, 3, 5, TileModifierType.Fertile), (2.1f, 4, 5, TileModifierType.Fertile),
+                    (2.4f, 3, 6, TileModifierType.Fertile), (2.7f, 4, 6, TileModifierType.Fertile),
+                };
+                foreach (var st in steps)
+                {
+                    if (f != S(st.t)) continue;
+                    GroundCell cell = TestField.Ground(new GridPosition(st.x, st.z));
+                    TileModifierSO tile = LabCatalog.Tile(st.type, TileRarity.Legendary);
+                    if (cell != null && tile != null) cell.ApplyModifier(tile);
+                    else lines.Add($"WARN c2res {st.x},{st.z}");
+                }
+            }
+        });
+
+        // C3 · harita + parsel ipucu: hazırlık ekranında imleç haritadaki parsellerin üstünden geçer, oyunun ipucu kutusu parselin
+        // değiştiricilerini gösterir (İngilizce).
+        {
+            var cells = new List<TileCellUI>();
+            list.Add(new Shot
+            {
+                id = "c3tooltip", sky = 0f, fps = TF, ui = true, cursor = true, width = TW, height = TH, warmup = S(2), length = S(4.2f),
+                build = () => { Scenario s = Field("C3 ipucu", 9, 14, 21, .75f, Deco, .3f); s.autoAttack = false; s.plantHealth = 0; s.gold = 1840; s.iron = 620; s.stone = 410; return s; },
+                setup = () => CursorKeyAt(0, Screen01(.75f, .35f)),
+                onFrame = f =>
+                {
+                    if (f == S(.05f)) { SetPending(0); GameManager.Instance.ShowRoundEnd(); }
+                    if (f == S(.7f))
+                    {
+                        Vector2 center = Screen01(.5f, .52f);
+                        cells.Clear();
+                        cells.AddRange(UnityEngine.Object.FindObjectsByType<TileCellUI>(FindObjectsSortMode.None)
+                            .Where(c => c.isActiveAndEnabled && c.ShouldShowTooltip())
+                            .OrderBy(c => (ScreenOf((RectTransform)c.transform) - center).sqrMagnitude).Take(12)
+                            .Where((c, i) => i % 4 == 0).Take(3));
+                        lines.Add($"INFO c3tooltip cells {cells.Count}");
+                        for (int i = 0; i < cells.Count; i++)
+                        {
+                            TileCellUI c = cells[i];
+                            int at = S(1.0f + i * 1.0f);
+                            CursorKeyAt(at, () => ScreenOf((RectTransform)c.transform) + new Vector2(4, -4));
+                            CursorKeyAt(at + S(.75f), () => ScreenOf((RectTransform)c.transform) + new Vector2(4, -4));
+                        }
+                    }
+                    for (int i = 0; i < cells.Count; i++)
+                    {
+                        int at = S(1.0f + i * 1.0f);
+                        if (f == at) Enter(cells[i]);
+                        if (f == at + S(.8f)) Exit(cells[i]);
+                    }
+                }
+            });
+        }
 
         // T15 · tarla temizlenir (c2x'in 60 kare/sn eşi): zincir + Artçı Patlama, imleç kalanları toplar.
         list.Add(new Shot

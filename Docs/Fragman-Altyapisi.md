@@ -34,8 +34,11 @@ dışarıda tutar (oyunun kendi medyası `Assets/` altında etkilenmez; önceden
    ```
    Çıktı `<id>_master.mp4` (2560×1440, 60 kare/sn). Aynı çekim birden çok `ham*` klasöründeyse kurgu en yenisini (en büyük numara) alır.
 3. **Aksiyon anlarını bul**: `python -I Tools/Trailer/hareket.py [çekim …]` → her çekimde patlama / ekran değişimi saniyeleri.
-4. **Kes**: `Tools/Trailer/edl/<ad>.txt`, satır başına `çekim başlangıç_sn vuruş [hız]`. 1 vuruş = 0,414 sn (müzik 145 BPM);
-   en hızlı kesme yarım vuruş. Kesme, olaydan ~0,05 sn önce başlasın (patlama paketi için başlangıç 0,25).
+4. **Kes**: `Tools/Trailer/edl/<ad>.txt`, satır başına `çekim başlangıç vuruş [hız] [etki …]`. 1 vuruş = 0,414 sn (müzik
+   145 BPM); en hızlı kesme yarım vuruş. Başlangıç `0.33@0.15` yazılırsa kaynaktaki 0,33. saniyedeki olay (patlama tepesi, tık)
+   kesmenin 0,15. vuruşuna düşer: olay vuruşa kilitlenir. Etkiler: `zoom` (vuruşa darbe, %8 yakından başlar), `flash` (beyazdan
+   açılış, düşüş anı), `itme` (sakin sahnede yavaş yakınlaşma). `!nefes` … `!nefes` arası müzik boğuklaşır (Eri anı), bitişte açılır.
+   Güncel liste: `edl/v5-45sn.txt` (41 sn, 49 kesme).
 5. **Üret**: `python -I Tools/Trailer/kurgu.py <edl> <ad>` → `<klasör>/<ad>.mp4` (1920×1080, 60 kare/sn, −15 LUFS).
    `--efekt` oyunun kısa seslerini ekler (kullanıcı fragmanda istemedi), `--logo=<vuruş>` kapanış süresi, `--klasor=` başka klasör.
 6. **Kontrol**: `python -I Tools/Trailer/ozet.py <video>` → her vuruştan bir kare, tek görsel. Videoyu izleyip sesini dinlemek kullanıcıda.
@@ -45,7 +48,9 @@ dışarıda tutar (oyunun kendi medyası `Assets/` altında etkilenmez; önceden
 - Tempo: boşluk yok, yarım / tam vuruşluk kesmeler, "pat pat pat"; ekran hep dolu, yakın kadraj.
 - Ses: **yalnız müzik** (oyunun kendi parçası RoundMusic, CC0). Oyun efekt sesi yok.
 - Tarla boyu çeşitli (3×3 … 11×11); yalnız tarla değil, arayüz de görünsün (kart, dükkân, ağaç, harita, ödül, run sonu).
-- Gökyüzü hep başlangıç renginde (`sky = 0`): kırmızı güç gökyüzü oyunda sürpriz kalır.
+- Gökyüzü hep başlangıç renginde (`sky = 0`): kırmızı güç gökyüzü oyunda sürpriz kalır (14 Aralık'ta yeniden onaylandı).
+- Grid koordinatları (A–K / 1–11, satranç hissi) fragmanda açık (`Shot.coords`); mağaza görsellerinde kapalı.
+- Süre ~45 sn. Steam önizlemesi ilk videodan rastgele 1 sn'lik parçalar alır ve sayfa sessiz başlar: görüntü kendini anlatmalı.
 - Kart / dükkân / ağaç ekranlarında İngilizce arayüz (yazısız sürümde ipucu sayıları üst üste biniyor).
 
 ## Tuzaklar
@@ -55,3 +60,6 @@ dışarıda tutar (oyunun kendi medyası `Assets/` altında etkilenmez; önceden
 - Run sonu tablosu oyunun gerçek değerlerini okur; boş çekimde 0 görünür → `t19win` skor ve süreyi yansıtmayla doldurur.
 - Dükkânda saksılar ağaçla açılır; önce ağaç düğümleri alınır, yoksa kartlar "kilitli".
 - Önizleme ekranında İngilizce arayüzde Türkçe "Güçlendirilmiş Hasat" etiketi var (çeviri eksik; oyunda düzeltilmeli).
+- Kameraya çizilen arayüz, dünyadaki sıralı sprite'ların (koordinat plakaları, sıra 10–12) altında kalır; `LiftCanvases` arayüz
+  tuvallerini +200 sıraya taşır. Oyunda arayüz overlay olduğu için sorun yalnız çekimde.
+- Parselin saksı altına düşmesi (c2res) görünmüyor, parsel saksının altında kalıyor: rezonansı saksı yerleştirmeyle göster (c1place).

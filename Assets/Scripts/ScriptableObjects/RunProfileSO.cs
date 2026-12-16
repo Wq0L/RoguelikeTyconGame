@@ -91,6 +91,9 @@ public class RunProfileSO : ScriptableObject
     [Header("Bitiş")]
     [Tooltip("Son round'da kota geçilince run sonu ekranının başlığı.")]
     public string victoryTitle = "RUN TAMAMLANDI";
+    [Tooltip("Son round Sınama ise başarıdan sonra kart ve ödül seçimi açılır, sonra zafer gelir (tam oyun). Kapalı: Sınama geçilince " +
+             "doğrudan zafer (Steam demosu: biten demoda seçim anlamsız).")]
+    public bool finalRoundChoices = true;
     // Oyuncuya görünen zafer başlığı: çeviri tablosundan (data.profile.<başlık>.victory, başlık Türkçe yazıdan); anahtar yoksa
     // asset'teki yazı.
     public string VictoryTitle => GameText.Data(VictoryKey, victoryTitle);

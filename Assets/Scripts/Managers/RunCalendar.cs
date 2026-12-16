@@ -87,7 +87,7 @@ public sealed class RunCalendar
 
     // Run'ın son round'u boss round'uysa (açık takvim) başarıdan sonra kartlar ve boss ödülü açılır, sonra zafer ekranı gelir.
     // Eşit segmentli profillerde son round'da seçim açılmaz (eski davranış).
-    public bool FinalRoundHasChoices => IsExplicit && IsBossRound(RunLength);
+    public bool FinalRoundHasChoices => IsExplicit && IsBossRound(RunLength) && (profile == null || profile.finalRoundChoices);
 
     // Açık takvimin veri denetimi. null: geçerli (ya da takvim boş: eski ritim). Aksi halde hatayı anlatan metin.
     public static string Validate(RunProfileSO profile)

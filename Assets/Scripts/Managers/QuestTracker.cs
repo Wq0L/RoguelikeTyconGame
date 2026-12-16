@@ -134,7 +134,7 @@ public sealed class QuestTracker : MonoBehaviour
         counts.Clear();
         unlockedThisRun.Clear();
         active.Clear();
-        counting = !DemoSceneSettings.IsDemo;
+        counting = !DemoSceneSettings.IsDemo && !DemoMode.IsActive;   // demolar kalıcı içerik açmaz
         StartCatalogSO catalog = StartCatalogSO.Active;
         if (catalog == null) return;
         foreach (QuestSO quest in catalog.quests)

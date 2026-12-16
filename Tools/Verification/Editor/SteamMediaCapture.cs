@@ -46,6 +46,9 @@ public static partial class SteamMediaCapture
         public bool cursor;                  // sahte fare imleci (SteamTrailerShots: yol ya da hasat alanını izler)
         public bool cursorOnAim;             // imleç hasat alanının merkezinde (oyundaki gibi fare orada)
         public bool keepMascot;              // yazısız arayüzde Eri'nin balonu ("Mmm…") gizlenmez
+        // Grid koordinat etiketleri (A–K / 1–11, oyunda varsayılan açık). Mağaza görsellerinde kapalı (yazısız kural, 18 Kasım);
+        // fragmanda açık (kullanıcı, 14 Aralık: "gridlerin UI'ları, o satranç hissi neden gözükmüyor").
+        public bool coords;
     }
 
     static SteamMediaCapture() { EditorApplication.update += Tick; }
@@ -156,12 +159,14 @@ public static partial class SteamMediaCapture
         }
         cam.targetTexture = target;
         Time.captureDeltaTime = 1f / shot.fps;
+        GameSettings.GridCoordinates = shot.coords;
         ResetTrailerCursor();
         foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => c.isRootCanvas && c.renderMode != RenderMode.WorldSpace))
         {
             if (shot.ui) { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = cam.nearClipPlane + .05f; }
             else c.renderMode = RenderMode.ScreenSpaceOverlay;   // dokuya çizilmez
         }
+        if (shot.ui) LiftCanvases();
         Type.GetType("FeelBootstrap, Assembly-CSharp").GetMethod("Install", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
         var space = cam.GetComponent<SpaceBackground>(); if (space != null) { space.enabled = false; space.enabled = true; }
         TestVisuals.DamageNumbers = true;

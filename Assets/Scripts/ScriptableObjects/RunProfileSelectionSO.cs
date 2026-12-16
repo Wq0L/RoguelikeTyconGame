@@ -42,6 +42,8 @@ public class RunProfileSelectionSO : ScriptableObject
         {
             if (DemoSceneSettings.IsDemo) return DemoSceneSettings.Instance.Profile;
             if (overridden) return sessionProfile;
+            // Steam demosu: demo profili (25 round, demo ödül havuzu ve kapris planı; Assets/Demo/Data).
+            if (DemoMode.IsActive && DemoMode.Profile != null) return DemoMode.Profile;
             if (!attempted)
             {
                 loaded = Resources.Load<RunProfileSelectionSO>(ResourcePath);
